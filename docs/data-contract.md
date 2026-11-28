@@ -113,10 +113,27 @@ Only `schema_version`, `generated_at` and `pois` are required.
 Reviews live in the browser (localStorage) and leave it only through "Export reviews as JSON":
 
 ```json
-[{ "poi_id": "node/123", "status": "corrected", "rating": "limited", "reviewed_at": "2026-11-28T14:06:30Z" }]
+[{ "poi_id": "node/123", "status": "corrected", "rating": "limited", "reviewed_at": "2026-11-28T14:06:30Z",
+   "name": "Orplid", "category": "hairdresser", "category_key": "shop", "lat": 48.1523, "lon": 11.5692,
+   "osm_url": "https://www.openstreetmap.org/node/123",
+   "photo_providers": ["mapillary"], "ai_photo_provider": "mapillary", "ai_rating": "yes", "ai_model": "qwen3-vl" }]
 ```
 
-Nothing is ever written to OSM or Wheelmap.
+The first four fields are the original format. The others (added for the OSM export) make the file self-contained: `photo_providers` lists the sources of the photos the reviewer saw, `ai_photo_provider` the source of the photo the AI judged.
+
+The UI never writes to OSM or Wheelmap. `pipeline/export_osm.py` turns this file into an osmChange for the **OSM sandbox** (`master.apis.dev.openstreetmap.org`):
+
+```bash
+python pipeline/export_osm.py reviews-2026-11-28.json --mirror            # writes .osc + .report.json, sends nothing
+OSM_ACCESS_TOKEN=... python pipeline/export_osm.py reviews-2026-11-28.json --mirror --upload   # one changeset
+```
+
+- Only `confirmed` / `corrected` reviews with a rating go out: never AI-only answers, never `entrance_not_visible`.
+- Places whose reviewer saw Google Street View photos are skipped (`--allow-google-derived` lifts this in the sandbox only).
+- Adds `wheelchair=<rating>` to the element as it is now on the server; a different existing value is a conflict and skipped.
+- The sandbox does not have the real Munich ids. `--mirror` creates each missing place there as a new node (name, amenity/shop and address read from the live OSM API) with the rating, and a `note` linking the real element. An id that exists in the sandbox as an unrelated object is not touched.
+- The real API is refused unless `--allow-production` is given (only after community sign-off per the OSM Import / Automated Edits guidelines).
+- Auth: an OAuth 2.0 token with the `write_api` scope, registered at https://master.apis.dev.openstreetmap.org/oauth2/applications.
 
 ## Differences from the first sketch
 
