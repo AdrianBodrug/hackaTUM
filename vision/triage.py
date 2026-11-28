@@ -210,6 +210,81 @@ def ask_claude(place, im, model, max_side, crop=True, effort="medium"):
     return answer, None
 
 
+# ---- optional third backend: Google Gemini through the Gemini API ---------------------------------
+DEFAULT_GEMINI = "gemini-pro-latest"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+# Gemini's schema dialect: upper-case types, enums, and an explicit property order (entrance first).
+GEMINI_SCHEMA = {"type": "OBJECT",
+                 "properties": {**{k: {"type": "STRING", "enum": v} for k, v in ENUMS.items()},
+                                "confidence": {"type": "NUMBER"}, "evidence": {"type": "STRING"}},
+                 "required": list(ENUMS) + ["confidence", "evidence"],
+                 "propertyOrdering": list(ENUMS) + ["confidence", "evidence"]}
+_gemini_keys = None
+
+
+def gemini_keys():
+    """GEMINI_API_KEY or GEMINI_API_KEYS (comma-separated) from the environment or vision/.env.
+    The first key is used; the next one only if a key is rejected (401/403)."""
+    global _gemini_keys
+    if _gemini_keys is None:
+        raw = os.environ.get("GEMINI_API_KEYS") or os.environ.get("GEMINI_API_KEY") or ""
+        env = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+        if not raw and os.path.exists(env):
+            for line in open(env, encoding="utf-8"):
+                k, _, v = line.strip().partition("=")
+                if k in ("GEMINI_API_KEYS", "GEMINI_API_KEY") and v:
+                    raw = v
+        _gemini_keys = [k.strip() for k in raw.split(",") if k.strip()]
+        if not _gemini_keys:
+            sys.exit("Gemini: set GEMINI_API_KEY (or GEMINI_API_KEYS) in the environment or in vision/.env.")
+    return _gemini_keys
+
+
+def ask_gemini(place, im, model, max_side, crop=True):
+    """Same question and same picture as ask_model(), answered by a Gemini model.
+    The photo leaves this machine. The model's default temperature is kept (Gemini 3 and later are tuned for it)."""
+    prompt = PROMPT.format(name=place["name"] or "unnamed", type=place["type"], where=where(im, crop), dist=round(im["dist_m"] or 10))
+    body = {"contents": [{"role": "user", "parts": [
+                {"inline_data": {"mime_type": "image/jpeg", "data": encode(im, max_side, crop)}},
+                {"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "responseSchema": GEMINI_SCHEMA}}
+    keys = gemini_keys()
+    t = time.time()
+    for attempt in range(6):
+        key = keys[0]
+        try:
+            r = requests.post(GEMINI_URL.format(model=model), json=body, headers={"x-goog-api-key": key}, timeout=300)
+        except requests.RequestException:
+            time.sleep(2 ** attempt)
+            continue
+        if r.status_code in (401, 403) and len(keys) > 1:
+            keys.pop(0)                                   # rejected key: try the next one
+            continue
+        if r.status_code == 429 or r.status_code >= 500:
+            time.sleep(min(60, 2 ** attempt * 2))          # rate limit or overload: back off and retry
+            continue
+        if not r.ok:
+            return None, f"api_error_{r.status_code}"
+        data = r.json()
+        if data.get("promptFeedback", {}).get("blockReason"):
+            return None, "refusal"
+        cand = (data.get("candidates") or [{}])[0]
+        if cand.get("finishReason") in ("SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "RECITATION"):
+            return None, "refusal"
+        text = "".join(part.get("text", "") for part in (cand.get("content") or {}).get("parts", []) if not part.get("thought"))
+        try:
+            answer = json.loads(json_part(text))
+        except ValueError:
+            return None, "invalid_output"
+        if not valid(answer):
+            return answer, "invalid_output"
+        answer["seconds"] = round(time.time() - t, 1)
+        if data.get("modelVersion"):
+            answer["model_version"] = data["modelVersion"]
+        return answer, None
+    sys.exit("Gemini API: still failing after retries (rate limit or server error). Start again later; finished photos are kept.")
+
+
 def bucket(r):
     """Deterministic rules: model perception -> (bucket, suggestion). Never returns 'yes'."""
     if not valid(r) or r["entrance_visible"] != "clear" or r["view_problem"] != "none" or r["confidence"] < 0.5:
@@ -280,9 +355,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("candidates", help="vlm_input_manifest.json")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--backend", choices=["ollama", "anthropic"], default="ollama",
-                    help="ollama = local model (default); anthropic = Claude through the API (photos leave this machine)")
-    ap.add_argument("--model", default=None, help=f"default: {DEFAULT_MODEL} (ollama) or {DEFAULT_CLAUDE} (anthropic)")
+    ap.add_argument("--backend", choices=["ollama", "anthropic", "gemini"], default="ollama",
+                    help="ollama = local model (default); anthropic = Claude, gemini = Gemini, through their APIs (photos leave this machine)")
+    ap.add_argument("--model", default=None,
+                    help=f"default: {DEFAULT_MODEL} (ollama), {DEFAULT_CLAUDE} (anthropic) or {DEFAULT_GEMINI} (gemini)")
     ap.add_argument("--effort", default="medium", help="anthropic only: low | medium | high | xhigh | max")
     ap.add_argument("--budget-usd", type=float, help="anthropic only: stop cleanly before the estimated cost of "
                     "this run passes this amount (finished photos are kept; start again to continue)")
@@ -293,7 +369,7 @@ def main():
     ap.add_argument("--first-only", action="store_true", help="judge only the best-ranked image per place")
     ap.add_argument("--no-crop", action="store_true", help="send the full photo (prompt v1 behaviour)")
     a = ap.parse_args()
-    a.model = a.model or (DEFAULT_CLAUDE if a.backend == "anthropic" else DEFAULT_MODEL)
+    a.model = a.model or {"anthropic": DEFAULT_CLAUDE, "gemini": DEFAULT_GEMINI}.get(a.backend, DEFAULT_MODEL)
 
     places = load_candidates(a.candidates)[: a.limit]
     raw_path = a.out + ".raw.jsonl"
@@ -327,6 +403,8 @@ def main():
                     try:
                         if a.backend == "anthropic":
                             r, err = ask_claude(p, im, a.model, a.max_side, crop=not a.no_crop, effort=a.effort)
+                        elif a.backend == "gemini":
+                            r, err = ask_gemini(p, im, a.model, a.max_side, crop=not a.no_crop)
                         else:
                             r, err = ask_model(p, im, a.model, a.max_side, crop=not a.no_crop)
                     except requests.RequestException as e:
