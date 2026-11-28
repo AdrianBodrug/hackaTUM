@@ -1,8 +1,10 @@
 # Which photos and which model? (28 Nov, afternoon)
 
-Same 87 rated Munich places throughout (26 yes / 31 limited / 30 no in OSM), the ones in
-`data/vlm_eval_google/`. Same questions and the same fixed rules as `vision/triage.py`. Scored with
-`python3 vision/compare_runs.py data/vlm_eval_google/vlm_input_manifest.json <predictions files>`.
+Same 87 rated Munich places throughout (26 yes / 31 limited / 30 no in OSM): the Google comparison
+set as it was at 16:00 (commit `fa78801`, 154 Google views). Its manifest is kept as
+`data/eval/compare87_manifest.json`; the folder `data/vlm_eval_google/` has since been rebuilt with
+109 places. Same questions and the same fixed rules as `vision/triage.py`. Scored with
+`python3 vision/compare_runs.py data/eval/compare87_manifest.json <predictions files>`.
 
 | Photos | Model | Answered | Agrees with OSM | Says "level" at all | False greens |
 |---|---|---|---|---|---|
