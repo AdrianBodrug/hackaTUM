@@ -30,8 +30,18 @@ const STATUS_TEXT = {
 const date = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
 /** Where a link leads, by its address. Photos and places can come from OSM, Mapillary or Commons. */
-function source(url: string): string {
+const PROVIDER_NAME: Record<string, string> = {
+  mapillary: 'Mapillary',
+  panoramax: 'Panoramax',
+  kartaview: 'KartaView',
+  wikimedia: 'Wikimedia Commons',
+};
+
+function source(url: string, provider?: string): string {
+  if (provider && PROVIDER_NAME[provider]) return PROVIDER_NAME[provider];
   if (url.includes('mapillary.com')) return 'Mapillary';
+  if (url.includes('panoramax')) return 'Panoramax';
+  if (url.includes('kartaview.org')) return 'KartaView';
   if (url.includes('wikimedia.org')) return 'Wikimedia Commons';
   if (url.includes('openstreetmap.org')) return 'OpenStreetMap';
   return 'Source';
@@ -160,10 +170,10 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
             <span>
               Photo: {photo.creator_username ?? 'unknown contributor'},{' '}
               {mock ? (
-                source(photo.mapillary_url)
+                source(photo.mapillary_url, photo.provider)
               ) : (
                 <a href={photo.mapillary_url} target="_blank" rel="noreferrer">
-                  {source(photo.mapillary_url)}
+                  {source(photo.mapillary_url, photo.provider)}
                   <span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
               )}
