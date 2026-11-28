@@ -173,7 +173,7 @@ All of these are **optional and additive**. A `results.json` without them stays 
 | POI | `profile_type` | string, default `"entrance"` | Which checklist the AI filled in. `"playground"` for the second checklist. |
 | POI | `missing_tags` | list of OSM keys, e.g. `["toilets:wheelchair"]` | "Needs a photo" panel: tags worth collecting on site. |
 | `ai` | `profile` | object, keys below | Detail panel, improvement measures. |
-| candidate | `provider` | `"mapillary"` (default) \| `"panoramax"` \| `"kartaview"` \| `"wikimedia"` \| `"google"` | Photo credit. `google` is for internal comparison only (see `data/IMAGES.md`): not open data, never a source for OSM tags. Written by the multi-source pipeline; `mapillary_url` then holds that provider's viewer link and `license` the photo's own licence. |
+| candidate | `provider` | `"mapillary"` (default) \| `"panoramax"` \| `"kartaview"` \| `"wikimedia"` \| `"google"` | Photo credit. Written by the multi-source pipeline; `mapillary_url` then holds that provider's viewer link and `license` the photo's own licence. |
 
 `ai.profile` for an **entrance** (every key optional, `null` or `"unclear"` = cannot tell):
 

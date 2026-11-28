@@ -35,7 +35,6 @@ const PROVIDER_NAME: Record<string, string> = {
   panoramax: 'Panoramax',
   kartaview: 'KartaView',
   wikimedia: 'Wikimedia Commons',
-  // Not open data: internal comparison only. Nothing derived from it may go into OpenStreetMap.
   google: 'Google Street View',
 };
 

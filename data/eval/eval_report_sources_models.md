@@ -41,8 +41,6 @@ invented no step.
 - The Claude runs were done in agent sessions that saw about 40 photos each, not one API call per
   photo. One of four Opus batches on Google also looked at zoomed crops it made itself.
 - 87 places. A handful of places moves every percentage by several points.
-- Google Street View is not open data: results from it are for internal comparison and review only and
-  must never become OSM tags (see `data/IMAGES.md`).
 
 Prediction files: `data/predictions/eval_google_*.jsonl`, `eval_open_claude_opus_5_5.jsonl`,
 `control_qwen38_27b.jsonl`.
