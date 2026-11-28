@@ -3,6 +3,7 @@ import { DetailPanel } from './components/DetailPanel';
 import { MapView } from './components/MapView';
 import { PlaceList } from './components/PlaceList';
 import { ReviewBar } from './components/ReviewBar';
+import { StatsBar } from './components/StatsBar';
 import { dataSource, type Dataset, type LoadedPoi } from './data/source';
 import type { Rating, Review } from './data/types';
 import { confirmableRating, entranceNotVisible, isReviewable, rate, reviewQueue, UNREVIEWED } from './review';
@@ -138,6 +139,7 @@ export function App() {
           </button>
         )}
       </header>
+      {dataset && <StatsBar pois={pois} />}
       {error && (
         <p className="banner" role="alert">
           {error}

@@ -119,3 +119,9 @@ kbd {
 .review-counter { font-size: 1.1rem; font-weight: 700; }
 .review-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .review-bar .muted { color: #2f3a45; line-height: 1.9; }
+
+/* ---- stats ---- */
+.stats { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; padding: 0.5rem 1rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+.stats div { display: flex; align-items: baseline; gap: 0.4rem; }
+.stats dt { color: var(--muted); font-size: 0.9rem; }
+.stats dd { font-weight: 700; font-size: 1.05rem; }
