@@ -33,6 +33,11 @@ class ScannerSettings(Settings):
     overpass_min_interval_s: float = Field(default=1.0, ge=0)  # politeness between Overpass calls
     worker_poll_seconds: float = Field(default=5.0, gt=0)
 
+    # --- Google Street View (optional, NOT open data: internal use only, never for OSM tags) ----
+    google_maps_api_key: str = ""
+    google_views_per_poi: int = Field(default=0, ge=0, le=4)  # 0 = off. Views per unrated place.
+    google_max_images: int = Field(default=2000, ge=0)  # cost guard: total Google images in the DB, all runs
+
     # --- Nominatim (admin seeding only) ------------------------------------------------
     nominatim_url: str = "https://nominatim.openstreetmap.org/search"
     nominatim_email: str = ""  # optional; Nominatim's policy asks bulk users to identify themselves

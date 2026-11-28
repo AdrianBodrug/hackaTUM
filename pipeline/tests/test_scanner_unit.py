@@ -152,3 +152,49 @@ def test_tile_query_fetches_rated_and_unrated_plus_context():
     q = build_tile_query(Tile(16, 34856, 22737), settings())
     assert "wheelchair" not in q  # rated places are kept as ground truth
     assert '"parking_space"="disabled"' in q and 'node["entrance"]' in q and "out geom;" in q
+
+
+# --- Google Street View in the scanner -------------------------------------------------
+
+def test_google_job_row_is_centred_and_marked_google():
+    from scanner.ingest import _google_job_row
+
+    poi = Poi(osm_type="node", osm_id=7, name="X", category="cafe", category_key="amenity", lat=48.1, lon=11.5, target_lat=48.1, target_lon=11.5)
+    view = {"image_id": "google:abc", "local_image_path": "images/node7_google_1.jpg", "distance_meters": 9.5,
+            "target_bearing_degrees": 120.0, "captured_at": "2023-05-01T00:00:00Z", "creator_username": "© Google",
+            "score": 1.0, "license": "Google", "mapillary_url": "https://maps", "pano_crop": {"yaw_deg": 0.0}}
+    row = _google_job_row(poi, view, rank=1, priority=5)
+    assert row["provider"] == "google" and row["image_id"] == "google:abc"
+    assert row["camera_heading_deg"] is None and row["relative_bearing_deg"] == 0.0
+    assert row["captured_at"] == datetime(2023, 5, 1, tzinfo=timezone.utc)
+    assert row["osm_type"] == "node" and row["osm_id"] == 7 and row["priority"] == 5
+
+
+def test_google_views_respect_cap_and_switch_off_on_fatal_error(monkeypatch, tmp_path):
+    from poi_pipeline.google_streetview import GoogleError
+    from scanner import ingest
+
+    monkeypatch.setattr(ingest.db, "count_provider_images", lambda engine, provider: 3)
+    settings = ScannerSettings(google_maps_api_key="k", google_views_per_poi=2, google_max_images=4)
+    g = ingest.GoogleViews(settings, session=None, engine=None)  # type: ignore[arg-type]
+    poi = Poi(osm_type="node", osm_id=1, name="X", category="cafe", category_key="amenity", lat=48.1, lon=11.5, target_lat=48.1, target_lon=11.5)
+
+    calls = []
+    g.client.views_for = lambda *a: calls.append(a) or [{"image_id": "google:1"}, {"image_id": "google:2"}]
+    assert len(g.fetch(poi, tmp_path)) == 2 and g.used == 5
+    assert not g.active and g.fetch(poi, tmp_path) == []  # cap reached: no more calls
+    assert len(calls) == 1
+
+    g2 = ingest.GoogleViews(ScannerSettings(google_maps_api_key="k", google_views_per_poi=2, google_max_images=100),
+                            session=None, engine=None)  # type: ignore[arg-type]
+    def boom(*a):
+        raise GoogleError("OVER_QUERY_LIMIT")
+    g2.client.views_for = boom
+    assert g2.fetch(poi, tmp_path) == [] and not g2.enabled
+
+
+def test_google_views_off_without_key_or_count():
+    from scanner import ingest
+
+    assert not ingest.GoogleViews(ScannerSettings(google_maps_api_key="", google_views_per_poi=2), None, None).active  # type: ignore[arg-type]
+    assert not ingest.GoogleViews(ScannerSettings(google_maps_api_key="k", google_views_per_poi=0), None, None).active  # type: ignore[arg-type]

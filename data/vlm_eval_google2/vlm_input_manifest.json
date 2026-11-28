@@ -1,0 +1,4002 @@
+[
+  {
+    "poi_id": "node/492756699",
+    "osm_url": "https://www.openstreetmap.org/node/492756699",
+    "name": "Großwirt",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1544403,
+    "lon": 11.5299894,
+    "target_lat": 48.1544403,
+    "target_lon": 11.5299894,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:9NvNyW4utw_J0G4_V3Sp2g",
+        "local_image_path": "images/node492756699_google_1.jpg",
+        "distance_meters": 13.67,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 38.15,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-03-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9NvNyW4utw_J0G4_V3Sp2g&heading=38&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/266698119",
+    "osm_url": "https://www.openstreetmap.org/node/266698119",
+    "name": "Taverna Diyar",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1312092,
+    "lon": 11.5988326,
+    "target_lat": 48.1312092,
+    "target_lon": 11.5988326,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:aSJMnWXjHTeuxoE4jUc_kA",
+        "local_image_path": "images/node266698119_google_1.jpg",
+        "distance_meters": 19.83,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 203.47,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-01-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=aSJMnWXjHTeuxoE4jUc_kA&heading=203&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/9049264991",
+    "osm_url": "https://www.openstreetmap.org/node/9049264991",
+    "name": "Toxtox",
+    "category": "optician",
+    "category_key": "shop",
+    "lat": 48.1582759,
+    "lon": 11.5841508,
+    "target_lat": 48.1582759,
+    "target_lon": 11.5841508,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:aGl4Kl2nOI4SMbDTq1Za0g",
+        "local_image_path": "images/node9049264991_google_1.jpg",
+        "distance_meters": 11.07,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 198.55,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-02-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=aGl4Kl2nOI4SMbDTq1Za0g&heading=199&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/447022319",
+    "osm_url": "https://www.openstreetmap.org/node/447022319",
+    "name": "#shami",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1618875,
+    "lon": 11.588733,
+    "target_lat": 48.1618875,
+    "target_lon": 11.588733,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:eUu22pOg_RWZPQ3H1cpMuQ",
+        "local_image_path": "images/node447022319_google_1.jpg",
+        "distance_meters": 10.46,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 41.11,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-10-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eUu22pOg_RWZPQ3H1cpMuQ&heading=41&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/3800009677",
+    "osm_url": "https://www.openstreetmap.org/node/3800009677",
+    "name": "Bochara",
+    "category": "jewelry",
+    "category_key": "shop",
+    "lat": 48.160727,
+    "lon": 11.5748717,
+    "target_lat": 48.160727,
+    "target_lon": 11.5748717,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:6XEvsQL-cV7yx4Gv6h8Xdg",
+        "local_image_path": "images/node3800009677_google_1.jpg",
+        "distance_meters": 12.47,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 285.86,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-02-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=6XEvsQL-cV7yx4Gv6h8Xdg&heading=286&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/2488863121",
+    "osm_url": "https://www.openstreetmap.org/node/2488863121",
+    "name": "Due Fratelli",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1390646,
+    "lon": 11.5471649,
+    "target_lat": 48.1390646,
+    "target_lon": 11.5471649,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:IgYpMa5d-tLAPAKtzHrLeA",
+        "local_image_path": "images/node2488863121_google_1.jpg",
+        "distance_meters": 12.88,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 194.74,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-07-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=IgYpMa5d-tLAPAKtzHrLeA&heading=195&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/274617207",
+    "osm_url": "https://www.openstreetmap.org/node/274617207",
+    "name": "Taverna Paros",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.133918,
+    "lon": 11.6018567,
+    "target_lat": 48.133918,
+    "target_lon": 11.6018567,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:m0HtH6szC0UaqFdVGxDCKA",
+        "local_image_path": "images/node274617207_google_1.jpg",
+        "distance_meters": 14.07,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 299.88,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-04-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=m0HtH6szC0UaqFdVGxDCKA&heading=300&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/332790692",
+    "osm_url": "https://www.openstreetmap.org/node/332790692",
+    "name": "Lam",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1489423,
+    "lon": 11.5723733,
+    "target_lat": 48.1489423,
+    "target_lon": 11.5723733,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:DyB9O2IMBSXd7H_9jTpaHw",
+        "local_image_path": "images/node332790692_google_1.jpg",
+        "distance_meters": 11.51,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 42.54,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=DyB9O2IMBSXd7H_9jTpaHw&heading=43&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/417672176",
+    "osm_url": "https://www.openstreetmap.org/node/417672176",
+    "name": "Bartu Bio-Eis & Bio-Pizza",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1607861,
+    "lon": 11.5829938,
+    "target_lat": 48.1607861,
+    "target_lon": 11.5829938,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:nvQ7vU4Pqh2DQtrurDfOxw",
+        "local_image_path": "images/node417672176_google_1.jpg",
+        "distance_meters": 11.15,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 186.78,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-02-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=nvQ7vU4Pqh2DQtrurDfOxw&heading=187&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/4946017133",
+    "osm_url": "https://www.openstreetmap.org/node/4946017133",
+    "name": "Oasis",
+    "category": "furniture",
+    "category_key": "shop",
+    "lat": 48.1297285,
+    "lon": 11.5758889,
+    "target_lat": 48.1297285,
+    "target_lon": 11.5758889,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:nvdsfhOoSHVc5OuZWO4R5Q",
+        "local_image_path": "images/node4946017133_google_1.jpg",
+        "distance_meters": 9.52,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 128.54,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-05-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=nvdsfhOoSHVc5OuZWO4R5Q&heading=129&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1309258950",
+    "osm_url": "https://www.openstreetmap.org/node/1309258950",
+    "name": "Rossmann",
+    "category": "chemist",
+    "category_key": "shop",
+    "lat": 48.1586143,
+    "lon": 11.5479092,
+    "target_lat": 48.1586143,
+    "target_lon": 11.5479092,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:KsmA0LqVlq0Kcd9AxI4UPw",
+        "local_image_path": "images/node1309258950_google_1.jpg",
+        "distance_meters": 20.3,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 154.64,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-02-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=KsmA0LqVlq0Kcd9AxI4UPw&heading=155&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/4882098640",
+    "osm_url": "https://www.openstreetmap.org/node/4882098640",
+    "name": "Schott Hörsysteme",
+    "category": "hearing_aids",
+    "category_key": "shop",
+    "lat": 48.0782778,
+    "lon": 11.5076041,
+    "target_lat": 48.0783458,
+    "target_lon": 11.5073026,
+    "target_source": "entrance",
+    "entrance_node_id": 2310091681,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:fjVu5_slv00xdjsWyfuXMw",
+        "local_image_path": "images/node4882098640_google_1.jpg",
+        "distance_meters": 14.81,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 92.24,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-04-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=fjVu5_slv00xdjsWyfuXMw&heading=92&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/13194431464",
+    "osm_url": "https://www.openstreetmap.org/node/13194431464",
+    "name": "Regenbogenhaus",
+    "category": "community_centre",
+    "category_key": "amenity",
+    "lat": 48.1271109,
+    "lon": 11.5851705,
+    "target_lat": 48.1271109,
+    "target_lon": 11.5851705,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:JB5-OP-Tiqs0X14JPZXtOQ",
+        "local_image_path": "images/node13194431464_google_1.jpg",
+        "distance_meters": 10.22,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 70.06,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-07-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=JB5-OP-Tiqs0X14JPZXtOQ&heading=70&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/6470559996",
+    "osm_url": "https://www.openstreetmap.org/node/6470559996",
+    "name": "Vinzenzmurr",
+    "category": "butcher",
+    "category_key": "shop",
+    "lat": 48.1349803,
+    "lon": 11.5693401,
+    "target_lat": 48.1349803,
+    "target_lon": 11.5693401,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:SZAmsdrT51z7it9zMQqUFA",
+        "local_image_path": "images/node6470559996_google_1.jpg",
+        "distance_meters": 11.43,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 15.27,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=SZAmsdrT51z7it9zMQqUFA&heading=15&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/853161792",
+    "osm_url": "https://www.openstreetmap.org/node/853161792",
+    "name": "Dr. Röntzsch",
+    "category": "doctors",
+    "category_key": "amenity",
+    "lat": 48.2494536,
+    "lon": 11.6472431,
+    "target_lat": 48.2495326,
+    "target_lon": 11.647209,
+    "target_source": "entrance",
+    "entrance_node_id": 1365563224,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:2lzVUbmapiyTstC7iCPhiQ",
+        "local_image_path": "images/node853161792_google_1.jpg",
+        "distance_meters": 19.09,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 183.39,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=2lzVUbmapiyTstC7iCPhiQ&heading=183&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/4906046269",
+    "osm_url": "https://www.openstreetmap.org/node/4906046269",
+    "name": "HA Vietnamese Cuisine",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1355576,
+    "lon": 11.5404389,
+    "target_lat": 48.1355576,
+    "target_lon": 11.5404389,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:jXdMSShSinpMcqYoq73fpw",
+        "local_image_path": "images/node4906046269_google_1.jpg",
+        "distance_meters": 10.38,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 178.38,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-05-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=jXdMSShSinpMcqYoq73fpw&heading=178&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1813639851",
+    "osm_url": "https://www.openstreetmap.org/node/1813639851",
+    "name": "Juwelier Walther",
+    "category": "jewelry",
+    "category_key": "shop",
+    "lat": 48.1546596,
+    "lon": 11.5332136,
+    "target_lat": 48.1546596,
+    "target_lon": 11.5332136,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:EBL8zEoKOeiQ9SN5tfOV8A",
+        "local_image_path": "images/node1813639851_google_1.jpg",
+        "distance_meters": 22.43,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 68.67,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=EBL8zEoKOeiQ9SN5tfOV8A&heading=69&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/308960788",
+    "osm_url": "https://www.openstreetmap.org/node/308960788",
+    "name": "Münchner Backstube",
+    "category": "bakery",
+    "category_key": "shop",
+    "lat": 48.1866096,
+    "lon": 11.5626444,
+    "target_lat": 48.1866096,
+    "target_lon": 11.5626444,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:vl5OGra6TonFVoH1y25mbA",
+        "local_image_path": "images/node308960788_google_1.jpg",
+        "distance_meters": 21.25,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 80.19,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=vl5OGra6TonFVoH1y25mbA&heading=80&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1377284559",
+    "osm_url": "https://www.openstreetmap.org/node/1377284559",
+    "name": "Pipeline Store München",
+    "category": "e-cigarette",
+    "category_key": "shop",
+    "lat": 48.1182219,
+    "lon": 11.582564,
+    "target_lat": 48.1182219,
+    "target_lon": 11.582564,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:_lR0NZI9RgCYzOWZ_JhTOw",
+        "local_image_path": "images/node1377284559_google_1.jpg",
+        "distance_meters": 12.26,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 291.74,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=_lR0NZI9RgCYzOWZ_JhTOw&heading=292&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1272946458",
+    "osm_url": "https://www.openstreetmap.org/node/1272946458",
+    "name": "Kellner",
+    "category": "hairdresser",
+    "category_key": "shop",
+    "lat": 48.1126332,
+    "lon": 11.7024463,
+    "target_lat": 48.1126332,
+    "target_lon": 11.7024463,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:KWJRI0FyAIa68StoBCIzrA",
+        "local_image_path": "images/node1272946458_google_1.jpg",
+        "distance_meters": 13.52,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 302.33,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-11-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=KWJRI0FyAIa68StoBCIzrA&heading=302&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/4706738338",
+    "osm_url": "https://www.openstreetmap.org/node/4706738338",
+    "name": "Riem Kebab'up 23",
+    "category": "fast_food",
+    "category_key": "amenity",
+    "lat": 48.1294176,
+    "lon": 11.6944004,
+    "target_lat": 48.1294176,
+    "target_lon": 11.6944004,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:nYXL87pt4IcTPCA9vBx4OA",
+        "local_image_path": "images/node4706738338_google_1.jpg",
+        "distance_meters": 10.69,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 175.49,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-06-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=nYXL87pt4IcTPCA9vBx4OA&heading=175&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/291103853",
+    "osm_url": "https://www.openstreetmap.org/node/291103853",
+    "name": "Café Lehel",
+    "category": "cafe",
+    "category_key": "amenity",
+    "lat": 48.1410265,
+    "lon": 11.5886975,
+    "target_lat": 48.1410265,
+    "target_lon": 11.5886975,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:akEAqf5xXv6tUqno1N_qsg",
+        "local_image_path": "images/node291103853_google_1.jpg",
+        "distance_meters": 12.1,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 267.64,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-06-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=akEAqf5xXv6tUqno1N_qsg&heading=268&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1363204217",
+    "osm_url": "https://www.openstreetmap.org/node/1363204217",
+    "name": "KiB Kardiologie in Bogenhausen",
+    "category": "doctors",
+    "category_key": "amenity",
+    "lat": 48.1433044,
+    "lon": 11.6045116,
+    "target_lat": 48.1433044,
+    "target_lon": 11.6045116,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:z6sXhycOA9_GPzJnwjLQ_w",
+        "local_image_path": "images/node1363204217_google_1.jpg",
+        "distance_meters": 17.12,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 184.82,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-06-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=z6sXhycOA9_GPzJnwjLQ_w&heading=185&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/854428230",
+    "osm_url": "https://www.openstreetmap.org/node/854428230",
+    "name": "St. Quirin Apotheke",
+    "category": "pharmacy",
+    "category_key": "amenity",
+    "lat": 48.1620154,
+    "lon": 11.4135747,
+    "target_lat": 48.1619839,
+    "target_lon": 11.4135056,
+    "target_source": "entrance",
+    "entrance_node_id": 11087454549,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:9pbPqsAUdBclSgmPZsbFvQ",
+        "local_image_path": "images/node854428230_google_1.jpg",
+        "distance_meters": 18.58,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 333.03,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-05-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9pbPqsAUdBclSgmPZsbFvQ&heading=333&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1041461322",
+    "osm_url": "https://www.openstreetmap.org/node/1041461322",
+    "name": "Habe die Ehre! Digga",
+    "category": "beverages",
+    "category_key": "shop",
+    "lat": 48.1505631,
+    "lon": 11.557309,
+    "target_lat": 48.1505631,
+    "target_lon": 11.557309,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:VfMFbYPCXvU-wUhjFGDecw",
+        "local_image_path": "images/node1041461322_google_1.jpg",
+        "distance_meters": 9.8,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 51.8,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-01-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=VfMFbYPCXvU-wUhjFGDecw&heading=52&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/10277750581",
+    "osm_url": "https://www.openstreetmap.org/node/10277750581",
+    "name": "Deutsche Post und DHL",
+    "category": "post_office",
+    "category_key": "amenity",
+    "lat": 48.1313339,
+    "lon": 11.5678683,
+    "target_lat": 48.1313252,
+    "target_lon": 11.5678922,
+    "target_source": "entrance",
+    "entrance_node_id": 10277737248,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:DQJs8z05cpH_YsdwYJ4bUw",
+        "local_image_path": "images/node10277750581_google_1.jpg",
+        "distance_meters": 23.63,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 227.45,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-06-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=DQJs8z05cpH_YsdwYJ4bUw&heading=227&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/269699000",
+    "osm_url": "https://www.openstreetmap.org/node/269699000",
+    "name": "Höflinger",
+    "category": "bakery",
+    "category_key": "shop",
+    "lat": 48.1426545,
+    "lon": 11.4611525,
+    "target_lat": 48.1426545,
+    "target_lon": 11.4611525,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:c14fxopr8nPsCGpwiMsnAg",
+        "local_image_path": "images/node269699000_google_1.jpg",
+        "distance_meters": 12.85,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 311.53,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=c14fxopr8nPsCGpwiMsnAg&heading=312&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/2430324388",
+    "osm_url": "https://www.openstreetmap.org/node/2430324388",
+    "name": "K&K Kilim Kebaphaus",
+    "category": "fast_food",
+    "category_key": "amenity",
+    "lat": 48.1231771,
+    "lon": 11.5415127,
+    "target_lat": 48.1231771,
+    "target_lon": 11.5415127,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:_Z9rjQRPR3n7N3zT9Aj_QQ",
+        "local_image_path": "images/node2430324388_google_1.jpg",
+        "distance_meters": 13.18,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 358.18,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-05-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=_Z9rjQRPR3n7N3zT9Aj_QQ&heading=358&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/331178770",
+    "osm_url": "https://www.openstreetmap.org/node/331178770",
+    "name": "Sultan",
+    "category": "bakery",
+    "category_key": "shop",
+    "lat": 48.0987573,
+    "lon": 11.6604519,
+    "target_lat": 48.0987573,
+    "target_lon": 11.6604519,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:PmfcCM4MdWX3fhKoqHAuDg",
+        "local_image_path": "images/node331178770_google_1.jpg",
+        "distance_meters": 13.45,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 129.09,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-11-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=PmfcCM4MdWX3fhKoqHAuDg&heading=129&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/9959635834",
+    "osm_url": "https://www.openstreetmap.org/node/9959635834",
+    "name": "Alissa In Beautyland",
+    "category": "beauty",
+    "category_key": "shop",
+    "lat": 48.1092875,
+    "lon": 11.5784157,
+    "target_lat": 48.1092138,
+    "target_lon": 11.578316,
+    "target_source": "entrance",
+    "entrance_node_id": 479432045,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:IWd-Atm0I6rINVNltz1Xmw",
+        "local_image_path": "images/node9959635834_google_1.jpg",
+        "distance_meters": 6.92,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 288.86,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-06-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=IWd-Atm0I6rINVNltz1Xmw&heading=289&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "way/349183909",
+    "osm_url": "https://www.openstreetmap.org/way/349183909",
+    "name": "Hofpfisterei",
+    "category": "bakery",
+    "category_key": "shop",
+    "lat": 48.1411878,
+    "lon": 11.5610316,
+    "target_lat": 48.1411878,
+    "target_lon": 11.5610316,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:En5pjWcfK6MylrCmTS-Vbw",
+        "local_image_path": "images/way349183909_google_1.jpg",
+        "distance_meters": 8.08,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 115.61,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=En5pjWcfK6MylrCmTS-Vbw&heading=116&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/346102520",
+    "osm_url": "https://www.openstreetmap.org/node/346102520",
+    "name": "Bibulus",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1631897,
+    "lon": 11.5840622,
+    "target_lat": 48.1631897,
+    "target_lon": 11.5840622,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:GBLR9WiGRjvzrYEKTl03ag",
+        "local_image_path": "images/node346102520_google_1.jpg",
+        "distance_meters": 17.04,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 140.55,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-02-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=GBLR9WiGRjvzrYEKTl03ag&heading=141&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/5319885261",
+    "osm_url": "https://www.openstreetmap.org/node/5319885261",
+    "name": "Schwabinger Hausarztpraxis",
+    "category": "doctors",
+    "category_key": "amenity",
+    "lat": 48.1583339,
+    "lon": 11.5692728,
+    "target_lat": 48.1583339,
+    "target_lon": 11.5692728,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:Of1ZNxeJ2ped7Vbg3ZtZlA",
+        "local_image_path": "images/node5319885261_google_1.jpg",
+        "distance_meters": 19.12,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 102.31,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-02-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Of1ZNxeJ2ped7Vbg3ZtZlA&heading=102&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1349329397",
+    "osm_url": "https://www.openstreetmap.org/node/1349329397",
+    "name": "glitch – Queerfeministischer Buchladen",
+    "category": "books",
+    "category_key": "shop",
+    "lat": 48.1517865,
+    "lon": 11.5739138,
+    "target_lat": 48.1517865,
+    "target_lon": 11.5739138,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:eL73ZOIN7vG-RLrH2WXxAw",
+        "local_image_path": "images/node1349329397_google_1.jpg",
+        "distance_meters": 11.18,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 135.87,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eL73ZOIN7vG-RLrH2WXxAw&heading=136&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/2734075634",
+    "osm_url": "https://www.openstreetmap.org/node/2734075634",
+    "name": "Tanpopo",
+    "category": "cafe",
+    "category_key": "amenity",
+    "lat": 48.1492081,
+    "lon": 11.5459041,
+    "target_lat": 48.1492081,
+    "target_lon": 11.5459041,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:oZ57SlpoogE-A6zREnPbmQ",
+        "local_image_path": "images/node2734075634_google_1.jpg",
+        "distance_meters": 9.89,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 303.6,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-07-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oZ57SlpoogE-A6zREnPbmQ&heading=304&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/7142451481",
+    "osm_url": "https://www.openstreetmap.org/node/7142451481",
+    "name": "Lan Anh",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1654972,
+    "lon": 11.5649556,
+    "target_lat": 48.1654972,
+    "target_lon": 11.5649556,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:ShSkxH0cIIejqHwOlwYW3A",
+        "local_image_path": "images/node7142451481_google_1.jpg",
+        "distance_meters": 15.31,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 79.76,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ShSkxH0cIIejqHwOlwYW3A&heading=80&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/2032557400",
+    "osm_url": "https://www.openstreetmap.org/node/2032557400",
+    "name": "Bäckerei Ziegler",
+    "category": "bakery",
+    "category_key": "shop",
+    "lat": 48.1193083,
+    "lon": 11.5381089,
+    "target_lat": 48.1193083,
+    "target_lon": 11.5381089,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:yQLb3vz9VBnjN4ahlo1-DA",
+        "local_image_path": "images/node2032557400_google_1.jpg",
+        "distance_meters": 15.72,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 261.78,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-05-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=yQLb3vz9VBnjN4ahlo1-DA&heading=262&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/983851108",
+    "osm_url": "https://www.openstreetmap.org/node/983851108",
+    "name": "Radldiscount",
+    "category": "bicycle",
+    "category_key": "shop",
+    "lat": 48.1389241,
+    "lon": 11.5339256,
+    "target_lat": 48.1389664,
+    "target_lon": 11.5339598,
+    "target_source": "entrance",
+    "entrance_node_id": 2460953140,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:-mfX-bvrRpJV3T_MUN6xgA",
+        "local_image_path": "images/node983851108_google_1.jpg",
+        "distance_meters": 10.27,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 289.22,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-mfX-bvrRpJV3T_MUN6xgA&heading=289&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1309258801",
+    "osm_url": "https://www.openstreetmap.org/node/1309258801",
+    "name": "Polnische Spezialitäten Lukullus",
+    "category": "supermarket",
+    "category_key": "shop",
+    "lat": 48.2074713,
+    "lon": 11.552568,
+    "target_lat": 48.2074713,
+    "target_lon": 11.552568,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:LmNeNuXWMwP012LCPJs_aw",
+        "local_image_path": "images/node1309258801_google_1.jpg",
+        "distance_meters": 14.44,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 24.72,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-07-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=LmNeNuXWMwP012LCPJs_aw&heading=25&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/508830396",
+    "osm_url": "https://www.openstreetmap.org/node/508830396",
+    "name": "Isarflimmern",
+    "category": "pub",
+    "category_key": "amenity",
+    "lat": 48.1088586,
+    "lon": 11.5385416,
+    "target_lat": 48.1088586,
+    "target_lon": 11.5385416,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:lEM0Q42Wd-qWHqKQd2ObLA",
+        "local_image_path": "images/node508830396_google_1.jpg",
+        "distance_meters": 13.44,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 234.88,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-04-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=lEM0Q42Wd-qWHqKQd2ObLA&heading=235&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "way/1235575665",
+    "osm_url": "https://www.openstreetmap.org/way/1235575665",
+    "name": "Heideck-Apotheke",
+    "category": "pharmacy",
+    "category_key": "amenity",
+    "lat": 48.1611725,
+    "lon": 11.5404317,
+    "target_lat": 48.1611725,
+    "target_lon": 11.5404317,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:HqIF9D5E8YWZL9WSkqcKMA",
+        "local_image_path": "images/way1235575665_google_1.jpg",
+        "distance_meters": 21.4,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 151.88,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-02-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=HqIF9D5E8YWZL9WSkqcKMA&heading=152&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/983758523",
+    "osm_url": "https://www.openstreetmap.org/node/983758523",
+    "name": "Maison Massard",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1255529,
+    "lon": 11.5978279,
+    "target_lat": 48.1255529,
+    "target_lon": 11.5978279,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:edavjSNgcCX5pMXfFEq_qA",
+        "local_image_path": "images/node983758523_google_1.jpg",
+        "distance_meters": 15.63,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 178.89,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-01-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=edavjSNgcCX5pMXfFEq_qA&heading=179&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1660556280",
+    "osm_url": "https://www.openstreetmap.org/node/1660556280",
+    "name": "Forty Four",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1319066,
+    "lon": 11.57122,
+    "target_lat": 48.1319066,
+    "target_lon": 11.57122,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:k-nOlZNpcDFugag13HQUEw",
+        "local_image_path": "images/node1660556280_google_1.jpg",
+        "distance_meters": 17.69,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 54.26,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=k-nOlZNpcDFugag13HQUEw&heading=54&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/677214309",
+    "osm_url": "https://www.openstreetmap.org/node/677214309",
+    "name": "Trattoria Quattro Mori",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1143868,
+    "lon": 11.4789882,
+    "target_lat": 48.1143868,
+    "target_lon": 11.4789882,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:M2uKYCUJvwuP5m1DlqlKew",
+        "local_image_path": "images/node677214309_google_1.jpg",
+        "distance_meters": 17.49,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 109.98,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-05-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=M2uKYCUJvwuP5m1DlqlKew&heading=110&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/7643756202",
+    "osm_url": "https://www.openstreetmap.org/node/7643756202",
+    "name": "LOTTO-Annahmestelle Sharmili",
+    "category": "lottery",
+    "category_key": "shop",
+    "lat": 48.1584637,
+    "lon": 11.4153676,
+    "target_lat": 48.1584252,
+    "target_lon": 11.4153391,
+    "target_source": "entrance",
+    "entrance_node_id": 7643756203,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:wFj30yb_2qn7Aee7vNB26A",
+        "local_image_path": "images/node7643756202_google_1.jpg",
+        "distance_meters": 10.36,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 74.69,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=wFj30yb_2qn7Aee7vNB26A&heading=75&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/3623407594",
+    "osm_url": "https://www.openstreetmap.org/node/3623407594",
+    "name": "Antiquariat Dr. Hell",
+    "category": "books",
+    "category_key": "shop",
+    "lat": 48.1244312,
+    "lon": 11.5807282,
+    "target_lat": 48.1244312,
+    "target_lon": 11.5807282,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:0qGCjp7NWuk7UDcAekSrew",
+        "local_image_path": "images/node3623407594_google_1.jpg",
+        "distance_meters": 8.59,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 203.21,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=0qGCjp7NWuk7UDcAekSrew&heading=203&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/289400347",
+    "osm_url": "https://www.openstreetmap.org/node/289400347",
+    "name": "Atrium Apotheke",
+    "category": "pharmacy",
+    "category_key": "amenity",
+    "lat": 48.1461933,
+    "lon": 11.6406721,
+    "target_lat": 48.1462518,
+    "target_lon": 11.6407435,
+    "target_source": "entrance",
+    "entrance_node_id": 2466482410,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:_m-sQBM4xSHbBzks7X7hVw",
+        "local_image_path": "images/node289400347_google_1.jpg",
+        "distance_meters": 20.32,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 4.55,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-08-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=_m-sQBM4xSHbBzks7X7hVw&heading=5&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/6289755717",
+    "osm_url": "https://www.openstreetmap.org/node/6289755717",
+    "name": "Setara Kosmetik & Hairstyling",
+    "category": "beauty",
+    "category_key": "shop",
+    "lat": 48.1123888,
+    "lon": 11.5710939,
+    "target_lat": 48.1123888,
+    "target_lon": 11.5710939,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:LkPxdhIeX3M3KDIID0BHrQ",
+        "local_image_path": "images/node6289755717_google_1.jpg",
+        "distance_meters": 14.61,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 277.56,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=LkPxdhIeX3M3KDIID0BHrQ&heading=278&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/4198893606",
+    "osm_url": "https://www.openstreetmap.org/node/4198893606",
+    "name": "Backstube Wünsche",
+    "category": "bakery",
+    "category_key": "shop",
+    "lat": 48.1408389,
+    "lon": 11.518859,
+    "target_lat": 48.1409043,
+    "target_lon": 11.5188273,
+    "target_source": "entrance",
+    "entrance_node_id": 3779257079,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:u4zQRVSmeyOBOXuvp1OpAQ",
+        "local_image_path": "images/node4198893606_google_1.jpg",
+        "distance_meters": 10.57,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 148.23,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=u4zQRVSmeyOBOXuvp1OpAQ&heading=148&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/967333872",
+    "osm_url": "https://www.openstreetmap.org/node/967333872",
+    "name": "Potlatsch",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1397919,
+    "lon": 11.50003,
+    "target_lat": 48.1397919,
+    "target_lon": 11.50003,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:4Y0yRTMb084H3G39OQCTAA",
+        "local_image_path": "images/node967333872_google_1.jpg",
+        "distance_meters": 14.12,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 12.8,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=4Y0yRTMb084H3G39OQCTAA&heading=13&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/628598549",
+    "osm_url": "https://www.openstreetmap.org/node/628598549",
+    "name": "Stadt-Apotheke Garching",
+    "category": "pharmacy",
+    "category_key": "amenity",
+    "lat": 48.2492453,
+    "lon": 11.6523178,
+    "target_lat": 48.2492453,
+    "target_lon": 11.6523178,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:zvmqZ5IF_DWl5aYjrj0e3A",
+        "local_image_path": "images/node628598549_google_1.jpg",
+        "distance_meters": 12.19,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 162.81,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zvmqZ5IF_DWl5aYjrj0e3A&heading=163&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1233566876",
+    "osm_url": "https://www.openstreetmap.org/node/1233566876",
+    "name": "Backhaus Ikram",
+    "category": "bakery",
+    "category_key": "shop",
+    "lat": 48.1772937,
+    "lon": 11.4618396,
+    "target_lat": 48.1772937,
+    "target_lon": 11.4618396,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:Q5szDmJ7plf11hG9GuYurw",
+        "local_image_path": "images/node1233566876_google_1.jpg",
+        "distance_meters": 13.42,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 244.76,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Q5szDmJ7plf11hG9GuYurw&heading=245&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/258553035",
+    "osm_url": "https://www.openstreetmap.org/node/258553035",
+    "name": "Isabella",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1555224,
+    "lon": 11.5702919,
+    "target_lat": 48.1555224,
+    "target_lon": 11.5702919,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:0a8dU8ubm2ZeC7pm-dgYqw",
+        "local_image_path": "images/node258553035_google_1.jpg",
+        "distance_meters": 10.33,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 12.62,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-01-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=0a8dU8ubm2ZeC7pm-dgYqw&heading=13&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/291103863",
+    "osm_url": "https://www.openstreetmap.org/node/291103863",
+    "name": "Butchery",
+    "category": "butcher",
+    "category_key": "shop",
+    "lat": 48.1413264,
+    "lon": 11.5852241,
+    "target_lat": 48.1413264,
+    "target_lon": 11.5852241,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:uKQCGZdYQG_JLOfRxp7RHA",
+        "local_image_path": "images/node291103863_google_1.jpg",
+        "distance_meters": 13.46,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 195.21,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-06-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=uKQCGZdYQG_JLOfRxp7RHA&heading=195&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/656252917",
+    "osm_url": "https://www.openstreetmap.org/node/656252917",
+    "name": "ShaoKao",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1370195,
+    "lon": 11.5726604,
+    "target_lat": 48.1370944,
+    "target_lon": 11.5725005,
+    "target_source": "entrance",
+    "entrance_node_id": 2643777310,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:Mk3haUwOKUJXoVp6D-YGDg",
+        "local_image_path": "images/node656252917_google_1.jpg",
+        "distance_meters": 11.12,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 281.67,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-01-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Mk3haUwOKUJXoVp6D-YGDg&heading=282&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/4217489806",
+    "osm_url": "https://www.openstreetmap.org/node/4217489806",
+    "name": "Canada Goose",
+    "category": "clothes",
+    "category_key": "shop",
+    "lat": 48.1407078,
+    "lon": 11.5763111,
+    "target_lat": 48.1407078,
+    "target_lon": 11.5763111,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:AZULKPfXt2J6s7IKkzqkHw",
+        "local_image_path": "images/node4217489806_google_1.jpg",
+        "distance_meters": 17.25,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 346.68,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-01-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=AZULKPfXt2J6s7IKkzqkHw&heading=347&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/5771083654",
+    "osm_url": "https://www.openstreetmap.org/node/5771083654",
+    "name": "Steinbeißer",
+    "category": "alcohol",
+    "category_key": "shop",
+    "lat": 48.1328371,
+    "lon": 11.5963457,
+    "target_lat": 48.1328371,
+    "target_lon": 11.5963457,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:s7BapeiKqryoKzeSzxjYHw",
+        "local_image_path": "images/node5771083654_google_1.jpg",
+        "distance_meters": 11.02,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 34.2,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-06-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=s7BapeiKqryoKzeSzxjYHw&heading=34&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1741354240",
+    "osm_url": "https://www.openstreetmap.org/node/1741354240",
+    "name": "GuShu Hotpot",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.0939156,
+    "lon": 11.4994939,
+    "target_lat": 48.0939156,
+    "target_lon": 11.4994939,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:2I89O0v8p4l5MMVQo0Bz1Q",
+        "local_image_path": "images/node1741354240_google_1.jpg",
+        "distance_meters": 15.29,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 290.14,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=2I89O0v8p4l5MMVQo0Bz1Q&heading=290&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/10538342291",
+    "osm_url": "https://www.openstreetmap.org/node/10538342291",
+    "name": "The Spirited Goat",
+    "category": "cafe",
+    "category_key": "amenity",
+    "lat": 48.1603544,
+    "lon": 11.5741097,
+    "target_lat": 48.1603544,
+    "target_lon": 11.5741097,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:MdxTz9Gow2JogUcxWb2UFA",
+        "local_image_path": "images/node10538342291_google_1.jpg",
+        "distance_meters": 14.03,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 219.74,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=MdxTz9Gow2JogUcxWb2UFA&heading=220&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1804130930",
+    "osm_url": "https://www.openstreetmap.org/node/1804130930",
+    "name": "thiloscholze antiquitäten",
+    "category": "furniture",
+    "category_key": "shop",
+    "lat": 48.1481942,
+    "lon": 11.5749949,
+    "target_lat": 48.1481942,
+    "target_lon": 11.5749949,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:RoZKRg115tk5kt12OhD9VA",
+        "local_image_path": "images/node1804130930_google_1.jpg",
+        "distance_meters": 10.58,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 3.11,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-07-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=RoZKRg115tk5kt12OhD9VA&heading=3&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/6689509688",
+    "osm_url": "https://www.openstreetmap.org/node/6689509688",
+    "name": "Targobank",
+    "category": "bank",
+    "category_key": "amenity",
+    "lat": 48.1408948,
+    "lon": 11.5623327,
+    "target_lat": 48.1409478,
+    "target_lon": 11.5626006,
+    "target_source": "entrance",
+    "entrance_node_id": 11708788174,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:ZCI9P0Ostc3PzjWJlcLbng",
+        "local_image_path": "images/node6689509688_google_1.jpg",
+        "distance_meters": 10.57,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 338.37,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-01-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ZCI9P0Ostc3PzjWJlcLbng&heading=338&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/389528610",
+    "osm_url": "https://www.openstreetmap.org/node/389528610",
+    "name": "dm",
+    "category": "chemist",
+    "category_key": "shop",
+    "lat": 48.1111412,
+    "lon": 11.5955747,
+    "target_lat": 48.1111248,
+    "target_lon": 11.595737,
+    "target_source": "entrance",
+    "entrance_node_id": 3327312100,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:gt9uy4_mOMYggTcj7uiB1Q",
+        "local_image_path": "images/node389528610_google_1.jpg",
+        "distance_meters": 22.01,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 60.11,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-07-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=gt9uy4_mOMYggTcj7uiB1Q&heading=60&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/4442513662",
+    "osm_url": "https://www.openstreetmap.org/node/4442513662",
+    "name": "italique Restaurant Café",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1291318,
+    "lon": 11.531855,
+    "target_lat": 48.1290983,
+    "target_lon": 11.5318857,
+    "target_source": "entrance",
+    "entrance_node_id": 4442513483,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:2ucKlIM8Bm2xg55A7cyUTQ",
+        "local_image_path": "images/node4442513662_google_1.jpg",
+        "distance_meters": 12.3,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 314.28,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-08-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=2ucKlIM8Bm2xg55A7cyUTQ&heading=314&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1358008218",
+    "osm_url": "https://www.openstreetmap.org/node/1358008218",
+    "name": "Kiosk & Cafe Keiser",
+    "category": "kiosk",
+    "category_key": "shop",
+    "lat": 48.1242445,
+    "lon": 11.5805804,
+    "target_lat": 48.1242445,
+    "target_lon": 11.5805804,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:KhxY3D7wYMcBpKNoGr3qfw",
+        "local_image_path": "images/node1358008218_google_1.jpg",
+        "distance_meters": 12.69,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 300.17,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=KhxY3D7wYMcBpKNoGr3qfw&heading=300&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/4471846445",
+    "osm_url": "https://www.openstreetmap.org/node/4471846445",
+    "name": "Joker's Bar",
+    "category": "pub",
+    "category_key": "amenity",
+    "lat": 48.1399407,
+    "lon": 11.5322614,
+    "target_lat": 48.1399407,
+    "target_lon": 11.5322614,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:ubTnkrq-iOKXVaBqLe330Q",
+        "local_image_path": "images/node4471846445_google_1.jpg",
+        "distance_meters": 17.46,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 194.67,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ubTnkrq-iOKXVaBqLe330Q&heading=195&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "way/396782649",
+    "osm_url": "https://www.openstreetmap.org/way/396782649",
+    "name": "Postfiliale 507",
+    "category": "post_office",
+    "category_key": "amenity",
+    "lat": 48.0782309,
+    "lon": 11.5065188,
+    "target_lat": 48.0783886,
+    "target_lon": 11.5067548,
+    "target_source": "entrance",
+    "entrance_node_id": 2310091684,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:PmMb-mB6e-qjUj3xgVs2_w",
+        "local_image_path": "images/way396782649_google_1.jpg",
+        "distance_meters": 20.02,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 217.07,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=PmMb-mB6e-qjUj3xgVs2_w&heading=217&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/430262657",
+    "osm_url": "https://www.openstreetmap.org/node/430262657",
+    "name": "Behring-Apotheke",
+    "category": "pharmacy",
+    "category_key": "amenity",
+    "lat": 48.1184738,
+    "lon": 11.5402927,
+    "target_lat": 48.1184738,
+    "target_lon": 11.5402927,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:3NoZxvdvSBg6Y5_fdkkT9A",
+        "local_image_path": "images/node430262657_google_1.jpg",
+        "distance_meters": 11.46,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 29.87,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-05-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=3NoZxvdvSBg6Y5_fdkkT9A&heading=30&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1324405334",
+    "osm_url": "https://www.openstreetmap.org/node/1324405334",
+    "name": "Burak Süpermarket",
+    "category": "supermarket",
+    "category_key": "shop",
+    "lat": 48.2091494,
+    "lon": 11.5638423,
+    "target_lat": 48.2091494,
+    "target_lon": 11.5638423,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:VLCpTyBdpPKJ2FLo1pReZA",
+        "local_image_path": "images/node1324405334_google_1.jpg",
+        "distance_meters": 11.76,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 339.73,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-02-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=VLCpTyBdpPKJ2FLo1pReZA&heading=340&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/291103849",
+    "osm_url": "https://www.openstreetmap.org/node/291103849",
+    "name": "Liebighof im Lehel",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1407803,
+    "lon": 11.5906741,
+    "target_lat": 48.140797,
+    "target_lon": 11.5906817,
+    "target_source": "entrance",
+    "entrance_node_id": 4632181455,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:Ry1JT-pLdUKxySl8SlniYQ",
+        "local_image_path": "images/node291103849_google_1.jpg",
+        "distance_meters": 11.53,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 236.78,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-06-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Ry1JT-pLdUKxySl8SlniYQ&heading=237&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1813636671",
+    "osm_url": "https://www.openstreetmap.org/node/1813636671",
+    "name": "Praxis Guggenberger",
+    "category": "dentist",
+    "category_key": "amenity",
+    "lat": 48.1313602,
+    "lon": 11.5628318,
+    "target_lat": 48.1313602,
+    "target_lon": 11.5628318,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:ovfPB0927zbHh4REfNHYcw",
+        "local_image_path": "images/node1813636671_google_1.jpg",
+        "distance_meters": 18.58,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 140.26,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ovfPB0927zbHh4REfNHYcw&heading=140&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/13785109014",
+    "osm_url": "https://www.openstreetmap.org/node/13785109014",
+    "name": "Kathrin Hofmann",
+    "category": "beauty",
+    "category_key": "shop",
+    "lat": 48.168623,
+    "lon": 11.5843002,
+    "target_lat": 48.168623,
+    "target_lon": 11.5843002,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:v2ppegxd0DsDA3QB-ESJ9A",
+        "local_image_path": "images/node13785109014_google_1.jpg",
+        "distance_meters": 11.82,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 177.51,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-02-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=v2ppegxd0DsDA3QB-ESJ9A&heading=178&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/2470188237",
+    "osm_url": "https://www.openstreetmap.org/node/2470188237",
+    "name": "Queer Studio Munich",
+    "category": "hairdresser",
+    "category_key": "shop",
+    "lat": 48.1332076,
+    "lon": 11.6037423,
+    "target_lat": 48.1332076,
+    "target_lon": 11.6037423,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:P6EyKU2TzbjPc3oj0uhv_A",
+        "local_image_path": "images/node2470188237_google_1.jpg",
+        "distance_meters": 11.76,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 222.53,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-06-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=P6EyKU2TzbjPc3oj0uhv_A&heading=223&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/7449193997",
+    "osm_url": "https://www.openstreetmap.org/node/7449193997",
+    "name": "Wimmer",
+    "category": "bakery",
+    "category_key": "shop",
+    "lat": 48.1570996,
+    "lon": 11.642104,
+    "target_lat": 48.1570996,
+    "target_lon": 11.642104,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:l8KGF3Gr5YCMSYXmNBlQMQ",
+        "local_image_path": "images/node7449193997_google_1.jpg",
+        "distance_meters": 12.79,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 89.94,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=l8KGF3Gr5YCMSYXmNBlQMQ&heading=90&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1346105294",
+    "osm_url": "https://www.openstreetmap.org/node/1346105294",
+    "name": "HM. Lotto",
+    "category": "stationery",
+    "category_key": "shop",
+    "lat": 48.1222389,
+    "lon": 11.5883739,
+    "target_lat": 48.1222389,
+    "target_lon": 11.5883739,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:a2y-ovkzGPGzM8fBHCVrXw",
+        "local_image_path": "images/node1346105294_google_1.jpg",
+        "distance_meters": 11.74,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 347.0,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=a2y-ovkzGPGzM8fBHCVrXw&heading=347&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/10189282835",
+    "osm_url": "https://www.openstreetmap.org/node/10189282835",
+    "name": "Motiv Juwelier",
+    "category": "jewelry",
+    "category_key": "shop",
+    "lat": 48.1179582,
+    "lon": 11.5827468,
+    "target_lat": 48.1179582,
+    "target_lon": 11.5827468,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:a0lycLX6QA0l6eqlX7LQpw",
+        "local_image_path": "images/node10189282835_google_1.jpg",
+        "distance_meters": 21.58,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 218.86,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-05-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=a0lycLX6QA0l6eqlX7LQpw&heading=219&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "way/311013471",
+    "osm_url": "https://www.openstreetmap.org/way/311013471",
+    "name": "Carglass",
+    "category": "car_repair",
+    "category_key": "shop",
+    "lat": 48.1147562,
+    "lon": 11.6168934,
+    "target_lat": 48.1147562,
+    "target_lon": 11.6168934,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:aKu8TsH0rYBoHxT-TPunZQ",
+        "local_image_path": "images/way311013471_google_1.jpg",
+        "distance_meters": 22.26,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 259.8,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-08-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=aKu8TsH0rYBoHxT-TPunZQ&heading=260&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "way/159674547",
+    "osm_url": "https://www.openstreetmap.org/way/159674547",
+    "name": "Schule an der Fürstenrieder Straße",
+    "category": "school",
+    "category_key": "amenity",
+    "lat": 48.1391167,
+    "lon": 11.5021681,
+    "target_lat": 48.1391798,
+    "target_lon": 11.5027993,
+    "target_source": "entrance",
+    "entrance_node_id": 8395502886,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:7N_brak2kdz5dX6ne0P6AQ",
+        "local_image_path": "images/way159674547_google_1.jpg",
+        "distance_meters": 13.32,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 249.97,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=7N_brak2kdz5dX6ne0P6AQ&heading=250&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/6581936567",
+    "osm_url": "https://www.openstreetmap.org/node/6581936567",
+    "name": "Smartphoneklinik München",
+    "category": "mobile_phone",
+    "category_key": "shop",
+    "lat": 48.1467896,
+    "lon": 11.4585947,
+    "target_lat": 48.1467982,
+    "target_lon": 11.4585965,
+    "target_source": "entrance",
+    "entrance_node_id": 6581936565,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:suF6H7RF9cTUytAYLTtZaw",
+        "local_image_path": "images/node6581936567_google_1.jpg",
+        "distance_meters": 13.62,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 155.66,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=suF6H7RF9cTUytAYLTtZaw&heading=156&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/371328813",
+    "osm_url": "https://www.openstreetmap.org/node/371328813",
+    "name": "GoBit",
+    "category": "fast_food",
+    "category_key": "amenity",
+    "lat": 48.159888,
+    "lon": 11.5823385,
+    "target_lat": 48.159888,
+    "target_lon": 11.5823385,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:zFFaQV2uJ4eR3wxfQjhufg",
+        "local_image_path": "images/node371328813_google_1.jpg",
+        "distance_meters": 12.06,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 324.65,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zFFaQV2uJ4eR3wxfQjhufg&heading=325&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/2335267875",
+    "osm_url": "https://www.openstreetmap.org/node/2335267875",
+    "name": "Zoom",
+    "category": "shoes",
+    "category_key": "shop",
+    "lat": 48.1309022,
+    "lon": 11.5760464,
+    "target_lat": 48.1309022,
+    "target_lon": 11.5760464,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:ljnN-MXa7fmzpJTkbqV-Kg",
+        "local_image_path": "images/node2335267875_google_1.jpg",
+        "distance_meters": 7.89,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 113.83,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-05-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ljnN-MXa7fmzpJTkbqV-Kg&heading=114&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/403754448",
+    "osm_url": "https://www.openstreetmap.org/node/403754448",
+    "name": "Sprizzeria",
+    "category": "pub",
+    "category_key": "amenity",
+    "lat": 48.1618313,
+    "lon": 11.5893459,
+    "target_lat": 48.1618313,
+    "target_lon": 11.5893459,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:KEH3RzOl8zkD-442lzkV8g",
+        "local_image_path": "images/node403754448_google_1.jpg",
+        "distance_meters": 13.05,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 282.83,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-10-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=KEH3RzOl8zkD-442lzkV8g&heading=283&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/11564879008",
+    "osm_url": "https://www.openstreetmap.org/node/11564879008",
+    "name": "Änderungsschneiderei",
+    "category": "tailor",
+    "category_key": "shop",
+    "lat": 48.143799,
+    "lon": 11.4578715,
+    "target_lat": 48.1439032,
+    "target_lon": 11.4577301,
+    "target_source": "entrance",
+    "entrance_node_id": 2607957962,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:dthIWwo_RYdt0_PMGQaZXg",
+        "local_image_path": "images/node11564879008_google_1.jpg",
+        "distance_meters": 24.12,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 295.83,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=dthIWwo_RYdt0_PMGQaZXg&heading=296&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/452068329",
+    "osm_url": "https://www.openstreetmap.org/node/452068329",
+    "name": "Man Fat",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1521807,
+    "lon": 11.573832,
+    "target_lat": 48.1521807,
+    "target_lon": 11.573832,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:rbVErssh8Zh5yJAnYNdmvQ",
+        "local_image_path": "images/node452068329_google_1.jpg",
+        "distance_meters": 12.88,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 303.99,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=rbVErssh8Zh5yJAnYNdmvQ&heading=304&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/936521058",
+    "osm_url": "https://www.openstreetmap.org/node/936521058",
+    "name": "BioHairSpa München",
+    "category": "hairdresser",
+    "category_key": "shop",
+    "lat": 48.1632189,
+    "lon": 11.5666222,
+    "target_lat": 48.1632189,
+    "target_lon": 11.5666222,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:Li_2BtbptH8rPJvlwrMSbQ",
+        "local_image_path": "images/node936521058_google_1.jpg",
+        "distance_meters": 13.81,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 175.5,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Li_2BtbptH8rPJvlwrMSbQ&heading=175&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "way/144333556",
+    "osm_url": "https://www.openstreetmap.org/way/144333556",
+    "name": "Kindertreff Bogenhausen",
+    "category": "kindergarten",
+    "category_key": "amenity",
+    "lat": 48.1415111,
+    "lon": 11.6221329,
+    "target_lat": 48.1415111,
+    "target_lon": 11.6221329,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:fxPzj8cts2bJ9BaTfFbhGQ",
+        "local_image_path": "images/way144333556_google_1.jpg",
+        "distance_meters": 13.96,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 93.72,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-08-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=fxPzj8cts2bJ9BaTfFbhGQ&heading=94&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/315484517",
+    "osm_url": "https://www.openstreetmap.org/node/315484517",
+    "name": "Pizza Burger Company",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.1086375,
+    "lon": 11.599458,
+    "target_lat": 48.1086375,
+    "target_lon": 11.599458,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:GCwxV845tJPEMiPwH9fuAg",
+        "local_image_path": "images/node315484517_google_1.jpg",
+        "distance_meters": 15.54,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 90.32,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-03-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=GCwxV845tJPEMiPwH9fuAg&heading=90&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/4955189849",
+    "osm_url": "https://www.openstreetmap.org/node/4955189849",
+    "name": "Kiosk46",
+    "category": "kiosk",
+    "category_key": "shop",
+    "lat": 48.1494909,
+    "lon": 11.5724476,
+    "target_lat": 48.1494909,
+    "target_lon": 11.5724476,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:9iguk_PRm-cv68Qi38tk1Q",
+        "local_image_path": "images/node4955189849_google_1.jpg",
+        "distance_meters": 11.49,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 121.71,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9iguk_PRm-cv68Qi38tk1Q&heading=122&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "way/237673903",
+    "osm_url": "https://www.openstreetmap.org/way/237673903",
+    "name": "Karwendel-Apotheke",
+    "category": "pharmacy",
+    "category_key": "amenity",
+    "lat": 48.134894,
+    "lon": 11.5096087,
+    "target_lat": 48.134894,
+    "target_lon": 11.5096087,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:auo9n2GUOoouoxZLP-_smQ",
+        "local_image_path": "images/way237673903_google_1.jpg",
+        "distance_meters": 18.36,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 91.86,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-05-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=auo9n2GUOoouoxZLP-_smQ&heading=92&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/13785109031",
+    "osm_url": "https://www.openstreetmap.org/node/13785109031",
+    "name": "Ritas Cosmetics",
+    "category": "beauty",
+    "category_key": "shop",
+    "lat": 48.1672218,
+    "lon": 11.581043,
+    "target_lat": 48.1671806,
+    "target_lon": 11.5809614,
+    "target_source": "entrance",
+    "entrance_node_id": 1357876971,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:ktoeT7fNWfv4UFUfyaxtpg",
+        "local_image_path": "images/node13785109031_google_1.jpg",
+        "distance_meters": 9.57,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 351.98,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ktoeT7fNWfv4UFUfyaxtpg&heading=352&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/7004327086",
+    "osm_url": "https://www.openstreetmap.org/node/7004327086",
+    "name": "Sugar Company",
+    "category": "beauty",
+    "category_key": "shop",
+    "lat": 48.136467,
+    "lon": 11.5686388,
+    "target_lat": 48.136467,
+    "target_lon": 11.5686388,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:raUiyfdEk7FkoUl0vcs5Lw",
+        "local_image_path": "images/node7004327086_google_1.jpg",
+        "distance_meters": 16.06,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 55.2,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-01-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=raUiyfdEk7FkoUl0vcs5Lw&heading=55&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "way/30820398",
+    "osm_url": "https://www.openstreetmap.org/way/30820398",
+    "name": "Münchner Stadtbibliothek",
+    "category": "library",
+    "category_key": "amenity",
+    "lat": 48.1471775,
+    "lon": 11.4615969,
+    "target_lat": 48.1472437,
+    "target_lon": 11.4614555,
+    "target_source": "entrance",
+    "entrance_node_id": 342146575,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:kZKXOtt1Son58lQb4RP54w",
+        "local_image_path": "images/way30820398_google_1.jpg",
+        "distance_meters": 10.86,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 42.09,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=kZKXOtt1Son58lQb4RP54w&heading=42&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/5328152109",
+    "osm_url": "https://www.openstreetmap.org/node/5328152109",
+    "name": "Lenas Änderungs - Schneiderei",
+    "category": "tailor",
+    "category_key": "shop",
+    "lat": 48.196042,
+    "lon": 11.5831245,
+    "target_lat": 48.196042,
+    "target_lon": 11.5831245,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:4iNDGkS03eOpX6CWUXX7ZA",
+        "local_image_path": "images/node5328152109_google_1.jpg",
+        "distance_meters": 21.8,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 353.73,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=4iNDGkS03eOpX6CWUXX7ZA&heading=354&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/2018137182",
+    "osm_url": "https://www.openstreetmap.org/node/2018137182",
+    "name": "Die Kleine Kneipe",
+    "category": "pub",
+    "category_key": "amenity",
+    "lat": 48.1152228,
+    "lon": 11.5787343,
+    "target_lat": 48.1152228,
+    "target_lon": 11.5787343,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:m8P26q2Cta6CO_BtwOeX8A",
+        "local_image_path": "images/node2018137182_google_1.jpg",
+        "distance_meters": 15.65,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 202.11,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=m8P26q2Cta6CO_BtwOeX8A&heading=202&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1645029382",
+    "osm_url": "https://www.openstreetmap.org/node/1645029382",
+    "name": "Terramoon",
+    "category": "telecommunication",
+    "category_key": "shop",
+    "lat": 48.1365457,
+    "lon": 11.560808,
+    "target_lat": 48.1365457,
+    "target_lon": 11.560808,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:9YBRh0ohgicpQN48LXRfPg",
+        "local_image_path": "images/node1645029382_google_1.jpg",
+        "distance_meters": 12.51,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 247.7,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-06-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9YBRh0ohgicpQN48LXRfPg&heading=248&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "way/64097306",
+    "osm_url": "https://www.openstreetmap.org/way/64097306",
+    "name": "Trattoria Olive",
+    "category": "restaurant",
+    "category_key": "amenity",
+    "lat": 48.189937,
+    "lon": 11.4667738,
+    "target_lat": 48.189937,
+    "target_lon": 11.4667738,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:A3gufKen6PQ_kijDXFMpAQ",
+        "local_image_path": "images/way64097306_google_1.jpg",
+        "distance_meters": 20.27,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 349.51,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-02-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=A3gufKen6PQ_kijDXFMpAQ&heading=350&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/1837401015",
+    "osm_url": "https://www.openstreetmap.org/node/1837401015",
+    "name": "Armor-lux",
+    "category": "clothes",
+    "category_key": "shop",
+    "lat": 48.1291948,
+    "lon": 11.6015386,
+    "target_lat": 48.1291948,
+    "target_lon": 11.6015386,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:9tMs5py-1jtwkj5bhNZ4nQ",
+        "local_image_path": "images/node1837401015_google_1.jpg",
+        "distance_meters": 10.84,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 158.03,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2022-05-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9tMs5py-1jtwkj5bhNZ4nQ&heading=158&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/296132239",
+    "osm_url": "https://www.openstreetmap.org/node/296132239",
+    "name": "Unnamed",
+    "category": "kiosk",
+    "category_key": "shop",
+    "lat": 48.1639036,
+    "lon": 11.5289283,
+    "target_lat": 48.1639036,
+    "target_lon": 11.5289283,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:Y0r88vxbL4Bf6iqq83LEZg",
+        "local_image_path": "images/node296132239_google_1.jpg",
+        "distance_meters": 9.85,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 168.73,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Y0r88vxbL4Bf6iqq83LEZg&heading=169&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "way/429543817",
+    "osm_url": "https://www.openstreetmap.org/way/429543817",
+    "name": "Schulzentrum Fürstenried-West",
+    "category": "school",
+    "category_key": "amenity",
+    "lat": 48.0907514,
+    "lon": 11.4816928,
+    "target_lat": 48.0911427,
+    "target_lon": 11.4810687,
+    "target_source": "entrance",
+    "entrance_node_id": 8786116008,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "limited",
+    "candidates": [
+      {
+        "image_id": "google:Ut4uWCTN3I0z0FF_FteucQ",
+        "local_image_path": "images/way429543817_google_1.jpg",
+        "distance_meters": 14.71,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 128.48,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Ut4uWCTN3I0z0FF_FteucQ&heading=128&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/4680262400",
+    "osm_url": "https://www.openstreetmap.org/node/4680262400",
+    "name": "Gül Saray",
+    "category": "fast_food",
+    "category_key": "amenity",
+    "lat": 48.1432453,
+    "lon": 11.4238401,
+    "target_lat": 48.1432453,
+    "target_lon": 11.4238401,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "no",
+    "candidates": [
+      {
+        "image_id": "google:lCyzI6dhNUqYArxMl5BbpQ",
+        "local_image_path": "images/node4680262400_google_1.jpg",
+        "distance_meters": 15.03,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 66.88,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=lCyzI6dhNUqYArxMl5BbpQ&heading=67&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  },
+  {
+    "poi_id": "node/295095058",
+    "osm_url": "https://www.openstreetmap.org/node/295095058",
+    "name": "Quellen-Apotheke",
+    "category": "pharmacy",
+    "category_key": "amenity",
+    "lat": 48.1467157,
+    "lon": 11.6403849,
+    "target_lat": 48.1467157,
+    "target_lon": 11.6403849,
+    "target_source": "poi",
+    "entrance_node_id": null,
+    "entrance_type": null,
+    "ground_truth_wheelchair": "yes",
+    "candidates": [
+      {
+        "image_id": "google:qQDvBElKZUYc9aHi805VJw",
+        "local_image_path": "images/node295095058_google_1.jpg",
+        "distance_meters": 19.57,
+        "angle_diff_degrees": 0.0,
+        "target_bearing_degrees": 103.23,
+        "camera_heading_degrees": null,
+        "angle_source": null,
+        "captured_at": "2023-09-01T00:00:00Z",
+        "is_pano": false,
+        "source_is_pano": true,
+        "pano_crop": {
+          "yaw_deg": 0.0,
+          "pitch_deg": -5,
+          "fov_deg": 70
+        },
+        "score": 1.0,
+        "sequence_id": null,
+        "mapillary_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=qQDvBElKZUYc9aHi805VJw&heading=103&pitch=-5",
+        "creator_username": "© 2026 Google",
+        "license": "Google Street View (Google Maps Platform terms; not open, do not redistribute or use for OSM)",
+        "provider": "google"
+      }
+    ]
+  }
+]
