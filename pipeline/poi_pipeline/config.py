@@ -95,6 +95,7 @@ class Settings(BaseSettings):
 
     # --- IO -----------------------------------------------------------------------
     output_dir: Path = Path("./data/vlm_ready")
+    eval_output_dir: Path = Path("./data/vlm_eval")  # used instead of output_dir in rated mode
     cache_dir: Path = Path("./data/cache/api")
     http_timeout_s: float = Field(default=60.0, gt=0)
     max_retries: int = Field(default=6, ge=0)

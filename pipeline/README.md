@@ -51,7 +51,8 @@ All settings, with defaults, are listed in [.env.example](.env.example).
 Before trusting the model on unrated places, check it on places where OSM already knows the answer:
 
 ```bash
-# 1. Same pipeline, but on places WITH wheelchair=yes|limited|no. Writes to data/vlm_eval/.
+# 1. Same pipeline, but on places WITH wheelchair=yes|limited|no. Writes to EVAL_OUTPUT_DIR
+#    (default data/vlm_eval/), never to OUTPUT_DIR, so answer keys don't leak into the real dataset.
 #    With --limit, the sample is balanced across yes/limited/no (seeded, reproducible).
 python pipeline/fetch_and_filter_pois.py --rated --limit 90 --bbox 48.06,11.36,48.25,11.72
 
@@ -82,8 +83,12 @@ Caveats: OSM ratings are themselves human-made and sometimes outdated, and `whee
 |---|---|
 | `vlm_input_manifest.json` | list of POIs with ≥ 1 usable image (format below) |
 | `pois_without_imagery.json` | the rest, each with a `reason` (`no_image_in_radius`, `no_image_facing_target`, `request_failed`, `download_failed`). In the product these become **volunteer missions**. |
+| `review.html` | **open this in a browser**: one card per place with its photos, OSM rating badge (rated mode), filters by rating / category / name, click a photo to enlarge |
+| `review.csv` | one row per place for Excel / Sheets (best image, distance, angle, date, links) |
 | `run_summary.json` | funnel counts per stage, label balance (rated mode), config used, attribution |
 | `images/` | `{osm_id}_{image_id}.jpg`, 1024 px Mapillary thumbnails |
+
+`review.html` and `review.csv` are written on every run. To rebuild them for existing folders without any API calls: `python pipeline/make_review.py data/vlm_eval data/vlm_ready`.
 
 Manifest entry:
 
