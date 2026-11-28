@@ -23,6 +23,12 @@ Uploads by an organisation (new places for the map, kept in data/uploads/ on thi
     GET  /uploads/images/<file>                 one uploaded photo
     POST /uploads/judge?poi_id=upload/ab12cd34  let the AI draft a rating for a place uploaded without one
 
+Bridge to the OpenStreetMap sandbox (pipeline/osm_bridge.py; the real OSM cannot be reached from here):
+
+    POST /osm/preview                           body = the UI's reviews (JSON list) -> what would be sent, per place
+    POST /osm/send                              same body -> sends it as one changeset to the sandbox. Needs
+                                                OSM_ACCESS_TOKEN (setup steps: pipeline/osm_bridge.py)
+
 Backend: Claude through the Anthropic API if ANTHROPIC_API_KEY is set (the photo leaves this machine),
 otherwise the local Ollama model (nothing leaves this machine). Force one with JUDGE_BACKEND=anthropic|ollama,
 pick the model with JUDGE_MODEL. Nothing is stored: the photo is deleted after the answer.
@@ -35,6 +41,8 @@ from urllib.parse import parse_qs, urlparse
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
+import osm_bridge
 import triage
 from quality import check as quality_check, feedback
 
@@ -245,7 +253,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):  # noqa: N802
         path = urlparse(self.path).path
         if path == "/health":
-            return self._send(200, {"ok": True, "backend": BACKEND, "model": MODEL, "uploads": True})
+            return self._send(200, {"ok": True, "backend": BACKEND, "model": MODEL, "uploads": True, "osm": True})
         if path == "/uploads.json":
             with _uploads_lock:
                 return self._send(200, load_uploads())
@@ -265,10 +273,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):  # noqa: N802
         url = urlparse(self.path)
-        if url.path not in ("/judge", "/uploads", "/uploads/inspect", "/uploads/judge"):
+        if url.path not in ("/judge", "/uploads", "/uploads/inspect", "/uploads/judge", "/osm/preview", "/osm/send"):
             return self._send(404, {"error": "Not found."})
         if self.headers.get("Origin") and not self._origin():
             return self._send(403, {"error": "This service only answers pages opened from this computer."})
+        if url.path.startswith("/osm/"):
+            return self._osm(url.path)
         if url.path == "/uploads/judge":
             try:
                 return self._send(200, judge_upload(parse_qs(url.query).get("poi_id", [""])[0]))
@@ -299,6 +309,24 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as error:  # noqa: BLE001 - e.g. Ollama is not running
             return self._send(502, {"error": f"The AI could not be reached: {error}"})
         self._send(200, result)
+
+    def _osm(self, path):
+        """Preview or send the UI's reviews. The target is always the sandbox."""
+        length = int(self.headers.get("Content-Length") or 0)
+        if not 0 < length <= 2 * 1024 * 1024:
+            return self._send(400, {"error": "Send the reviews as a JSON list (at most 2 MB)."})
+        token = osm_bridge.env_value("OSM_ACCESS_TOKEN")
+        try:
+            reviews = json.loads(self.rfile.read(length))
+            if path == "/osm/send":
+                return self._send(200, osm_bridge.send(reviews, token))
+            return self._send(200, osm_bridge.preview(reviews, token))
+        except ValueError as error:           # includes malformed JSON
+            return self._send(400, {"error": str(error)})
+        except PermissionError as error:
+            return self._send(401, {"error": str(error), "code": "no_token"})
+        except Exception as error:  # noqa: BLE001 - network problems, or the sandbox refused the change
+            return self._send(502, {"error": f"The OpenStreetMap sandbox could not be reached or refused the change: {error}"})
 
     def log_message(self, fmt, *args):
         sys.stderr.write(f"{time.strftime('%H:%M:%S')} {fmt % args}\n")

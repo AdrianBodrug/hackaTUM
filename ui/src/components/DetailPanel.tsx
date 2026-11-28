@@ -3,6 +3,7 @@ import type { LoadedPoi } from '../data/source';
 import { profileTypeOf } from '../config/profileTypes';
 import type { Rating } from '../data/types';
 import { KIND_LABEL, pinState } from '../rating';
+import { FEATURES } from '../config/features';
 import { confirmableRating, isReviewable, needsDoorPhoto } from '../review';
 import { PhotoViewer } from './PhotoViewer';
 import { Pin } from './Pin';
@@ -264,7 +265,11 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
       </section>
 
       {isReviewable(poi) && (
-        <p className="muted small">Reviews stay in this browser. Nothing is sent to OpenStreetMap or Wheelmap.</p>
+        <p className="muted small">
+          {FEATURES.osmBridge
+            ? 'Reviews stay in this browser. Nothing goes to OpenStreetMap unless you choose "Send to OpenStreetMap".'
+            : 'Reviews stay in this browser. Nothing is sent to OpenStreetMap or Wheelmap.'}
+        </p>
       )}
       {isReviewable(poi) && (
         <section aria-labelledby="review-heading" className="actions">

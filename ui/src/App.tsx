@@ -3,6 +3,8 @@ import { DetailPanel } from './components/DetailPanel';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Filters, matches, NO_FILTER } from './components/Filters';
 import { MapView } from './components/MapView';
+import { OsmBridge } from './components/OsmBridge';
+import { FEATURES } from './config/features';
 import { PlaceList } from './components/PlaceList';
 import { ReviewBar } from './components/ReviewBar';
 import { StatsBar } from './components/StatsBar';
@@ -41,6 +43,7 @@ export function App({ account, onSignOut }: AppProps = {}) {
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
+  const [bridgeOpen, setBridgeOpen] = useState(false);
   const [filter, setFilter] = useState(NO_FILTER);
   const [direction, setDirection] = useState<'forward' | 'back'>('forward');
   // Review mode is on while `queue` is set. The order is fixed when the mode starts.
@@ -178,7 +181,7 @@ export function App({ account, onSignOut }: AppProps = {}) {
   const onKey = useRef<(e: KeyboardEvent) => void>(() => {});
   onKey.current = (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if ((e.target as HTMLElement).closest('input, select, textarea, .leaflet-container')) return;
+    if ((e.target as HTMLElement).closest('input, select, textarea, dialog, .leaflet-container')) return;
     const key = e.key.toLowerCase();
     const ratings: Record<string, Rating> = { '1': 'yes', '2': 'limited', '3': 'no' };
     const confirmable = selected && confirmableRating(selected);
@@ -235,6 +238,12 @@ export function App({ account, onSignOut }: AppProps = {}) {
             Export reviews as JSON
           </button>
         )}
+        {dataset && FEATURES.osmBridge && (
+          <button type="button" className="btn" onClick={() => setBridgeOpen(true)}>
+            Send to OpenStreetMap
+          </button>
+        )}
+        {bridgeOpen && <OsmBridge pois={pois} mock={dataset?.mock ?? false} onClose={() => setBridgeOpen(false)} />}
         {account && onSignOut && (
           <span className="account">
             {account}

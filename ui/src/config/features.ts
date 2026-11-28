@@ -15,6 +15,8 @@ export const FEATURES = {
   photoCheck: !allOff && true,
   /** An organisation uploads its own photos as new places. Needs vision/judge_server.py. */
   uploads: !allOff && true,
+  /** "Send to OpenStreetMap": hands human-made reviews to OSM's sandbox (test server). Needs vision/judge_server.py. */
+  osmBridge: !allOff && true,
   /** Demo sign-in screen before the app (accepts anything, sends nothing). VITE_LOGIN=off skips it. */
   login: !allOff && import.meta.env.VITE_LOGIN !== 'off',
 };

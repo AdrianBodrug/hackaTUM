@@ -1,0 +1,20 @@
+.bridge {
+  width: min(36rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); padding: 1.4rem 1.5rem 1.2rem; border: 0; border-radius: 1.1rem;
+  background: #fff; color: var(--ink); box-shadow: 0 24px 70px rgb(0 0 0 / 0.35); overflow-y: auto;
+}
+.bridge::backdrop { background: rgb(15 23 42 / 0.45); backdrop-filter: blur(3px); }
+.bridge[open] { animation: bridge-in 260ms var(--ease-out); }
+@keyframes bridge-in { from { opacity: 0; transform: translateY(0.6rem) scale(0.98); } }
+.bridge h2 { font-size: 1.3125rem; letter-spacing: -0.015em; }
+.bridge h3 { margin-top: 1rem; font-size: 1rem; }
+.bridge p { margin-top: 0.6rem; }
+.bridge__target { padding: 0.55rem 0.7rem; border-radius: var(--radius); background: #e3ecfd; color: #0b2a66; }
+.bridge__places { display: flex; flex-direction: column; margin-top: 0.5rem; border-top: 1px solid var(--hairline); }
+.bridge__places li { display: grid; grid-template-columns: 1fr; gap: 0.1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--hairline); }
+.bridge__place { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 0.8rem; }
+.bridge details { margin-top: 0.8rem; }
+.bridge summary { cursor: pointer; font-weight: 600; }
+.bridge__setup { padding: 0.55rem 0.7rem; border-radius: var(--radius); background: #fff1cc; color: #4a3000; }
+.bridge__error { padding: 0.55rem 0.7rem; border-radius: var(--radius); background: #fde7e9; color: #8a1c1c; }
+.bridge__buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 1.2rem; }
+@media (prefers-reduced-motion: reduce) { .bridge[open] { animation: none; } }

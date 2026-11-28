@@ -18,6 +18,7 @@ The start commands are at the end of this page.
 | 4 | A or B | Open **Door photos**. Show "12 of 12 judged". Then **Choose or take a photo** and upload a photo of a door taken beforehand (or take one of the room's door). | "With a photo taken in front of the door, the same AI answers in a few seconds. So the app sends a volunteer to exactly the places where that photo is missing." |
 | 5 | B | Open **Measures**, drag the budget slider. Then **Needs a photo** with **Use demo location**. | "From the confirmed entrance profiles we rank what a city or a donor could fix first. The cost ranges here are placeholders." |
 | 6 | A or B | Optional, if there is time: open **Uploads**, choose two photos, set one position with **Pick on map**, add them. | "An organisation can also bring its own photos, one by one or as a table with positions and ratings it already knows. They become new places to review." |
+| 7 | A | Optional: click **Send to OpenStreetMap**. Show the list of what would be sent and the line "Test server". Press Send only if the sandbox token is set up. | "This is the last step: what a human confirmed goes to OpenStreetMap as one changeset. Today it goes to OSM's test server. For the real map, the community's import rules come first." |
 
 ## If something fails
 

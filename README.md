@@ -336,6 +336,22 @@ With a key the photo goes to Claude (about 3 to 5 s per photo); without one the 
 - **Table import:** choose the photos first, then a CSV file with one row per photo. Columns: `filename`, `lat`, `lon`, `name`, `category`, `rating` (`yes`, `limited` or `no`); only `filename` is required. German exports work too (semicolons, decimal commas, headers such as `Datei`, `Breite`, `Länge`, `Bewertung`). Rows and photos that find no partner are listed, nothing is guessed.
 - The same service stores the uploads, in `data/uploads/` (gitignored; set `UPLOAD_DIR` to move it). They are served as `GET /uploads.json` in the results format, see `docs/data-contract.md`. Without the service the view explains how to start it.
 
+**Bridge to OpenStreetMap (sandbox).** "Send to OpenStreetMap" in the top bar hands the ratings a human confirmed or corrected to OpenStreetMap's **sandbox**, a separate test server (`master.apis.dev.openstreetmap.org`). The real OpenStreetMap cannot be reached from the UI.
+
+- The dialog first shows what would be sent, place by place, and what is left out and why. Nothing leaves before "Send".
+- Each place gets one tag, `wheelchair=yes|limited|no`, in one changeset. AI drafts and "entrance not visible" are never sent, and a different rating already in the sandbox is not replaced.
+- The sandbox has its own small database, so our Munich places do not exist there: they are created as test copies (name and kind read from the live OSM, read-only).
+- It runs through the same local service (`vision/judge_server.py`), which uses `pipeline/osm_bridge.py` and Kacper's `pipeline/export_osm.py`. Previewing needs no account. Sending needs a sandbox account and a token, once:
+
+```bash
+# 1. create an account on https://master.apis.dev.openstreetmap.org (separate from the real OSM)
+# 2. register an application at https://master.apis.dev.openstreetmap.org/oauth2/applications/new
+#    redirect URI: urn:ietf:wg:oauth:2.0:oob   permission: "Modify the map"   untick "Confidential application"
+python pipeline/osm_bridge.py authorise <client id>   # prints a link: open it, allow, copy the code
+python pipeline/osm_bridge.py token <code>            # stores OSM_ACCESS_TOKEN in .env (gitignored)
+python pipeline/osm_bridge.py check                   # "Connected to the sandbox as: ..."
+```
+
 **Demo sign-in.** The app opens with a sign-in screen. It is a demo: any email and password are accepted, nothing is sent anywhere, the password is not kept, and the email is remembered only for the browser tab (it is shown as the credit on uploaded photos). `VITE_LOGIN=off` in `ui/.env.local` skips the screen; so does `VITE_EXTENSIONS=off`.
 
 **A frontier model instead of the local one.** `vision/triage.py` can send the same question and the same picture to Claude through the Anthropic API. On the 87 rated places this was clearly better than the small local model (see `data/eval/eval_report_sources_models.md`):
