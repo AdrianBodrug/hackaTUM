@@ -1,4 +1,4 @@
-# Pitch numbers (final, Sat 28 Nov, 19:30)
+# Pitch numbers (final, Sat 28 Nov, 20:40)
 
 Everything here was measured today on our own data, with the best model we had (Claude Opus 5.5).
 Numbers marked **estimate** are extrapolated from our sample and must be called that on a slide.
@@ -7,7 +7,8 @@ Method and all runs: `data/eval/eval_report_sources_models.md`.
 ## 1. One-line versions for slides
 
 - **42% of Munich's shops, cafés, doctors and offices have no wheelchair rating on Wheelmap** (7,702 of 18,320).
-- **From street photos alone, our AI drafts a rating for about 1 in 6 unrated places**, and a human confirms each one with a single key.
+- **From street photos alone, our AI drafts a rating for about 1 in 6 unrated places** (336 of 2,120 in our large Munich scan), and a human confirms each one with a single key.
+- **4,048 street photos judged in 51 minutes**, for 1,358 places.
 - **For the other 5 in 6, the app says exactly which door needs a photo**, instead of guessing.
 - **With a photo taken at the door, the AI answers in a few seconds** and caught every entrance with steps in our test.
 - **It never called a place with steps "accessible" on the 100 fresh test places**; across all 187 test places that happened once.
@@ -36,7 +37,25 @@ Random sample of 300 unrated Munich places.
 - The 247: 86 places have no photo at all; for 161 the AI says the photo does not show the doorstep (parked cars, too far, wrong building).
 - Every draft waits for a human. The AI never publishes a rating.
 
-**Estimate for all of Munich:** 16% of 7,702 unrated places is roughly **1,200 places** that could get a human-confirmed rating without anyone leaving their desk. The sample is 300 places, so read this as "about a thousand", not as a precise figure.
+### The same on a much larger scan (28 Nov, evening)
+
+The background scanner collected photos for every unrated place in 135 map tiles of Munich (`data/munich_scan/`). Claude Opus 5.5 judged all of them.
+
+| Step | Places | Share |
+|---|---|---|
+| Unrated places in the scanned tiles | 2,120 | 100% |
+| At least one street photo found | 1,358 | 64% |
+| **AI drafted a rating** (4,048 photos) | **336** | **16%** of all, 25% of those with a photo |
+| **Needs a photo taken at the door** | **1,784** | **84%** |
+
+- The 336 drafts: 181 "no step seen", 91 "one step", 64 "two or more steps". Most often doctors (34), kindergartens (31) and restaurants (22).
+- The 1,784: 762 places have no photo at all; for 1,022 the photos do not show the doorstep.
+- **Both runs give the same 16%**, on 300 and on 2,120 places. That is the number to put on a slide.
+- How often one photo is enough: Google Street View 13% (289 of 2,150), crops from 360° panoramas 13% (101 of 744), dashcam photos 6% (73 of 1,154).
+- The 4,048 photos took 51 minutes with 16 sessions in parallel. The tiles were scanned in order of priority (most unrated kindergartens, schools and doctors first), so this is not a random sample of Munich.
+- These photos were judged in Claude sessions instead of through the API: the same model and the same questions. On 21 photos we compared both ways and got the same answer 18 times.
+
+**Estimate for all of Munich:** 16% of 7,702 unrated places is roughly **1,200 places** that could get a human-confirmed rating without anyone leaving their desk. We measured 16% twice (300 and 2,120 places); still read it as "about a thousand", not as a precise figure.
 
 ## 4. Can the drafts be trusted? (places that already have a rating in OSM)
 
@@ -102,4 +121,5 @@ Same photos, same questions, same rules for every model. 87 rated places, Google
 ## 9. For the demo
 
 - Walk-through with what to say: [`docs/demo-script.md`](demo-script.md)
+- The large scan in the UI (2,120 places): `python3 ui/scripts/build_results.py data/munich_scan data/predictions/munich_scan_claude_opus_5_5_session.jsonl --out ui/public/data --area "Munich scan"`
 - Recorded fallback, 40 seconds with captions: [`docs/demo/demo-walkthrough.mp4`](demo/demo-walkthrough.mp4)

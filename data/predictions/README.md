@@ -5,6 +5,7 @@ One line per place, in the `ai` format of `docs/data-contract.md` plus `predicti
 
 | File | Places | Input |
 |---|---|---|
+| `munich_scan_claude_opus_5_5_session.jsonl` | 1,358 unrated | `data/munich_scan/` (4,048 photos, all photos per place, Claude Opus 5.5 in Claude sessions, 28 Nov): 336 drafts (181 no step seen, 91 one step, 64 two or more), 1,022 unclear |
 | `vlm_ready_v2.jsonl` | 125 unrated | `data/vlm_ready/` (prompt v2, best photo): 6 suggestions, 119 unclear |
 | `vlm_eval_v2.jsonl` | 87 rated | `data/vlm_eval/` (prompt v2, best photo): 4 answered, 0 false greens |
 | `vlm_eval_v1.jsonl` | 87 rated | `data/vlm_eval/` (prompt v1, all photos): all unclear |
