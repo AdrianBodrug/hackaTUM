@@ -19,7 +19,7 @@ export interface Candidate {
   creator_username: string | null;
   distance_meters: number;
   license: string; // "CC-BY-SA 4.0"
-  /** Optional. Where the photo comes from: "mapillary" (default), "panoramax", "kartaview", "wikimedia". */
+  /** Optional. Where the photo comes from: "mapillary" (default), "panoramax", "kartaview", "wikimedia", "google" (comparison only, not open). */
   provider?: string;
 }
 
