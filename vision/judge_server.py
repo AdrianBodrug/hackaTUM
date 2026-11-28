@@ -30,6 +30,10 @@ from quality import check as quality_check, feedback
 HOST, PORT = "127.0.0.1", int(os.environ.get("JUDGE_PORT", "8787"))
 BACKEND = os.environ.get("JUDGE_BACKEND") or ("anthropic" if os.environ.get("ANTHROPIC_API_KEY") else "ollama")
 MODEL = os.environ.get("JUDGE_MODEL") or (triage.DEFAULT_CLAUDE if BACKEND == "anthropic" else triage.DEFAULT_MODEL)
+# If the API cannot answer (no credit, no network), the local model takes over, so a live demo never
+# depends on the network. On photos taken at the door qwen3.8:27b was right 9 times out of 10 (about 30 s
+# per photo); the smaller default model is faster but calls some level doors "one step".
+LOCAL_FALLBACK = os.environ.get("JUDGE_LOCAL_MODEL", "qwen3.8:27b")
 MAX_BYTES = 20 * 1024 * 1024
 MAX_SIDE = 2048
 
@@ -50,18 +54,25 @@ def judge(image_bytes, name, kind):
         photo = {"image_id": "upload", "file": path, "dist_m": 3, "angle_off": None, "is_pano": False,
                  "bearing": None, "camera_angle": None}
         place = {"name": name or "unnamed", "type": kind or "place"}
-        answer, error = None, None
+        answer, error, used = None, None, MODEL
         if quality["issues"]:
             error = "quality"                     # as in triage.py: do not ask the model about an unusable photo
         elif BACKEND == "anthropic":
-            answer, error = triage.ask_claude(place, photo, MODEL, MAX_SIDE)
+            try:
+                answer, error = triage.ask_claude(place, photo, MODEL, MAX_SIDE)
+                if error and error.startswith("api_error"):
+                    raise RuntimeError(error)
+            except (SystemExit, Exception) as problem:  # noqa: BLE001 - any API failure: use the local model
+                sys.stderr.write(f"API failed ({problem}); using local model {LOCAL_FALLBACK}\n")
+                used = LOCAL_FALLBACK
+                answer, error = triage.ask_model(place, photo, LOCAL_FALLBACK, MAX_SIDE)
         else:
             answer, error = triage.ask_model(place, photo, MODEL, MAX_SIDE)
     finally:
         os.unlink(path)
     bucket, suggestion = triage.bucket(answer) if answer else ("no_usable_view", None)
     best = {**(answer or {}), "image_id": "upload", "quality_issues": quality["issues"]}
-    ai = triage.ui_answer({"bucket": bucket, "suggestion": suggestion}, best, MODEL)
+    ai = triage.ui_answer({"bucket": bucket, "suggestion": suggestion}, best, used)
     if answer and answer.get("step_height"):
         ai["profile"] = {"step_height": {"cannot_tell": "unclear"}.get(answer["step_height"], answer["step_height"])}
     return {"ai": ai, "bucket": bucket, "error": error, "quality_issues": quality["issues"],

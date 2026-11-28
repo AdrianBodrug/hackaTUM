@@ -142,7 +142,7 @@ CLAUDE_SCHEMA = {"type": "object", "additionalProperties": False,
 _claude = None
 # US dollars per million tokens (input, output), Anthropic list prices of 3 Nov 2026. Thinking is billed
 # as output. Used only for the running cost estimate and the --budget-usd stop.
-CLAUDE_PRICES = {"claude-fable-5-2": (8.0, 40.0), "claude-opus-5-5": (4.0, 20.0),
+CLAUDE_PRICES = {"claude-fable-5-2": (8.0, 40.0), "claude-opus-5-5": (4.0, 20.0), "claude-opus-4-7": (5.0, 25.0),
                  "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
 SPENT = {"input_tokens": 0, "output_tokens": 0, "calls": 0}
 
@@ -168,6 +168,7 @@ def ask_claude(place, im, model, max_side, crop=True, effort="medium"):
     prompt = PROMPT.format(name=place["name"] or "unnamed", type=place["type"], where=where(im, crop), dist=round(im["dist_m"] or 10))
     request = dict(
         model=model, max_tokens=16000,
+        thinking={"type": "adaptive"},      # on by default on the newest models; older ones need it said
         output_config={"effort": effort, "format": {"type": "json_schema", "schema": CLAUDE_SCHEMA}},
         messages=[{"role": "user", "content": [
             {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": encode(im, max_side, crop)}},
@@ -186,6 +187,9 @@ def ask_claude(place, im, model, max_side, crop=True, effort="medium"):
     except anthropic.APIStatusError as e:
         if e.status_code >= 500:
             sys.exit(f"Anthropic API: server error {e.status_code}. Start again later; finished photos are kept.")
+        if "credit balance" in str(e.message).lower() or e.status_code in (402, 403):
+            sys.exit("Anthropic API: the account has no credit left (or no access). Top it up under Plans & Billing "
+                     "and start again; finished photos are kept.")
         return None, f"api_error_{e.status_code}"
     except anthropic.APIConnectionError:
         sys.exit("Anthropic API: no connection. Check the network and start again; finished photos are kept.")
@@ -327,6 +331,10 @@ def main():
                             r, err = ask_model(p, im, a.model, a.max_side, crop=not a.no_crop)
                     except requests.RequestException as e:
                         sys.exit(f"Ollama call failed ({e}). Is `ollama serve` running and the model pulled?")
+                    if err and err.startswith("api_error"):
+                        # Not an answer about the photo: do not record it, so the next run asks again.
+                        print(f"  {p['osm_id']} {im['image_id']}: {err}, skipped (will be retried next run)")
+                        continue
                     b, s = bucket(r)
                     row.update(r or {}, error=err, bucket=b, suggestion=s)
                 fh.write(json.dumps(row) + "\n"); fh.flush()
