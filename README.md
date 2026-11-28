@@ -315,6 +315,17 @@ python3 vision/compare_runs.py data/vlm_eval/vlm_input_manifest.json data/predic
 
 False greens (AI says accessible, OSM says no) must stay at 0. More answers only count if they are also right.
 
+**A frontier model instead of the local one.** `vision/triage.py` can send the same question and the same picture to Claude through the Anthropic API. On the 87 rated places this was clearly better than the small local model (see `data/eval/eval_report_sources_models.md`):
+
+```bash
+pip install anthropic
+export ANTHROPIC_API_KEY=...            # never commit it
+python vision/triage.py data/vlm_ready/vlm_input_manifest.json --out data/vision/ready_claude.json \
+    --backend anthropic --all-images --max-side 2048        # default model: claude-opus-5-5
+```
+
+The photos leave the machine and every call costs money (roughly half a cent per photo on Claude Opus 5.5, an estimate). The run is resumable like the local one. This path has been exercised with a stand-in for the SDK only, not yet against the real API.
+
 `npm test` runs the unit tests (vitest).
 
 All data access goes through `ui/src/data/source.ts`. `VITE_DATA_SOURCE=rest` switches to a REST stub (`GET /pois`, `POST /pois/:id/review`) for a later backend; see `ui/.env.example`.

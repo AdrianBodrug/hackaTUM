@@ -132,6 +132,62 @@ def ask_model(place, im, model, max_side, crop=True):
     return last, "invalid_output"
 
 
+# ---- optional second backend: the Anthropic API (frontier model instead of a local one) ----------
+DEFAULT_CLAUDE = "claude-opus-5-5"
+# Same fields as SCHEMA, without the numeric and length limits that structured outputs do not take.
+CLAUDE_SCHEMA = {"type": "object", "additionalProperties": False,
+                 "properties": {**{k: {"type": "string", "enum": v} for k, v in ENUMS.items()},
+                                "confidence": {"type": "number"}, "evidence": {"type": "string"}},
+                 "required": list(ENUMS) + ["confidence", "evidence"]}
+_claude = None
+
+
+def ask_claude(place, im, model, max_side, crop=True, effort="medium"):
+    """Same question and same picture as ask_model(), answered by a Claude model through the API.
+
+    Needs `pip install anthropic` and credentials (ANTHROPIC_API_KEY or an `ant auth login` profile).
+    The photo leaves this machine. Each call costs money: roughly half a cent per photo on Claude Opus 5.5.
+    """
+    import anthropic
+    global _claude
+    if _claude is None:
+        _claude = anthropic.Anthropic()
+    prompt = PROMPT.format(name=place["name"] or "unnamed", type=place["type"], where=where(im, crop), dist=round(im["dist_m"] or 10))
+    request = dict(
+        model=model, max_tokens=16000,
+        output_config={"effort": effort, "format": {"type": "json_schema", "schema": CLAUDE_SCHEMA}},
+        messages=[{"role": "user", "content": [
+            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": encode(im, max_side, crop)}},
+            {"type": "text", "text": prompt}]}])
+    t = time.time()
+    try:
+        try:
+            # If a safety classifier declines the request, the API re-runs it on a fallback model.
+            response = _claude.beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **request)
+        except anthropic.BadRequestError:
+            response = _claude.messages.create(**request)      # model without server-side fallbacks
+    except anthropic.AuthenticationError:
+        sys.exit("Anthropic API: no valid credentials. Set ANTHROPIC_API_KEY (or run `ant auth login`) and start again.")
+    except anthropic.RateLimitError:
+        sys.exit("Anthropic API: rate limit reached. Wait a minute and start again; finished photos are kept.")
+    except anthropic.APIStatusError as e:
+        if e.status_code >= 500:
+            sys.exit(f"Anthropic API: server error {e.status_code}. Start again later; finished photos are kept.")
+        return None, f"api_error_{e.status_code}"
+    except anthropic.APIConnectionError:
+        sys.exit("Anthropic API: no connection. Check the network and start again; finished photos are kept.")
+    if response.stop_reason == "refusal":
+        return None, "refusal"
+    try:
+        answer = json.loads(json_part(next(b.text for b in response.content if b.type == "text")))
+    except (StopIteration, ValueError):
+        return None, "invalid_output"
+    if not valid(answer):
+        return answer, "invalid_output"
+    answer["seconds"] = round(time.time() - t, 1)
+    return answer, None
+
+
 def bucket(r):
     """Deterministic rules: model perception -> (bucket, suggestion). Never returns 'yes'."""
     if not valid(r) or r["entrance_visible"] != "clear" or r["view_problem"] != "none" or r["confidence"] < 0.5:
@@ -202,7 +258,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("candidates", help="vlm_input_manifest.json")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--backend", choices=["ollama", "anthropic"], default="ollama",
+                    help="ollama = local model (default); anthropic = Claude through the API (photos leave this machine)")
+    ap.add_argument("--model", default=None, help=f"default: {DEFAULT_MODEL} (ollama) or {DEFAULT_CLAUDE} (anthropic)")
+    ap.add_argument("--effort", default="medium", help="anthropic only: low | medium | high | xhigh | max")
     ap.add_argument("--limit", type=int, help="only the first N places (quick test)")
     ap.add_argument("--max-side", type=int, default=1024, help="resize longest side before sending")
     ap.add_argument("--all-images", action="store_true",
@@ -210,6 +269,7 @@ def main():
     ap.add_argument("--first-only", action="store_true", help="judge only the best-ranked image per place")
     ap.add_argument("--no-crop", action="store_true", help="send the full photo (prompt v1 behaviour)")
     a = ap.parse_args()
+    a.model = a.model or (DEFAULT_CLAUDE if a.backend == "anthropic" else DEFAULT_MODEL)
 
     places = load_candidates(a.candidates)[: a.limit]
     raw_path = a.out + ".raw.jsonl"
@@ -230,7 +290,10 @@ def main():
                     row.update(error="quality", bucket="no_usable_view", suggestion=None)
                 else:
                     try:
-                        r, err = ask_model(p, im, a.model, a.max_side, crop=not a.no_crop)
+                        if a.backend == "anthropic":
+                            r, err = ask_claude(p, im, a.model, a.max_side, crop=not a.no_crop, effort=a.effort)
+                        else:
+                            r, err = ask_model(p, im, a.model, a.max_side, crop=not a.no_crop)
                     except requests.RequestException as e:
                         sys.exit(f"Ollama call failed ({e}). Is `ollama serve` running and the model pulled?")
                     b, s = bucket(r)
