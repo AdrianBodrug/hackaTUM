@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 interface Props {
   left: number;
+  total: number;
   done: number;
   startedAt: number;
   finished: boolean;
@@ -17,7 +18,7 @@ function elapsedText(startedAt: number): string {
   return minutes < 1 ? 'under 1 minute' : plural(Math.round(minutes), 'minute');
 }
 
-export function ReviewBar({ left, done, startedAt, finished, onSkip, onBack, onExit }: Props) {
+export function ReviewBar({ left, total, done, startedAt, finished, onSkip, onBack, onExit }: Props) {
   const [, tick] = useState(0);
   useEffect(() => {
     const timer = window.setInterval(() => tick((n) => n + 1), 5000);
@@ -27,10 +28,15 @@ export function ReviewBar({ left, done, startedAt, finished, onSkip, onBack, onE
   return (
     <section className="review-bar" aria-label="Review mode">
       <p className="review-counter">
-        {plural(done, 'place')} reviewed in {elapsedText(startedAt)}
+        {/* Keyed by the number, so each finished review gives a small visual confirmation. */}
+        <span key={done} className="review-count">
+          {done}
+        </span>{' '}
+        {done === 1 ? 'place' : 'places'} reviewed in {elapsedText(startedAt)}
       </p>
-      <p>{finished ? 'Nothing left to review. Well done.' : `${plural(left, 'place')} left, least certain first.`}</p>
+      <progress className="review-progress" max={Math.max(1, total)} value={total - left} aria-label="Review progress" />
       <div className="review-nav">
+        <p>{finished ? 'Nothing left to review. Well done.' : `${left} left, least certain first`}</p>
         {!finished && (
           <>
             <button type="button" className="btn btn--small" onClick={onBack}>
@@ -45,12 +51,6 @@ export function ReviewBar({ left, done, startedAt, finished, onSkip, onBack, onE
           Exit review <kbd aria-hidden="true">Esc</kbd>
         </button>
       </div>
-      {!finished && (
-        <p className="muted small">
-          Keys: <kbd>C</kbd> confirm, <kbd>1</kbd> accessible, <kbd>2</kbd> partly, <kbd>3</kbd> not accessible,{' '}
-          <kbd>X</kbd> entrance not visible, <kbd>U</kbd> undo, <kbd>N</kbd> skip, <kbd>P</kbd> back, <kbd>Esc</kbd> exit.
-        </p>
-      )}
     </section>
   );
 }

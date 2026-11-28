@@ -17,8 +17,14 @@ const LEGEND: PinState[] = [
   { kind: 'unclear', verified: false },
 ];
 
+const PIN_SIZE = 30;
+/** The side panel floats over the left of the map on wide screens. Keep pins out from under it. */
+const panelInset = () => (window.matchMedia('(min-width: 801px)').matches ? 444 : 0);
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function icon(state: PinState, selected: boolean): L.DivIcon {
-  const size = selected ? 40 : 28;
+  // Same size for every pin. The selected one is scaled in CSS, so it grows from its centre.
+  const size = PIN_SIZE;
   return L.divIcon({
     className: selected ? 'pin pin--selected' : 'pin',
     html: pinSvg(state, size),
@@ -36,7 +42,8 @@ export function MapView({ pois, selectedId, onSelect }: Props) {
   select.current = onSelect;
 
   useEffect(() => {
-    const m = L.map(container.current!, { center: [48.15, 11.572], zoom: 15 });
+    const m = L.map(container.current!, { center: [48.15, 11.572], zoom: 15, zoomControl: false });
+    L.control.zoom({ position: 'topright' }).addTo(m);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -90,7 +97,11 @@ export function MapView({ pois, selectedId, onSelect }: Props) {
       }
     }
     if (!fitted.current && pois.length > 0) {
-      m.fitBounds(L.latLngBounds(pois.map((p) => [p.lat, p.lon])).pad(0.1));
+      m.fitBounds(L.latLngBounds(pois.map((p) => [p.lat, p.lon])), {
+        paddingTopLeft: [panelInset() + 32, 32],
+        paddingBottomRight: [32, 32],
+        animate: false,
+      });
       fitted.current = true;
     }
   }, [pois, selectedId]);
@@ -99,8 +110,14 @@ export function MapView({ pois, selectedId, onSelect }: Props) {
   useEffect(() => {
     const m = map.current;
     const entry = selectedId ? markers.current.get(selectedId) : undefined;
-    if (m && entry && !m.getBounds().pad(-0.15).contains(entry.marker.getLatLng())) {
-      m.panTo(entry.marker.getLatLng());
+    if (!m || !entry) return;
+    const inset = panelInset();
+    const at = m.latLngToContainerPoint(entry.marker.getLatLng());
+    const size = m.getSize();
+    const inView = at.x > inset + 48 && at.x < size.x - 48 && at.y > 48 && at.y < size.y - 48;
+    if (!inView) {
+      // Centre the pin in the part of the map the panel does not cover.
+      m.panTo(m.containerPointToLatLng(at.subtract([inset / 2, 0])), { animate: !reducedMotion() });
     }
   }, [selectedId]);
 

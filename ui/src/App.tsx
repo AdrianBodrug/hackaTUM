@@ -18,6 +18,7 @@ export function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const [filter, setFilter] = useState(NO_FILTER);
+  const [direction, setDirection] = useState<'forward' | 'back'>('forward');
   // Review mode is on while `queue` is set. The order is fixed when the mode starts.
   const [queue, setQueue] = useState<string[] | null>(null);
   const [session, setSession] = useState<{ startedAt: number | null; done: number }>({ startedAt: null, done: 0 });
@@ -52,6 +53,7 @@ export function App() {
   /** Review mode: go to the next unreviewed place after the current one, or back by one. */
   const step = (direction: 1 | -1, justReviewed?: string) => {
     if (!queue) return;
+    setDirection(direction === 1 ? 'forward' : 'back');
     const at = selectedId ? queue.indexOf(selectedId) : -1;
     if (direction === -1) {
       if (at > 0) setSelectedId(queue[at - 1]);
@@ -125,6 +127,7 @@ export function App() {
   const reviewBar = reviewing && (
     <ReviewBar
       left={todo.length}
+      total={queue?.length ?? 0}
       done={session.done}
       startedAt={session.startedAt ?? Date.now()}
       finished={todo.length === 0}
@@ -155,8 +158,12 @@ export function App() {
           </button>
         )}
       </header>
-      {dataset && <StatsBar pois={pois} />}
-      {dataset && <Filters filter={filter} shown={visible.length} total={pois.length} onChange={setFilter} />}
+      {dataset && (
+        <div className="subbar">
+          <StatsBar pois={pois} />
+          <Filters filter={filter} shown={visible.length} total={pois.length} onChange={setFilter} />
+        </div>
+      )}
       {error && (
         <p className="banner" role="alert">
           {error}
@@ -176,6 +183,7 @@ export function App() {
               onNotVisible={() => void onNotVisible(selected)}
               onUndo={() => void onUndo(selected)}
               showKeys={reviewing}
+              direction={reviewing ? direction : undefined}
               onClose={() => setSelectedId(null)}
             >
               {reviewBar}

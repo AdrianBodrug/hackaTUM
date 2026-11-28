@@ -10,6 +10,8 @@ interface Props {
   mock: boolean;
   /** Show the keyboard shortcut next to each button (review mode). */
   showKeys?: boolean;
+  /** Which way the reviewer is moving through the queue. The new place enters from that side. */
+  direction?: 'forward' | 'back';
   onRate: (rating: Rating) => void;
   onNotVisible: () => void;
   onUndo: () => void;
@@ -30,7 +32,7 @@ const date = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
 const Key = ({ k, show }: { k: string; show?: boolean }) => (show ? <kbd aria-hidden="true">{k}</kbd> : null);
 
-export function DetailPanel({ poi, mock, showKeys, onRate, onNotVisible, onUndo, onClose, children }: Props) {
+export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisible, onUndo, onClose, children }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const judged = Math.max(0, poi.candidates.findIndex((c) => c.image_id === poi.ai?.image_id));
   const [photoIndex, setPhotoIndex] = useState(judged);
@@ -52,6 +54,7 @@ export function DetailPanel({ poi, mock, showKeys, onRate, onNotVisible, onUndo,
   return (
     <article className="detail" aria-labelledby="detail-name">
       {children}
+      <div key={poi.poi_id} className="detail-body" data-direction={direction}>
       <div className="detail-head">
         <div>
           <h2 id="detail-name" ref={heading} tabIndex={-1}>
@@ -184,14 +187,17 @@ export function DetailPanel({ poi, mock, showKeys, onRate, onNotVisible, onUndo,
       </section>
 
       {isReviewable(poi) && (
+        <p className="muted small">Reviews stay in this browser. Nothing is sent to OpenStreetMap or Wheelmap.</p>
+      )}
+      {isReviewable(poi) && (
         <section aria-labelledby="review-heading" className="actions">
           <h3 id="review-heading">Your review</h3>
           {aiRating && (
-            <button type="button" className="btn btn--primary" onClick={() => onRate(aiRating)}>
+            <button type="button" className="btn btn--primary btn--wide" onClick={() => onRate(aiRating)}>
               Confirm: {KIND_LABEL[aiRating]} <Key k="C" show={showKeys} />
             </button>
           )}
-          <fieldset>
+          <fieldset className="segmented">
             <legend>{aiRating ? 'Or correct it to' : 'Rate it yourself'}</legend>
             {RATINGS.map((rating, i) => (
               <button
@@ -208,15 +214,15 @@ export function DetailPanel({ poi, mock, showKeys, onRate, onNotVisible, onUndo,
           </fieldset>
           <button
             type="button"
-            className="btn"
+            className="btn btn--wide"
             aria-pressed={review.status === 'entrance_not_visible'}
             onClick={onNotVisible}
           >
             Entrance not visible <Key k="X" show={showKeys} />
           </button>
-          <p className="muted small">Reviews stay in this browser. Nothing is sent to OpenStreetMap or Wheelmap.</p>
         </section>
       )}
+      </div>
     </article>
   );
 }
