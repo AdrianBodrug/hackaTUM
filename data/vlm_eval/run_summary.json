@@ -1,46 +1,53 @@
 {
-  "started_at": "2026-11-28T11:11:37.608917+00:00",
-  "finished_at": "2026-11-28T11:11:54.567158+00:00",
+  "started_at": "2026-11-28T14:16:07.067872+00:00",
+  "finished_at": "2026-11-28T14:18:34.317488+00:00",
   "dry_run": false,
   "limit": 150,
   "poi_mode": "rated",
   "ground_truth_labels": {
     "no": {
       "pois": 50,
-      "in_manifest": 30
+      "in_manifest": 37
     },
     "limited": {
       "pois": 50,
-      "in_manifest": 28
+      "in_manifest": 36
     },
     "yes": {
       "pois": 50,
-      "in_manifest": 29
+      "in_manifest": 33
     }
   },
   "poi_source": "data\\osm\\rated.geojson",
   "attribution": {
     "osm": "© OpenStreetMap contributors, ODbL 1.0",
-    "mapillary": "Images from Mapillary, CC-BY-SA 4.0"
+    "mapillary": "Images from Mapillary, CC-BY-SA 4.0",
+    "panoramax": "Images from Panoramax contributors, CC-BY-SA 4.0 / Etalab 2.0 (per image)"
   },
+  "image_providers": [
+    "mapillary",
+    "panoramax",
+    "wikimedia"
+  ],
+  "panoramax_failures": 0,
   "funnel": {
     "pois_total": 150,
     "pois_targeting_entrance": 23,
-    "pois_with_any_image_in_radius": 131,
-    "pois_with_facing_image": 87,
-    "pois_in_manifest": 87,
-    "images_returned_by_api": 9047,
+    "pois_with_any_image_in_radius": 132,
+    "pois_with_facing_image": 106,
+    "pois_in_manifest": 106,
+    "images_returned_by_api": 9534,
     "images_dropped_no_geometry": 0,
-    "images_dropped_distance": 4766,
+    "images_dropped_distance": 5018,
     "images_dropped_too_close": 12,
     "images_dropped_no_thumbnail": 13,
-    "images_dropped_pano": 806,
-    "images_dropped_too_old": 1521,
-    "images_dropped_no_heading": 0,
-    "images_dropped_angle": 1392,
-    "images_passed_filter": 537,
-    "images_selected": 217,
-    "images_downloaded": 217,
+    "images_dropped_pano": 0,
+    "images_dropped_too_old": 1555,
+    "images_dropped_no_heading": 2,
+    "images_dropped_angle": 1493,
+    "images_passed_filter": 1441,
+    "images_selected": 290,
+    "images_downloaded": 290,
     "images_already_on_disk": 0,
     "images_download_failed": 0,
     "mapillary_request_failures": 0
@@ -51,9 +58,19 @@
     "min_distance_meters": 2.0,
     "max_angle_diff_degrees": 55.0,
     "bbox_buffer_meters": 5.0,
-    "include_panoramas": false,
+    "include_panoramas": true,
+    "crop_panoramas": true,
+    "pano_fov_deg": 70.0,
+    "pano_pitch_deg": -5.0,
+    "pano_crop_px": 1024,
+    "civic_categories": "townhall,courthouse,library,theatre,museum",
+    "civic_search_radius_meters": 30.0,
+    "wikimedia_max_distance_m": 80.0,
     "allow_raw_compass_fallback": true,
     "max_image_age_years": 6.0,
+    "image_providers": "mapillary,panoramax,wikimedia",
+    "image_size": "2048",
+    "panoramax_url": "https://api.panoramax.xyz/api",
     "max_images_per_poi": 3,
     "weight_angle": 0.45,
     "weight_distance": 0.35,
@@ -61,7 +78,7 @@
     "recency_half_life_years": 3.0,
     "one_per_sequence_first": true,
     "poi_mode": "rated",
-    "amenity_types": "restaurant,cafe,fast_food,bar,pub,pharmacy,doctors,dentist,clinic,hospital,bank,post_office,library,townhall,cinema,theatre,school,university,kindergarten,community_centre,toilets",
+    "amenity_types": "restaurant,cafe,fast_food,bar,pub,pharmacy,doctors,dentist,clinic,hospital,bank,post_office,library,townhall,cinema,theatre,school,university,kindergarten,community_centre,toilets,courthouse",
     "include_shops": true,
     "use_osm_entrances": true,
     "entrance_max_offset_meters": 40.0,
@@ -72,6 +89,6 @@
     "cache_dir": "data\\cache\\api",
     "http_timeout_s": 60.0,
     "max_retries": 6,
-    "workers": 8
+    "workers": 6
   }
 }
