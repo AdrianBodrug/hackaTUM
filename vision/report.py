@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Static HTML results page for the triage: AI suggests, human decides. Opens from disk, no server.
+"""Static HTML results page for the triage: AI suggests, human decides. One self-contained file
+(photos embedded as small JPEGs), so it opens anywhere and can be shared.
 
   .venv/bin/python vision/report.py data/vision/eval_results.json [--labels data/eval/labels.csv]
          [--raw <results>.raw.jsonl] [--out data/vision/eval_results.html]
@@ -7,7 +8,9 @@
 One card per place (photo, bucket, suggestion, evidence, raw model answers). With OSM ratings in
 the results it also shows agreement, false greens and abstention; with --labels, what a human saw.
 """
-import argparse, csv, html, json, os, sys, time
+import argparse, base64, csv, html, io, json, os, sys, time
+
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, read_jsonl
@@ -57,6 +60,13 @@ def e(x):
     return html.escape(str(x))
 
 
+def embed(path, side=640):
+    img = Image.open(path).convert("RGB")
+    img.thumbnail((side, side))
+    buf = io.BytesIO(); img.save(buf, "JPEG", quality=78)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
 def card(p, raw, label, out_dir):
     im = p["image"] or {}
     pred, osm = to_prediction(p), p.get("osm_wheelchair")
@@ -67,7 +77,7 @@ def card(p, raw, label, out_dir):
     src = os.path.join(ROOT, im["file"]) if im.get("file") else None
     pic = '<div class="noimg">no photo</div>'
     if src and os.path.exists(src):
-        pic = f'<img loading="lazy" alt="{e(p["name"])}" src="{e(os.path.relpath(src, out_dir))}">'
+        pic = f'<img loading="lazy" alt="{e(p["name"])}" src="{embed(src)}">'
     if im.get("mapillary_url"):
         pic = f'<a href="{e(im["mapillary_url"])}" target="_blank" rel="noopener">{pic}</a>'
     lines = [f'<div class="name">{e(p["name"] or "unnamed")} <span class="type">{e(p["type"])}</span></div>',

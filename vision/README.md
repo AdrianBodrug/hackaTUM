@@ -48,8 +48,19 @@ python3 pipeline/evaluate_predictions.py data/vlm_eval/vlm_input_manifest.json d
 | `eval.py` | metrics vs OSM and vs human labels, Wilson 95% CIs |
 | `report.py` | self-contained HTML gallery of AI answers |
 
-## First result (28 Nov, 87 rated places, 217 Mapillary photos)
+## Results (28 Nov)
 
-Prompt v1 abstained on **all 87 places**: 0 ratings, **0 false greens**. Looking at the photos: they are mostly bike or dash cams driving along the shop front, so the door and its threshold are tiny, blocked, or seen from the side, even at 3–6 m. A human labelling the same photos blind (`data/eval/labels.csv`) matched OSM on 17 of 52 at first (chance level) and called 13 places with steps "no step". Street imagery is not enough to judge a 7 cm step; the AI correctly says so. Prompt v2 crops towards the place and no longer treats an unreadable sign as "wrong building".
+| | Mapillary street photos, v1 | Mapillary street photos, v2 | Photos taken in front of the door (control) | Human, blind, on the street photos |
+|---|---|---|---|---|
+| Places | 87 rated | 87 rated | 12 | 87 rated |
+| Entrance judged | 0 | 4 | **12** | 84 |
+| Rating right (vs OSM / expected) | – | 2 of 4 | **9 of 12** | 30 of 84 (36%, chance level) |
+| Places with steps flagged | – | 3 of 4 answers really have steps | **7 of 7** | – |
+| **False greens** | 0 | 0 | **0** | **19** |
+
+- **Street imagery can't show a 7 cm step.** The photos are mostly bike or dash cams driving along the shop front, so the door is tiny, blocked or seen from the side. Even "close and straight" photos (≤12 m, ±30°) were refused 20/20, so a stricter filter won't help.
+- **The AI is honest about it**: it refuses instead of guessing. A human labelling the same photos blind called 19 places with steps "no step".
+- **On photos taken in front of the door it works**: 12/12 entrances judged, every place with steps caught, 0 false greens. Its weak spot is step height (one 15–20 cm step read as low), so a human confirms every rating.
+- v2 = crop towards the place + an unreadable sign is no longer "wrong building". Full tables: `data/eval/eval_report_v2.md`, `data/eval/eval_report_control.md`, control photos and licences in `data/eval/control/`.
 
 Imagery © Mapillary contributors (CC BY-SA). Data © OpenStreetMap contributors (ODbL).

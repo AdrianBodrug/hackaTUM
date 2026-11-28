@@ -159,7 +159,8 @@ def ui_answer(rec, best, model):
             "name_match": False if best.get("view_problem") == "wrong_building" else None,
             "step_count": STEP_COUNT.get(best.get("steps"), "unclear") if rec["bucket"] != "no_usable_view" else "unclear",
             "ramp_visible": best.get("ramp_or_lift") == "yes",
-            "rating": rating, "confidence": best.get("confidence"),
+            # the model's confidence is about the steps; for an abstention it would read as "100% unclear"
+            "rating": rating, "confidence": best.get("confidence") if rating != "unclear" else None,
             "reasoning": (reason.rstrip(".") + "." + NOTE.get(rec["bucket"], "")).strip(". ") + "."}
 
 
