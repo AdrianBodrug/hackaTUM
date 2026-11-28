@@ -124,6 +124,7 @@ class FunnelStats(BaseModel):
     images_dropped_no_geometry: int = 0
     images_dropped_distance: int = 0
     images_dropped_too_close: int = 0
+    images_dropped_no_thumbnail: int = 0
     images_dropped_pano: int = 0
     images_dropped_too_old: int = 0
     images_dropped_no_heading: int = 0

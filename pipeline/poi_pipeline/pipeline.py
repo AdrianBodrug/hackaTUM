@@ -29,6 +29,7 @@ from .models import (
     ScoredImage,
 )
 from .overpass import fetch_pois
+from .review import write_review_files
 
 log = logging.getLogger(__name__)
 
@@ -69,6 +70,12 @@ def _no_imagery_reason(r: PoiResult) -> str:
     return "download_failed"
 
 
+def review_title(poi_mode: str) -> str:
+    if poi_mode == "rated":
+        return "Evaluation set: rated places (OSM rating shown)"
+    return "VLM input: unrated places"
+
+
 def _write_json(path: Path, data: Any) -> None:
     atomic_write_bytes(path, json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8"))
 
@@ -92,8 +99,13 @@ def run(
 
     # ---- Step 1: POIs --------------------------------------------------------------
     pois = sorted(fetch_pois(settings, session, cache, geojson_path), key=lambda p: (p.osm_type, p.osm_id))
-    if limit is not None:
-        pois = take_balanced(pois, limit) if settings.poi_mode == "rated" else pois[:limit]
+    if limit is not None and limit < len(pois):
+        if settings.poi_mode == "rated":
+            pois = take_balanced(pois, limit)
+        else:
+            # Seeded random sample: reproducible and spread over the whole area, unlike the first N ids
+            # (which are the oldest, mostly central OSM objects).
+            pois = sorted(random.Random(42).sample(pois, limit), key=lambda p: (p.osm_type, p.osm_id))
     log.info("processing %d POIs", len(pois))
 
     # ---- Steps 2 + 3: images near each POI, field-of-view filter, ranking -------------
@@ -161,7 +173,9 @@ def run(
 
     out = settings.output_dir
     out.mkdir(parents=True, exist_ok=True)
-    _write_json(out / MANIFEST_NAME, [m.model_dump(mode="json") for m in manifest])
+    manifest_json = [m.model_dump(mode="json") for m in manifest]
+    _write_json(out / MANIFEST_NAME, manifest_json)
+    write_review_files(out, manifest_json, review_title(settings.poi_mode))
     _write_json(out / NO_IMAGERY_NAME, without)
     summary = {
         "started_at": started.isoformat(),

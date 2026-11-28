@@ -65,9 +65,10 @@ def load_settings(args: argparse.Namespace) -> Settings:
     if args.rated:
         overrides["poi_mode"] = "rated"
     settings = Settings(**overrides)
-    # Keep evaluation data apart from the production dataset unless OUTPUT_DIR was set explicitly.
-    if settings.poi_mode == "rated" and "output_dir" not in settings.model_fields_set:
-        settings = settings.model_copy(update={"output_dir": Path("./data/vlm_eval")})
+    # Never mix evaluation data (with answer keys) into the production dataset: rated mode writes to
+    # EVAL_OUTPUT_DIR unless --output-dir is given on the command line.
+    if settings.poi_mode == "rated" and not args.output_dir:
+        settings = settings.model_copy(update={"output_dir": settings.eval_output_dir})
     return settings
 
 

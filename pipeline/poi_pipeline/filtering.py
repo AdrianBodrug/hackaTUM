@@ -37,6 +37,11 @@ def filter_images(
         if d < settings.min_distance_meters:
             stats.images_dropped_too_close += 1
             continue
+        if not img.thumb_1024_url:
+            # Some images (unprocessed / removed) have no thumbnail; drop before ranking so the
+            # next-best image takes the slot.
+            stats.images_dropped_no_thumbnail += 1
+            continue
         if img.is_pano and not settings.include_panoramas:
             stats.images_dropped_pano += 1
             continue

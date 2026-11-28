@@ -69,3 +69,15 @@ def test_normalise_predictions():
     assert normalise("No ") == "no" and normalise(None) == "unclear" and normalise("abstain") == "unclear"
     with pytest.raises(ValueError):
         normalise("maybe")
+
+
+def test_rated_mode_never_writes_into_output_dir(monkeypatch):
+    sys.path.insert(0, str(REPO / "pipeline"))
+    import fetch_and_filter_pois as cli
+
+    monkeypatch.setenv("OUTPUT_DIR", "./data/vlm_ready")  # as set in a typical .env
+    s = cli.load_settings(cli.parse_args(["--rated"]))
+    assert s.poi_mode == "rated" and s.output_dir == s.eval_output_dir != Path("./data/vlm_ready")
+    s = cli.load_settings(cli.parse_args(["--rated", "--output-dir", "x"]))
+    assert s.output_dir == Path("x")
+    assert cli.load_settings(cli.parse_args([])).output_dir == Path("./data/vlm_ready")
