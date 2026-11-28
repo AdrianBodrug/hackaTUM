@@ -112,7 +112,18 @@ def main() -> int:
     without = json.loads(without_path.read_text(encoding="utf-8")) if without_path.exists() else []
     answers = {r["poi_id"]: to_ai(r) for r in read_rows(args.predictions)} if args.predictions else {}
 
-    pois = [{**entry, "ai": answers.get(entry["poi_id"])} for entry in manifest]
+    # An answer is only shown next to the photos it was made from. If the photos of a place were
+    # replaced since the model ran (the answer names a photo that is no longer in the manifest),
+    # the answer is stale and is left out: the place counts as "not looked at yet".
+    stale = []
+    pois = []
+    for entry in manifest:
+        answer = answers.get(entry["poi_id"])
+        photo_ids = {str(c["image_id"]) for c in entry.get("candidates", [])}
+        if answer and answer["image_id"] and answer["image_id"] not in photo_ids:
+            stale.append(entry["poi_id"])
+            answer = None
+        pois.append({**entry, "ai": answer})
     pois += [{**entry, "candidates": [], "ai": None} for entry in without]
 
     for n, poi in enumerate(pois, start=1):
@@ -151,6 +162,9 @@ def main() -> int:
 
     rated = sum(1 for poi in pois if poi["ai"])
     print(f"{len(pois)} places ({len(without)} without photo), {rated} with an AI answer -> {out_file}")
+    if stale:
+        print(f"warning: {len(stale)} answers were made from photos that are no longer in the manifest and were "
+              f"left out, e.g. {stale[:3]}. Re-run the model on the new photos.", file=sys.stderr)
     if unmatched:
         print(f"warning: {len(unmatched)} answers match no place, e.g. {unmatched[:3]}", file=sys.stderr)
     return 0
