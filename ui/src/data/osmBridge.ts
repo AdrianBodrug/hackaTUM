@@ -18,13 +18,15 @@ export interface BridgePlace {
 
 export interface BridgePreview {
   target: string;
-  /** Name of the sandbox account the service is connected to, or null if it has no working token. */
+  /** The service holds a token the sandbox accepts for editing. */
+  connected: boolean;
+  /** Name of the sandbox account, if the token may read it. */
   account: string | null;
   changes: number;
   places: BridgePlace[];
 }
 
-export interface BridgeResult extends Omit<BridgePreview, 'account'> {
+export interface BridgeResult extends Omit<BridgePreview, 'account' | 'connected'> {
   changeset: number | null;
   changeset_url: string | null;
 }

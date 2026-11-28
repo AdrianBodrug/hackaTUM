@@ -16,7 +16,7 @@ One-time setup for sending (reading and previewing work without it):
        Untick "Confidential application" (or put its secret into .env as OSM_CLIENT_SECRET).
     3. python pipeline/osm_bridge.py authorise <client id>      # prints a link; open it, allow, copy the code
     4. python pipeline/osm_bridge.py token <code>               # stores OSM_ACCESS_TOKEN in .env
-    5. python pipeline/osm_bridge.py check                      # shows which sandbox account the token belongs to
+    5. python pipeline/osm_bridge.py check                      # says whether the stored token may edit the sandbox
 """
 
 from __future__ import annotations
@@ -111,6 +111,17 @@ class PrefetchedApi(ex.Api):
         user = ET.fromstring(r.text).find("user")
         return user.get("display_name") if user is not None else None
 
+    def may_write(self) -> bool:
+        """Is there a token the server accepts for editing? Works with the write_api permission alone
+        (the account's name needs a second permission, which the setup does not ask for)."""
+        if not self.token:
+            return False
+        try:
+            r = self.session.get(f"{self.base}/permissions", headers=self._auth(), timeout=30)
+        except requests.RequestException:
+            return False
+        return r.ok and 'name="allow_write_api"' in r.text
+
 
 def explain(row: dict[str, Any]) -> dict[str, Any]:
     """Adds `action` (create | modify | skipped) and a plain sentence `detail` to a report row."""
@@ -150,7 +161,8 @@ def preview(reviews: list[dict[str, Any]], token: str | None = None, target: Pre
             live: PrefetchedApi | None = None) -> dict[str, Any]:
     target = target or PrefetchedApi(API, token)
     decisions, plan = plan_for(reviews, target, live or PrefetchedApi(ex.LIVE_READ_API))
-    return {"target": SITE, "account": target.account(), "create": len(plan.create), "modify": len(plan.modify),
+    return {"target": SITE, "connected": target.may_write(), "account": target.account(),
+            "create": len(plan.create), "modify": len(plan.modify),
             "changes": len(plan.create) + len(plan.modify), "places": [explain(row) for row in plan.rows],
             "changeset_tags": ex.changeset_tags(decisions, plan, sandbox=True)}
 
@@ -209,9 +221,11 @@ def main(argv: list[str]) -> int:
         print(f"Token stored in {ENV_FILE.name} as OSM_ACCESS_TOKEN (not shown here).")
         argv = ["check"]
     if argv == ["check"]:
-        name = PrefetchedApi(API, env_value("OSM_ACCESS_TOKEN")).account()
-        print(f"Connected to the sandbox as: {name}" if name else "No working sandbox token yet.")
-        return 0 if name else 1
+        api = PrefetchedApi(API, env_value("OSM_ACCESS_TOKEN"))
+        ok, name = api.may_write(), api.account()
+        print(f"Connected to the sandbox{f' as {name}' if name else ''}: the token may edit the map." if ok
+              else "No working sandbox token yet.")
+        return 0 if ok else 1
     print(__doc__)
     return 2
 

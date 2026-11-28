@@ -107,8 +107,10 @@ export function OsmBridge({ pois, mock, onClose }: { pois: LoadedPoi[]; mock: bo
               <p className="bridge__setup small">
                 <strong>This is the mock dataset.</strong> Its reviews are invented, so they are shown here but not sent.
               </p>
-            ) : preview.account ? (
-              <p className="small">Connected to the sandbox as <strong>{preview.account}</strong>.</p>
+            ) : preview.connected ? (
+              <p className="small">
+                Connected to the sandbox{preview.account ? <> as <strong>{preview.account}</strong></> : null}. Ready to send.
+              </p>
             ) : (
               <p className="bridge__setup small">
                 <strong>Not connected yet.</strong> Sending needs a sandbox account and an access token on this computer.
@@ -142,7 +144,7 @@ export function OsmBridge({ pois, mock, onClose }: { pois: LoadedPoi[]; mock: bo
           <button
             type="button"
             className="btn btn--primary"
-            disabled={state.step === 'sending' || going.length === 0 || !preview.account || mock}
+            disabled={state.step === 'sending' || going.length === 0 || !preview.connected || mock}
             onClick={() => void send(preview)}
           >
             {state.step === 'sending' ? 'Sending…' : `Send ${going.length} rating${going.length === 1 ? '' : 's'} to the sandbox`}

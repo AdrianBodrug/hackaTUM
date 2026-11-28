@@ -33,7 +33,10 @@ class Fake(bridge.PrefetchedApi):
             self.cache[(kind, osm_id)] = self.elements.get(f"{kind}/{osm_id}")
 
     def account(self):
-        return "tester" if self.token else None
+        return None            # the token has no permission to read the account's name
+
+    def may_write(self):
+        return bool(self.token)
 
     def create_changeset(self, tags):
         self.calls.append(("create", tags))
@@ -73,7 +76,8 @@ def test_preview_says_what_would_happen_and_sends_nothing():
     assert "different rating (no)" in result["places"][2]["detail"]
     assert "not rated by a human" in result["places"][3]["detail"]
     assert "not a place from OpenStreetMap" in result["places"][4]["detail"]
-    assert result["account"] is None and result["target"].endswith("dev.openstreetmap.org")
+    assert result["connected"] is False and result["target"].endswith("dev.openstreetmap.org")
+    assert bridge.preview(REVIEWS, target=servers(token="t0k")[0], live=live)["connected"] is True
     assert sandbox.calls == []
 
 

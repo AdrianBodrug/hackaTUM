@@ -349,7 +349,7 @@ With a key the photo goes to Claude (about 3 to 5 s per photo); without one the 
 #    redirect URI: urn:ietf:wg:oauth:2.0:oob   permission: "Modify the map"   untick "Confidential application"
 python pipeline/osm_bridge.py authorise <client id>   # prints a link: open it, allow, copy the code
 python pipeline/osm_bridge.py token <code>            # stores OSM_ACCESS_TOKEN in .env (gitignored)
-python pipeline/osm_bridge.py check                   # "Connected to the sandbox as: ..."
+python pipeline/osm_bridge.py check                   # "Connected to the sandbox: the token may edit the map."
 ```
 
 **Demo sign-in.** The app opens with a sign-in screen. It is a demo: any email and password are accepted, nothing is sent anywhere, the password is not kept, and the email is remembered only for the browser tab (it is shown as the credit on uploaded photos). `VITE_LOGIN=off` in `ui/.env.local` skips the screen; so does `VITE_EXTENSIONS=off`.
