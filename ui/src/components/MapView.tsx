@@ -2,11 +2,13 @@ import L from 'leaflet';
 import type { StyleSpecification } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '@maplibre/maplibre-gl-leaflet';
+import { MarkerClusterGroup } from 'leaflet.markercluster';
 import { useEffect, useMemo, useRef } from 'react';
 import type { LoadedPoi } from '../data/source';
 import type { OsmPlace } from '../osm/data';
 import { OSM_COLOR, OSM_RATING_LABEL, ratingOf, type OsmRatingKey } from '../osm/filter';
 import { OsmDot } from '../osm/OsmPanel';
+import { clusterIcon, type RatedMarker } from '../osm/cluster';
 import { profileTypeOf } from '../config/profileTypes';
 import { pinLabel, pinState, pinSvg, type PinState } from '../rating';
 import { Pin } from './Pin';
@@ -98,24 +100,44 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
   const selectOsm = useRef(onSelectOsm);
   selectOsm.current = onSelectOsm;
   // OSM layer: one canvas for thousands of dots. Markers are made once and then only added or removed.
-  const osm = useRef<{ renderer: L.Canvas; group: L.LayerGroup; ring: L.CircleMarker } | null>(null);
-  const osmMarkers = useRef(new Map<string, { marker: L.CircleMarker; rating: OsmRatingKey }>());
+  const osm = useRef<{ renderer: L.Canvas; group: MarkerClusterGroup<RatedMarker>; ring: L.CircleMarker } | null>(null);
+  const osmMarkers = useRef(new Map<string, { marker: RatedMarker; rating: OsmRatingKey }>());
   const osmOnMap = useRef(new Set<string>());
 
   useEffect(() => {
-    const m = L.map(container.current!, { center: [48.15, 11.572], zoom: 15, zoomControl: false });
+    const m = L.map(container.current!, { center: [48.15, 11.572], zoom: 15, maxZoom: 19, zoomControl: false });
     L.control.zoom({ position: 'topright' }).addTo(m);
     // Above the basemap, below the pins of our own places.
     m.createPane('osm').style.zIndex = '450';
     const renderer = L.canvas({ pane: 'osm', padding: 0.3, tolerance: 3 });
     osm.current = {
       renderer,
-      group: L.layerGroup().addTo(m),
+      // Zoomed out, nearby dots merge into numbered bubbles (like Wheelmap). From zoom 17 every place is its own dot.
+      group: new MarkerClusterGroup<RatedMarker>({
+        clusterPane: 'osm',
+        iconCreateFunction: clusterIcon,
+        maxClusterRadius: (zoom) => (zoom >= 16 ? 45 : 70),
+        disableClusteringAtZoom: 17,
+        showCoverageOnHover: false,
+        spiderfyOnMaxZoom: false,
+        chunkedLoading: true,
+        animate: !reducedMotion(),
+      }),
       ring: L.circleMarker([0, 0], { radius: 11, color: '#0b57d0', weight: 3, fill: false, interactive: false }),
     };
+    // The plugin ships Leaflet 2 types; at runtime it is a normal layer for Leaflet 1.9.
+    m.addLayer(osm.current.group as unknown as L.Layer);
+    // Zoomed far out, the bubbles cover most of the map: CSS makes them more see-through there.
+    const markDistance = () => {
+      const zoom = m.getZoom();
+      m.getContainer().classList.toggle('map--far', zoom <= 13);
+      m.getContainer().classList.toggle('map--mid', zoom > 13 && zoom <= 15);
+    };
+    markDistance();
     m.on('zoomend', () => {
       const zoom = m.getZoom();
       for (const id of osmOnMap.current) osmMarkers.current.get(id)?.marker.setRadius(osmRadius(zoom));
+      markDistance();
     });
     const imageTiles = () => {
       if (map.current === m) L.tileLayer(RASTER_URL, { maxZoom: 19, attribution: OSM_CREDIT }).addTo(m);
@@ -200,19 +222,26 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
     if (!m || !layer) return;
     const wanted = new Set((osmPlaces ?? []).map((p) => p.id));
     const onMap = osmOnMap.current;
+    // Bulk add and remove: one by one is far too slow for a cluster group with thousands of dots.
+    const gone: RatedMarker[] = [];
     for (const id of onMap) {
       if (!wanted.has(id)) {
-        layer.group.removeLayer(osmMarkers.current.get(id)!.marker);
+        gone.push(osmMarkers.current.get(id)!.marker);
         onMap.delete(id);
       }
     }
+    if (gone.length) layer.group.removeLayers(gone);
+    const added: RatedMarker[] = [];
     const zoom = m.getZoom();
     for (const place of osmPlaces ?? []) {
       if (onMap.has(place.id)) continue;
       let entry = osmMarkers.current.get(place.id);
       if (!entry) {
         const rating = ratingOf(place);
-        const marker = L.circleMarker([place.lat, place.lon], { renderer: layer.renderer, ...osmStyle(rating, zoom, fade.current) });
+        const marker = Object.assign(
+          L.circleMarker([place.lat, place.lon], { renderer: layer.renderer, ...osmStyle(rating, zoom, fade.current) }),
+          { rating },
+        );
         marker.on('click', () => selectOsm.current?.(place.id));
         marker.on('mouseover', () => {
           if (!marker.getTooltip()) {
@@ -225,9 +254,10 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
       } else {
         entry.marker.setRadius(osmRadius(zoom));
       }
-      layer.group.addLayer(entry.marker);
+      added.push(entry.marker);
       onMap.add(place.id);
     }
+    if (added.length) layer.group.addLayers(added);
   }, [osmPlaces]);
 
   // Fade or restore the rated dots. Markers made later pick up the current setting from `fade`.
@@ -246,12 +276,18 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
     const m = map.current;
     const layer = osm.current;
     if (!m || !layer) return;
-    const place = selectedOsmId ? osmMarkers.current.get(selectedOsmId)?.marker.getLatLng() : undefined;
-    if (!place) {
+    const marker = selectedOsmId ? osmMarkers.current.get(selectedOsmId)?.marker : undefined;
+    const place = marker?.getLatLng();
+    if (!marker || !place) {
       layer.ring.remove();
       return;
     }
     layer.ring.setLatLng(place).addTo(m);
+    // Hidden inside a bubble: zoom in until it is its own dot.
+    if (layer.group.hasLayer(marker) && !m.hasLayer(marker)) {
+      layer.group.zoomToShowLayer(marker);
+      return;
+    }
     const inset = panelInset();
     const at = m.latLngToContainerPoint(place);
     const size = m.getSize();
@@ -309,6 +345,9 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
                 </li>
               ))}
             </ul>
+            <p>
+              <strong>Numbered bubble</strong> = several places. Colour = most common rating, ring = the mix.
+            </p>
           </>
         )}
       </div>
