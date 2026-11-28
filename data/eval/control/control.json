@@ -1,0 +1,110 @@
+[
+ {
+  "file": "control_01.jpg",
+  "expected": "no",
+  "why": "Pharmacy entrance in a half-timbered house: three stone steps up to a double door, handrails on both sides, no ramp",
+  "title": "File:Raths-Apotheke Hameln Eingang.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Raths-Apotheke_Hameln_Eingang.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Axel Hindemith"
+ },
+ {
+  "file": "control_02.jpg",
+  "expected": "yes",
+  "why": "Pharmacy entrance at street level: automatic-style open doorway flush with the paved pavement, no step visible, no ramp needed",
+  "title": "File:Eingang Adler-Apotheke Untertor.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Eingang_Adler-Apotheke_Untertor.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "MF"
+ },
+ {
+  "file": "control_03.jpg",
+  "expected": "limited",
+  "why": "Office/practice front door under a canopy: one single low step (tiled landing) up to the door, doormat on the landing, no ramp",
+  "title": "File:Horchheim Jeschek Eingang.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Horchheim_Jeschek_Eingang.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Emilius123"
+ },
+ {
+  "file": "control_04.jpg",
+  "expected": "no",
+  "why": "Kindergarten double door reached by three wide concrete steps, no ramp",
+  "title": "File:Kálvinplatz, Kindergarten, Eingang, 2023 Makó.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:K%C3%A1lvinplatz,_Kindergarten,_Eingang,_2023_Mak%C3%B3.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Globetrotter19"
+ },
+ {
+  "file": "control_05.jpg",
+  "expected": "yes",
+  "why": "Residential/community building entrance: gently sloped ramp with metal handrails leading directly to the front door, no steps on the ramp path",
+  "title": "File:Behindertengerechter-zugang.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Behindertengerechter-zugang.jpg",
+  "license": "GFDL 1.2",
+  "artist": "Ralf Roletschek (talk)"
+ },
+ {
+  "file": "control_06.jpg",
+  "expected": "no",
+  "why": "Cafe (Kaffeehaus) corner entrance in Vienna: two low brick steps up to the wooden door, no ramp",
+  "title": "File:Café Weingartner - Eingang.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Weingartner_-_Eingang.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Haeferl"
+ },
+ {
+  "file": "control_07.jpg",
+  "expected": "yes",
+  "why": "Kindergarten glass door with canopy: level cobbled approach straight to the door, doormat flush with the ground, no step",
+  "title": "File:Kindergarten Aigen im Mühlkreis - Eingang.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Kindergarten_Aigen_im_M%C3%BChlkreis_-_Eingang.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Dieringer63"
+ },
+ {
+  "file": "control_08.jpg",
+  "expected": "no",
+  "why": "Hairdresser door with exactly one concrete step up (about 15-20 cm) to the threshold, no ramp; photo is taken fairly close [Relabelled by reviewer: one step of 15-20 cm is above Wheelmap's 7 cm limit, so 'no'.]",
+  "title": "File:Eingang zum Friseur Joachim-Mähl-Straße 1, Kiel-Pries.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Eingang_zum_Friseur_Joachim-M%C3%A4hl-Stra%C3%9Fe_1,_Kiel-Pries.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Christian Alexander Otto"
+ },
+ {
+  "file": "control_09.jpg",
+  "expected": "no",
+  "why": "Medical centre main entrance with revolving door: five stone steps with handrails up to the door, no ramp (sign points to a separate barrier-free entrance elsewhere)",
+  "title": "File:DTZ Eingang 2019.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:DTZ_Eingang_2019.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Sciureto"
+ },
+ {
+  "file": "control_10.jpg",
+  "expected": "yes",
+  "why": "Kindergarten covered entrance reached by a long curved ramp with handrails, no steps; seen from the side",
+  "title": "File:Hóvirág Straße, Kindergarten, Eingang, 2021 Hódmezővásárhely.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:H%C3%B3vir%C3%A1g_Stra%C3%9Fe,_Kindergarten,_Eingang,_2021_H%C3%B3dmez%C5%91v%C3%A1s%C3%A1rhely.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Globetrotter19"
+ },
+ {
+  "file": "control_11.jpg",
+  "expected": "no",
+  "why": "Kindergarten porch with open door: two tiled steps up from the paved path, no ramp; branches overhang the top of the photo",
+  "title": "File:Kindergarten, Eingang, 2021 Farmos.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Kindergarten,_Eingang,_2021_Farmos.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Globetrotter19"
+ },
+ {
+  "file": "control_12.jpg",
+  "expected": "yes",
+  "why": "Church side door at the top of a long paved ramp with handrail, step-free access (church, not a shop; door is small in frame)",
+  "title": "File:Bad Rappenau - Bonfeld - Evangelische Kirche - stufenloser Zugang.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Bad_Rappenau_-_Bonfeld_-_Evangelische_Kirche_-_stufenloser_Zugang.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Roman Eisele"
+ }
+]

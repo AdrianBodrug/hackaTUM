@@ -1,0 +1,254 @@
+[
+ {
+  "poi_id": "control/01",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:Raths-Apotheke_Hameln_Eingang.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "no",
+  "candidates": [
+   {
+    "image_id": "control_01",
+    "local_image_path": "control_01.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:Raths-Apotheke_Hameln_Eingang.jpg",
+    "creator_username": "Axel Hindemith",
+    "license": "CC BY-SA 3.0",
+    "captured_at": ""
+   }
+  ]
+ },
+ {
+  "poi_id": "control/02",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:Eingang_Adler-Apotheke_Untertor.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "yes",
+  "candidates": [
+   {
+    "image_id": "control_02",
+    "local_image_path": "control_02.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:Eingang_Adler-Apotheke_Untertor.jpg",
+    "creator_username": "MF",
+    "license": "CC BY-SA 3.0",
+    "captured_at": ""
+   }
+  ]
+ },
+ {
+  "poi_id": "control/03",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:Horchheim_Jeschek_Eingang.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "limited",
+  "candidates": [
+   {
+    "image_id": "control_03",
+    "local_image_path": "control_03.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:Horchheim_Jeschek_Eingang.jpg",
+    "creator_username": "Emilius123",
+    "license": "CC BY-SA 4.0",
+    "captured_at": ""
+   }
+  ]
+ },
+ {
+  "poi_id": "control/04",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:K%C3%A1lvinplatz,_Kindergarten,_Eingang,_2023_Mak%C3%B3.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "no",
+  "candidates": [
+   {
+    "image_id": "control_04",
+    "local_image_path": "control_04.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:K%C3%A1lvinplatz,_Kindergarten,_Eingang,_2023_Mak%C3%B3.jpg",
+    "creator_username": "Globetrotter19",
+    "license": "CC BY-SA 3.0",
+    "captured_at": ""
+   }
+  ]
+ },
+ {
+  "poi_id": "control/05",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:Behindertengerechter-zugang.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "yes",
+  "candidates": [
+   {
+    "image_id": "control_05",
+    "local_image_path": "control_05.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:Behindertengerechter-zugang.jpg",
+    "creator_username": "Ralf Roletschek (talk)",
+    "license": "GFDL 1.2",
+    "captured_at": ""
+   }
+  ]
+ },
+ {
+  "poi_id": "control/06",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Weingartner_-_Eingang.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "no",
+  "candidates": [
+   {
+    "image_id": "control_06",
+    "local_image_path": "control_06.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Weingartner_-_Eingang.jpg",
+    "creator_username": "Haeferl",
+    "license": "CC BY-SA 3.0",
+    "captured_at": ""
+   }
+  ]
+ },
+ {
+  "poi_id": "control/07",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:Kindergarten_Aigen_im_M%C3%BChlkreis_-_Eingang.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "yes",
+  "candidates": [
+   {
+    "image_id": "control_07",
+    "local_image_path": "control_07.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:Kindergarten_Aigen_im_M%C3%BChlkreis_-_Eingang.jpg",
+    "creator_username": "Dieringer63",
+    "license": "CC BY-SA 4.0",
+    "captured_at": ""
+   }
+  ]
+ },
+ {
+  "poi_id": "control/08",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:Eingang_zum_Friseur_Joachim-M%C3%A4hl-Stra%C3%9Fe_1,_Kiel-Pries.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "no",
+  "candidates": [
+   {
+    "image_id": "control_08",
+    "local_image_path": "control_08.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:Eingang_zum_Friseur_Joachim-M%C3%A4hl-Stra%C3%9Fe_1,_Kiel-Pries.jpg",
+    "creator_username": "Christian Alexander Otto",
+    "license": "CC BY 4.0",
+    "captured_at": ""
+   }
+  ]
+ },
+ {
+  "poi_id": "control/09",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:DTZ_Eingang_2019.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "no",
+  "candidates": [
+   {
+    "image_id": "control_09",
+    "local_image_path": "control_09.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:DTZ_Eingang_2019.jpg",
+    "creator_username": "Sciureto",
+    "license": "CC BY-SA 4.0",
+    "captured_at": ""
+   }
+  ]
+ },
+ {
+  "poi_id": "control/10",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:H%C3%B3vir%C3%A1g_Stra%C3%9Fe,_Kindergarten,_Eingang,_2021_H%C3%B3dmez%C5%91v%C3%A1s%C3%A1rhely.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "yes",
+  "candidates": [
+   {
+    "image_id": "control_10",
+    "local_image_path": "control_10.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:H%C3%B3vir%C3%A1g_Stra%C3%9Fe,_Kindergarten,_Eingang,_2021_H%C3%B3dmez%C5%91v%C3%A1s%C3%A1rhely.jpg",
+    "creator_username": "Globetrotter19",
+    "license": "CC BY-SA 3.0",
+    "captured_at": ""
+   }
+  ]
+ },
+ {
+  "poi_id": "control/11",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:Kindergarten,_Eingang,_2021_Farmos.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "no",
+  "candidates": [
+   {
+    "image_id": "control_11",
+    "local_image_path": "control_11.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:Kindergarten,_Eingang,_2021_Farmos.jpg",
+    "creator_username": "Globetrotter19",
+    "license": "CC BY-SA 3.0",
+    "captured_at": ""
+   }
+  ]
+ },
+ {
+  "poi_id": "control/12",
+  "osm_url": "https://commons.wikimedia.org/wiki/File:Bad_Rappenau_-_Bonfeld_-_Evangelische_Kirche_-_stufenloser_Zugang.jpg",
+  "name": "",
+  "category": "entrance photo",
+  "lat": null,
+  "lon": null,
+  "ground_truth_wheelchair": "yes",
+  "candidates": [
+   {
+    "image_id": "control_12",
+    "local_image_path": "control_12.jpg",
+    "distance_meters": 4,
+    "is_pano": false,
+    "mapillary_url": "https://commons.wikimedia.org/wiki/File:Bad_Rappenau_-_Bonfeld_-_Evangelische_Kirche_-_stufenloser_Zugang.jpg",
+    "creator_username": "Roman Eisele",
+    "license": "CC BY-SA 4.0",
+    "captured_at": ""
+   }
+  ]
+ }
+]

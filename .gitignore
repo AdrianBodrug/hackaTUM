@@ -15,3 +15,6 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
+
+# vision lane: downloaded images and raw model runs (re-creatable)
+data/vision/
