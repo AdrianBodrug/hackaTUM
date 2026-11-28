@@ -1,0 +1,48 @@
+# Which photos and which model? (28 Nov, afternoon)
+
+Same 87 rated Munich places throughout (26 yes / 31 limited / 30 no in OSM), the ones in
+`data/vlm_eval_google/`. Same questions and the same fixed rules as `vision/triage.py`. Scored with
+`python3 vision/compare_runs.py data/vlm_eval_google/vlm_input_manifest.json <predictions files>`.
+
+| Photos | Model | Answered | Agrees with OSM | Says "level" at all | False greens |
+|---|---|---|---|---|---|
+| Google Street View, 640 px, up to 2 views | qwen3-vl 8b (local) | 32 | 11 (34%) | never | 0 |
+| Google Street View | Claude Haiku 5.5 | 18 | 11 (61%) | yes | 3 |
+| Google Street View | Claude Opus 5.5 | 24 | 16 (67%) | yes | 1 |
+| Open photos (Mapillary 2048 px, 360° crops, Panoramax), up to 3 | Claude Opus 5.5 | 20 | 11 (55%) | yes | 2 |
+| Google or open, cautious on conflict | Claude Opus 5.5 | 36 | 23 (64%) | yes | 3 |
+
+False green = the model saw no step where OSM says `no`. In the product this is never shown as
+accessible: "no step seen" always needs a human.
+
+## What it shows
+
+- **The small local model guesses on street photos.** It only ever reports steps, and it reports them
+  as often for places OSM rates `yes` (10 of 26) as for places with steps (22 of 61).
+- **A frontier model tells level from steps**, but still abstains on about three places in four. The
+  photo is the limit: door blocked by cars (89 of 239 open photos), too far, wrong building.
+- **Google is slightly ahead of the open photos, not a different league** (24 vs 20 answers). With 87
+  places the gap is within noise.
+- **The two sources answer different places.** Only 8 places are answered from both (and the two
+  answers agree in all 8). Together they cover 36 of 87 places instead of 24 or 20.
+- **Among the open photos, the 360° crops carry the result**: 22 of 108 crops were usable, against 8 of
+  131 flat dashcam photos.
+- **OSM rates the place, the photo shows one door.** Of the 8 Opus answers on Google that disagree
+  with OSM, 4 report steps at a `yes` place (Eataly: three steps with a handrail are clearly visible;
+  the place is probably entered elsewhere) and 3 report a level door at a `limited` place. Agreement
+  with OSM is a lower bound, not an error rate.
+
+On 12 photos taken in front of the door (`data/eval/control/`): qwen3-vl 8b answered 12, 9 right, and
+called two level doors "one step". qwen3.8 27b (local, about 30 s per photo) answered 10, 9 right, and
+invented no step.
+
+## Limits of this test
+
+- The Claude runs were done in agent sessions that saw about 40 photos each, not one API call per
+  photo. One of four Opus batches on Google also looked at zoomed crops it made itself.
+- 87 places. A handful of places moves every percentage by several points.
+- Google Street View is not open data: results from it are for internal comparison and review only and
+  must never become OSM tags (see `data/IMAGES.md`).
+
+Prediction files: `data/predictions/eval_google_*.jsonl`, `eval_open_claude_opus_5_5.jsonl`,
+`control_qwen38_27b.jsonl`.
