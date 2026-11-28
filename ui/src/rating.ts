@@ -55,7 +55,7 @@ export function pinSvg({ kind, verified }: PinState, size = 28): string {
     limited: `<path d="M12 2.5 22.5 21h-21Z" ${outline}/><path d="M12 9.5v5.2" ${stroke}/><circle cx="12" cy="17.7" r="1.4" fill="${ink}"/>`,
     no: `<rect x="2.5" y="2.5" width="19" height="19" rx="2.5" ${outline}/><path d="M8 8l8 8M16 8l-8 8" ${stroke}/>`,
     unclear: `<path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" ${outline}/><text x="12" y="16.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="${ink}">?</text>`,
-    none: `<circle cx="12" cy="12" r="5.5" fill="#ffffff" stroke="${color}" stroke-width="2.5" stroke-dasharray="3 2"/>`,
+    none: `<circle cx="12" cy="12" r="7.5" fill="#ffffff" stroke="${color}" stroke-width="2.5"/><circle cx="12" cy="12" r="2.2" fill="${color}"/>`,
   };
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false">${body[kind]}</svg>`;
 }

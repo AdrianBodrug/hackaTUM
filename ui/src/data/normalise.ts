@@ -1,7 +1,6 @@
+import { UNREVIEWED } from '../review';
 import type { Dataset, LoadedPoi } from './source';
 import type { ResultsFile, Review } from './types';
-
-export const UNREVIEWED: Review = { status: 'unreviewed', rating: null, reviewed_at: null };
 
 /** Checks the file, fills in defaults and resolves image paths against `baseUrl`. */
 export function normalise(raw: unknown, baseUrl: string, stored: Record<string, Review> = {}): Dataset {
