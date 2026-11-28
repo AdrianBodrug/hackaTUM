@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""AI triage of Mapillary photos with a local vision model (Ollama). AI never publishes a rating.
+
+The model only answers perception questions (entrance visible? how many steps? how high? ramp?).
+Fixed rules below turn those answers into exactly one bucket per place:
+
+  steps_visible   steps clearly seen      -> suggest "no" or "limited" for HUMAN review
+  needs_human     steps AND a ramp/lift   -> human decides
+  looks_level     no step seen            -> human must confirm; never auto "yes" (green)
+  no_usable_view  entrance not clearly visible / unsure -> becomes a volunteer mission
+
+Input is the manifest from Kacper's pipeline (pipeline/fetch_and_filter_pois.py).
+Usage (Ollama running, model pulled):
+  .venv/bin/python vision/triage.py data/vlm_ready/vlm_input_manifest.json --out data/vision/results.json
+  .venv/bin/python vision/triage.py data/vlm_eval/vlm_input_manifest.json --out data/vision/eval_results.json
+  python pipeline/evaluate_predictions.py data/vlm_eval/vlm_input_manifest.json data/vision/eval_results_predictions.jsonl
+
+Writes <out>.raw.jsonl (one line per image, resumable), <out> (one record per place, for report.py/eval.py;
+shape in `place_record()`) and <out>_predictions.jsonl: the `ai` answers of docs/data-contract.md,
+read by ui/scripts/build_results.py (map) and pipeline/evaluate_predictions.py (scores).
+"""
+import argparse, base64, io, json, os, sys, time
+
+import requests
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import ROOT, crop_pano, crop_toward, load_candidates, read_jsonl
+from quality import check as quality_check
+
+OLLAMA = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+DEFAULT_MODEL = "qwen3-vl:8b-instruct"
+# v1: full photo, strict "this place's door". v2: photo cropped towards the place, unreadable sign is not "wrong building".
+PROMPT_VERSION = "v2"
+ATTRIBUTION = "Imagery © Mapillary contributors (CC BY-SA). Data © OpenStreetMap contributors (ODbL)."
+
+ENUMS = {
+    "entrance_visible": ["clear", "partial", "none"],
+    "view_problem": ["none", "too_far", "blocked", "blurry", "dark", "wrong_building", "courtyard_or_hidden"],
+    "steps": ["none_visible", "one", "two_or_more", "cannot_tell"],
+    "step_height": ["flush_or_tiny", "low_up_to_7cm", "high_over_7cm", "not_applicable", "cannot_tell"],
+    "ramp_or_lift": ["yes", "no", "cannot_tell"],
+}
+# Property order matters: the model commits to "is the entrance visible?" before judging steps.
+SCHEMA = {"type": "object", "properties": {
+    **{k: {"type": "string", "enum": v} for k, v in ENUMS.items()},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "evidence": {"type": "string", "maxLength": 200}},
+    "required": list(ENUMS) + ["confidence", "evidence"]}
+
+PROMPT = """You check building entrances for wheelchair access from a street-level photo.
+Place: "{name}" ({type}). It should be {where}, about {dist} m from the camera.
+Shop signs are often missing, small or unreadable. Do not reject the building just because you cannot
+read the name: use wrong_building only if a clearly different business occupies the spot.
+
+Only describe what you can actually see. If you are not sure, pick "cannot_tell" or "none".
+Saying you cannot tell is a correct, useful answer. Guessing is harmful: a wrong answer can
+send a wheelchair user to a door they cannot get through.
+
+Fields:
+- entrance_visible: "clear" only if you see an entrance door in that direction AND the ground right in front of it well enough to tell whether there is a step. "partial" if the building is visible but not the door threshold. "none" if no entrance is visible.
+- view_problem: main reason the entrance cannot be judged: too_far, blocked (cars, fences, people, construction), blurry, dark, wrong_building, courtyard_or_hidden; otherwise none.
+- steps: steps between the pavement and the door: none_visible, one, two_or_more, cannot_tell. Ignore the kerb between road and pavement.
+- step_height: the highest step: flush_or_tiny (under ~3 cm), low_up_to_7cm (a hand's width or less), high_over_7cm, not_applicable (no step), cannot_tell. Scale: a normal stair step is 15-18 cm, a kerb 10-15 cm.
+- ramp_or_lift: yes if a ramp, sloped path or platform lift leads to the door; no; cannot_tell.
+- confidence: 0.0-1.0, how sure you are about steps and step_height.
+- evidence: at most 25 words on what you see at the door.
+
+Return only JSON with exactly these fields: entrance_visible, view_problem, steps, step_height, ramp_or_lift, confidence, evidence."""
+
+BUCKET_RANK = {"steps_visible": 0, "needs_human": 1, "looks_level": 2, "no_usable_view": 3}
+
+
+def cropped(im, crop):
+    return crop and not im.get("is_pano") and im.get("angle_off") is not None
+
+
+def where(im, crop):
+    if im.get("is_pano") or cropped(im, crop):
+        return "in this photo (cropped towards it)"
+    off = im.get("angle_off")
+    if off is None:
+        return "in the photo"
+    return "left of centre in the photo" if off < -12 else "right of centre in the photo" if off > 12 else "near the centre of the photo"
+
+
+def encode(im, max_side, crop):
+    img = Image.open(im["file"]).convert("RGB")
+    if im.get("is_pano") and im.get("bearing") is not None and im.get("camera_angle") is not None:
+        img = crop_pano(img, im["bearing"], im["camera_angle"])
+    elif cropped(im, crop):
+        img = crop_toward(img, im["angle_off"])
+    img.thumbnail((max_side, max_side))
+    buf = io.BytesIO(); img.save(buf, "JPEG", quality=90)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def valid(r):
+    return (isinstance(r, dict) and all(r.get(k) in v for k, v in ENUMS.items())
+            and isinstance(r.get("confidence"), (int, float)))
+
+
+def ask_model(place, im, model, max_side, crop=True):
+    prompt = PROMPT.format(name=place["name"] or "unnamed", type=place["type"], where=where(im, crop), dist=round(im["dist_m"] or 10))
+    body = {"model": model, "stream": False, "think": False, "keep_alive": "30m", "format": SCHEMA,
+            "options": {"temperature": 0, "num_ctx": 8192},
+            "messages": [{"role": "user", "content": prompt, "images": [encode(im, max_side, crop)]}]}
+    last = None
+    for _ in range(2):                                  # one retry if the JSON is off-schema
+        t = time.time()
+        r = requests.post(f"{OLLAMA}/api/chat", json=body, timeout=300)
+        r.raise_for_status()
+        try:
+            last = json.loads(r.json()["message"]["content"])
+        except (ValueError, KeyError):
+            last = None
+        if valid(last):
+            last["seconds"] = round(time.time() - t, 1)
+            return last, None
+    return last, "invalid_output"
+
+
+def bucket(r):
+    """Deterministic rules: model perception -> (bucket, suggestion). Never returns 'yes'."""
+    if not valid(r) or r["entrance_visible"] != "clear" or r["view_problem"] != "none" or r["confidence"] < 0.5:
+        return "no_usable_view", None
+    many = r["steps"] == "two_or_more" or r["step_height"] == "high_over_7cm"
+    if many:
+        return ("needs_human", None) if r["ramp_or_lift"] == "yes" else ("steps_visible", "no")
+    if r["steps"] == "one":
+        low = r["step_height"] in ("low_up_to_7cm", "flush_or_tiny")
+        return "steps_visible", "limited" if low else "limited_or_no"
+    if r["steps"] == "none_visible":
+        return "looks_level", None
+    return "no_usable_view", None
+
+
+def to_prediction(rec):
+    """Label for pipeline/evaluate_predictions.py. EVALUATION ONLY: 'looks_level' is scored as 'yes'
+    so the false-green rate is measured; in the product it stays 'needs human confirmation'."""
+    if rec["bucket"] == "steps_visible":
+        return "no" if rec["suggestion"] == "no" else "limited"
+    return "yes" if rec["bucket"] == "looks_level" else "unclear"
+
+
+STEP_COUNT = {"none_visible": "0", "one": "1", "two_or_more": "2+"}
+NOTE = {"looks_level": " No step seen; a human must confirm before it counts as accessible.",
+        "needs_human": " Steps and a ramp: a human decides.",
+        "no_usable_view": " Entrance not clearly visible: needs a volunteer visit."}
+
+
+def ui_answer(rec, best, model):
+    """The `ai` block of docs/data-contract.md (Max's UI), one per place."""
+    rating = to_prediction(rec)
+    reason = best.get("evidence") or ("Photo failed the quality check: " + ", ".join(best["quality_issues"])
+                                      if best.get("quality_issues") else "")
+    return {"model": model, "image_id": best["image_id"],
+            "entrance_visible": best.get("entrance_visible") == "clear",
+            "name_match": False if best.get("view_problem") == "wrong_building" else None,
+            "step_count": STEP_COUNT.get(best.get("steps"), "unclear") if rec["bucket"] != "no_usable_view" else "unclear",
+            "ramp_visible": best.get("ramp_or_lift") == "yes",
+            "rating": rating, "confidence": best.get("confidence"),
+            "reasoning": (reason.rstrip(".") + "." + NOTE.get(rec["bucket"], "")).strip(". ") + "."}
+
+
+def place_record(place, rows, model):
+    """One map pin. `status` stays 'ai_suggestion' until a human confirms it in the review UI."""
+    by_id = {im["image_id"]: im for im in place["images"]}
+    best = min(rows, key=lambda x: (BUCKET_RANK[x["bucket"]], -(x.get("confidence") or 0)))
+    im = by_id[best["image_id"]]
+    sugg = sorted({x["suggestion"] for x in rows if x["bucket"] == best["bucket"] and x["suggestion"]})
+    suggestion = "no" if "no" in sugg else (sugg[0] if sugg else None)
+    return {
+        "osm_id": place["osm_id"], "name": place["name"], "type": place["type"],
+        "lon": place["lon"], "lat": place["lat"],
+        "osm_wheelchair": place.get("wheelchair") or None,      # known rating (evaluation set only)
+        "status": "ai_suggestion",
+        "bucket": best["bucket"],
+        "suggestion": suggestion,
+        "confidence": best.get("confidence"), "evidence": best.get("evidence"),
+        "ai": ui_answer({"bucket": best["bucket"], "suggestion": suggestion}, best, model),
+        "image": {k: im.get(k) for k in ("image_id", "mapillary_url", "file", "captured", "dist_m", "angle_off", "is_pano", "creator")},
+        "per_image": [{k: x.get(k) for k in ("image_id", "bucket", "suggestion", "confidence", "quality_issues")} for x in rows],
+        "model": model, "attribution": ATTRIBUTION,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("candidates", help="vlm_input_manifest.json")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--limit", type=int, help="only the first N places (quick test)")
+    ap.add_argument("--max-side", type=int, default=1024, help="resize longest side before sending")
+    ap.add_argument("--all-images", action="store_true",
+                    help="judge every image; default stops at the first image with a clear entrance")
+    ap.add_argument("--first-only", action="store_true", help="judge only the best-ranked image per place")
+    ap.add_argument("--no-crop", action="store_true", help="send the full photo (prompt v1 behaviour)")
+    a = ap.parse_args()
+
+    places = load_candidates(a.candidates)[: a.limit]
+    raw_path = a.out + ".raw.jsonl"
+    mine = lambda r: r.get("model") == a.model and r.get("prompt", "v1") == PROMPT_VERSION
+    done = {(r["osm_id"], r["image_id"]) for r in read_jsonl(raw_path) if mine(r)}
+    os.chdir(ROOT)                                   # image paths in candidates are repo-relative
+    t0 = time.time()
+    with open(raw_path, "a") as fh:
+        for i, p in enumerate(places, 1):
+            for im in p["images"][:1] if a.first_only else p["images"]:
+                if (p["osm_id"], im["image_id"]) in done:
+                    continue
+                q = quality_check(im["file"])
+                row = {"osm_id": p["osm_id"], "image_id": im["image_id"], "model": a.model, "prompt": PROMPT_VERSION,
+                       "cropped": cropped(im, not a.no_crop),
+                       "quality_issues": q["issues"], "blur": q["blur"], "brightness": q["brightness"]}
+                if q["issues"]:
+                    row.update(error="quality", bucket="no_usable_view", suggestion=None)
+                else:
+                    try:
+                        r, err = ask_model(p, im, a.model, a.max_side, crop=not a.no_crop)
+                    except requests.RequestException as e:
+                        sys.exit(f"Ollama call failed ({e}). Is `ollama serve` running and the model pulled?")
+                    b, s = bucket(r)
+                    row.update(r or {}, error=err, bucket=b, suggestion=s)
+                fh.write(json.dumps(row) + "\n"); fh.flush()
+                if row.get("entrance_visible") == "clear" and not a.all_images:
+                    break
+            if i % 10 == 0 or i == len(places):
+                print(f"  {i}/{len(places)} places, {time.time() - t0:.0f}s")
+
+    rows = {}
+    for r in read_jsonl(raw_path):
+        if mine(r):
+            rows.setdefault(r["osm_id"], {})[r["image_id"]] = r
+    out = [place_record(p, list(rows[p["osm_id"]].values()), a.model) for p in places if p["osm_id"] in rows]
+    json.dump({"generated": time.strftime("%Y-%m-%dT%H:%M:%S"), "model": a.model, "attribution": ATTRIBUTION,
+               "places": out}, open(a.out, "w"), indent=1, ensure_ascii=False)
+    with open(a.out.rsplit(".json", 1)[0] + "_predictions.jsonl", "w") as fh:
+        for o in out:
+            # one file for both: Max's ui/scripts/build_results.py and Kacper's evaluate_predictions.py
+            fh.write(json.dumps({"poi_id": o["osm_id"], **o["ai"], "prediction": o["ai"]["rating"]},
+                                ensure_ascii=False) + "\n")
+    counts = {}
+    for o in out:
+        counts[o["bucket"]] = counts.get(o["bucket"], 0) + 1
+    print(f"wrote {len(out)} places to {a.out}: {counts}")
+
+
+if __name__ == "__main__":
+    main()
