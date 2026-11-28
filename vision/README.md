@@ -1,6 +1,7 @@
 # Vision lane: AI entrance triage
 
 > **Team handoff, results and examples: [docs/vision/HANDOFF.md](../docs/vision/HANDOFF.md)**
+> **Model comparison (qwen3-vl vs gemma4 vs qwen3.8 vs Claude): [docs/vision/MODEL_COMPARISON.md](../docs/vision/MODEL_COMPARISON.md)**
 
 Reads Kacper's `vlm_input_manifest.json` (from `pipeline/`), asks a local vision model what it sees at the door, and writes one answer per place in the format of `docs/data-contract.md` (Max's UI) and `pipeline/evaluate_predictions.py` (Kacper's scorer).
 
