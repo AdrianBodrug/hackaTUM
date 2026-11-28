@@ -100,6 +100,13 @@ def valid(r):
             and isinstance(r.get("confidence"), (int, float)))
 
 
+def json_part(text):
+    """The JSON object inside a model reply. With schema-enforced output this is the whole reply;
+    without it the model may wrap the object in a code fence or a sentence."""
+    start, end = text.find("{"), text.rfind("}")
+    return text[start:end + 1] if start != -1 and end > start else text
+
+
 def ask_model(place, im, model, max_side, crop=True):
     prompt = PROMPT.format(name=place["name"] or "unnamed", type=place["type"], where=where(im, crop), dist=round(im["dist_m"] or 10))
     body = {"model": model, "stream": False, "think": False, "keep_alive": "30m", "format": SCHEMA,
@@ -109,9 +116,14 @@ def ask_model(place, im, model, max_side, crop=True):
     for _ in range(2):                                  # one retry if the JSON is off-schema
         t = time.time()
         r = requests.post(f"{OLLAMA}/api/chat", json=body, timeout=300)
+        if r.status_code == 501 and "format" in body:
+            # Some Ollama runners (MLX models such as qwen3.8) cannot enforce a JSON schema. Ask again
+            # without it: the prompt already demands JSON only, and valid() still checks every field.
+            body.pop("format")
+            r = requests.post(f"{OLLAMA}/api/chat", json=body, timeout=300)
         r.raise_for_status()
         try:
-            last = json.loads(r.json()["message"]["content"])
+            last = json.loads(json_part(r.json()["message"]["content"]))
         except (ValueError, KeyError):
             last = None
         if valid(last):
