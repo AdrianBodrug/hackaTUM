@@ -26,3 +26,16 @@ export function entranceNotVisible(): Review {
 export function isReviewable(poi: LoadedPoi): boolean {
   return poi.candidates.some((c) => c.image_url);
 }
+
+/** Lower = the human should look at it sooner. Without a confidence, abstentions come first. */
+function urgency(poi: LoadedPoi): number {
+  if (!poi.ai) return 2; // photo but no AI answer: last
+  return poi.ai.confidence ?? (poi.ai.rating === 'unclear' ? 0 : 0.5);
+}
+
+/** Unreviewed places a human can judge, least certain AI answer first. */
+export function reviewQueue(pois: LoadedPoi[]): LoadedPoi[] {
+  return pois
+    .filter((p) => p.review.status === 'unreviewed' && isReviewable(p))
+    .sort((a, b) => urgency(a) - urgency(b) || a.poi_id.localeCompare(b.poi_id));
+}

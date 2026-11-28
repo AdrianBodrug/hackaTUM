@@ -112,3 +112,10 @@ kbd {
 .actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
 .actions fieldset { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; border: 0; }
 .actions legend { padding: 0; margin-bottom: 0.3rem; color: var(--muted); }
+
+/* ---- review mode ---- */
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.review-bar { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.7rem 0.8rem; margin-bottom: 0.75rem; background: #e8f0fe; border: 2px solid var(--accent); border-radius: 8px; }
+.review-counter { font-size: 1.1rem; font-weight: 700; }
+.review-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.review-bar .muted { color: #2f3a45; line-height: 1.9; }
