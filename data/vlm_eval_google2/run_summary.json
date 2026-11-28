@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-11-28T17:26:35Z",
+  "source": "scanner database (rated places), Google Street View views aimed at the entrance",
+  "skipped_known_eval_places": 162,
+  "places_tried": 82,
+  "places_with_views": 52,
+  "places_without_views": 30,
+  "images": 100,
+  "ground_truth_labels": {
+    "yes": 17,
+    "limited": 12,
+    "no": 23
+  },
+  "targets_at_entrance": 9,
+  "seed": 20261128,
+  "per_place": 2,
+  "per_tile": 1,
+  "license": "Google Maps Platform terms: not open data, evaluation only, never derive OSM data",
+  "skipped_user_photospheres": 122
+}
