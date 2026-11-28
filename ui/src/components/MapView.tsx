@@ -4,6 +4,9 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import '@maplibre/maplibre-gl-leaflet';
 import { useEffect, useMemo, useRef } from 'react';
 import type { LoadedPoi } from '../data/source';
+import type { OsmPlace } from '../osm/data';
+import { OSM_COLOR, OSM_RATING_LABEL, ratingOf, type OsmRatingKey } from '../osm/filter';
+import { OsmDot } from '../osm/OsmPanel';
 import { profileTypeOf } from '../config/profileTypes';
 import { pinLabel, pinState, pinSvg, type PinState } from '../rating';
 import { Pin } from './Pin';
@@ -14,6 +17,27 @@ interface Props {
   onSelect: (poiId: string) => void;
   /** Pins to emphasise; the rest are dimmed. null or undefined = all pins look normal. */
   highlightIds?: Set<string> | null;
+  /** Background layer from OpenStreetMap, already filtered. Drawn as small dots under the pins. */
+  osmPlaces?: OsmPlace[];
+  selectedOsmId?: string | null;
+  onSelectOsm?: (id: string) => void;
+  /** Draw OSM places that already have a wheelchair tag faintly. */
+  osmFadeRated?: boolean;
+}
+
+const OSM_LEGEND: OsmRatingKey[] = ['yes', 'limited', 'no', 'none'];
+const osmRadius = (zoom: number) => (zoom >= 17 ? 7 : zoom >= 15 ? 5 : 3.5);
+function osmStyle(rating: OsmRatingKey, zoom: number, fadeRated = false): L.CircleMarkerOptions {
+  const none = rating === 'none';
+  const faded = fadeRated && !none;
+  return {
+    radius: osmRadius(zoom),
+    color: none ? OSM_COLOR.none : '#ffffff',
+    weight: none ? 1.5 : 1,
+    opacity: faded ? 0.25 : 1,
+    fillColor: none ? '#ffffff' : OSM_COLOR[rating],
+    fillOpacity: none ? 0.9 : faded ? 0.2 : 0.85,
+  };
 }
 
 const LEGEND: PinState[] = [
@@ -43,7 +67,11 @@ async function loadStyle(): Promise<StyleSpecification> {
 
 const PIN_SIZE = 30;
 /** The side panel floats over the left of the map on wide screens. Keep pins out from under it. */
-const panelInset = () => (window.matchMedia('(min-width: 801px)').matches ? 444 : 0);
+const panelInset = () => {
+  if (!window.matchMedia('(min-width: 801px)').matches) return 0;
+  const side = document.querySelector('.side');
+  return side ? side.getBoundingClientRect().right + 12 : 444;
+};
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function icon(state: PinState, selected: boolean, emphasis: '' | 'hl' | 'dim' = ''): L.DivIcon {
@@ -57,7 +85,7 @@ function icon(state: PinState, selected: boolean, emphasis: '' | 'hl' | 'dim' = 
   });
 }
 
-export function MapView({ pois: allPois, selectedId, onSelect, highlightIds }: Props) {
+export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osmPlaces, selectedOsmId, onSelectOsm, osmFadeRated = false }: Props) {
   // A dataset may hold places without a position (the door-photo control set). They get no pin.
   const pois = useMemo(() => allPois.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon)), [allPois]);
   const container = useRef<HTMLDivElement>(null);
@@ -67,10 +95,28 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds }: P
   const subject = pois[0] ? profileTypeOf(pois[0]).subject : 'entrance';
   const select = useRef(onSelect);
   select.current = onSelect;
+  const selectOsm = useRef(onSelectOsm);
+  selectOsm.current = onSelectOsm;
+  // OSM layer: one canvas for thousands of dots. Markers are made once and then only added or removed.
+  const osm = useRef<{ renderer: L.Canvas; group: L.LayerGroup; ring: L.CircleMarker } | null>(null);
+  const osmMarkers = useRef(new Map<string, { marker: L.CircleMarker; rating: OsmRatingKey }>());
+  const osmOnMap = useRef(new Set<string>());
 
   useEffect(() => {
     const m = L.map(container.current!, { center: [48.15, 11.572], zoom: 15, zoomControl: false });
     L.control.zoom({ position: 'topright' }).addTo(m);
+    // Above the basemap, below the pins of our own places.
+    m.createPane('osm').style.zIndex = '450';
+    const renderer = L.canvas({ pane: 'osm', padding: 0.3, tolerance: 3 });
+    osm.current = {
+      renderer,
+      group: L.layerGroup().addTo(m),
+      ring: L.circleMarker([0, 0], { radius: 11, color: '#0b57d0', weight: 3, fill: false, interactive: false }),
+    };
+    m.on('zoomend', () => {
+      const zoom = m.getZoom();
+      for (const id of osmOnMap.current) osmMarkers.current.get(id)?.marker.setRadius(osmRadius(zoom));
+    });
     const imageTiles = () => {
       if (map.current === m) L.tileLayer(RASTER_URL, { maxZoom: 19, attribution: OSM_CREDIT }).addTo(m);
     };
@@ -85,10 +131,15 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds }: P
     }
     map.current = m;
     const known = markers.current;
+    const knownOsm = osmMarkers.current;
+    const onMap = osmOnMap.current;
     return () => {
       m.remove();
       map.current = null;
+      osm.current = null;
       known.clear();
+      knownOsm.clear();
+      onMap.clear();
       fitted.current = false;
     };
   }, []);
@@ -142,6 +193,75 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds }: P
     }
   }, [pois, selectedId, highlightIds]);
 
+  // Keep the OSM dots in sync with the filter.
+  useEffect(() => {
+    const m = map.current;
+    const layer = osm.current;
+    if (!m || !layer) return;
+    const wanted = new Set((osmPlaces ?? []).map((p) => p.id));
+    const onMap = osmOnMap.current;
+    for (const id of onMap) {
+      if (!wanted.has(id)) {
+        layer.group.removeLayer(osmMarkers.current.get(id)!.marker);
+        onMap.delete(id);
+      }
+    }
+    const zoom = m.getZoom();
+    for (const place of osmPlaces ?? []) {
+      if (onMap.has(place.id)) continue;
+      let entry = osmMarkers.current.get(place.id);
+      if (!entry) {
+        const rating = ratingOf(place);
+        const marker = L.circleMarker([place.lat, place.lon], { renderer: layer.renderer, ...osmStyle(rating, zoom, fade.current) });
+        marker.on('click', () => selectOsm.current?.(place.id));
+        marker.on('mouseover', () => {
+          if (!marker.getTooltip()) {
+            marker.bindTooltip(`${place.name ?? 'Unnamed'} · ${OSM_RATING_LABEL[rating]}`, { direction: 'top', offset: [0, -6] });
+          }
+          marker.openTooltip();
+        });
+        entry = { marker, rating };
+        osmMarkers.current.set(place.id, entry);
+      } else {
+        entry.marker.setRadius(osmRadius(zoom));
+      }
+      layer.group.addLayer(entry.marker);
+      onMap.add(place.id);
+    }
+  }, [osmPlaces]);
+
+  // Fade or restore the rated dots. Markers made later pick up the current setting from `fade`.
+  const fade = useRef(osmFadeRated);
+  useEffect(() => {
+    if (fade.current === osmFadeRated) return;
+    fade.current = osmFadeRated;
+    const zoom = map.current?.getZoom() ?? 15;
+    for (const { marker, rating } of osmMarkers.current.values()) {
+      if (rating !== 'none') marker.setStyle(osmStyle(rating, zoom, osmFadeRated));
+    }
+  }, [osmFadeRated]);
+
+  // Ring around the selected OSM place, and bring it into view.
+  useEffect(() => {
+    const m = map.current;
+    const layer = osm.current;
+    if (!m || !layer) return;
+    const place = selectedOsmId ? osmMarkers.current.get(selectedOsmId)?.marker.getLatLng() : undefined;
+    if (!place) {
+      layer.ring.remove();
+      return;
+    }
+    layer.ring.setLatLng(place).addTo(m);
+    const inset = panelInset();
+    const at = m.latLngToContainerPoint(place);
+    const size = m.getSize();
+    if (!(at.x > inset + 48 && at.x < size.x - 48 && at.y > 48 && at.y < size.y - 48)) {
+      const target = m.getZoom() < 16 ? 16 : m.getZoom();
+      m.setView(place, target, { animate: !reducedMotion() });
+      m.panBy([-inset / 2, 0], { animate: false });
+    }
+  }, [selectedOsmId, osmPlaces]);
+
   // Bring the selected place into view.
   useEffect(() => {
     const m = map.current;
@@ -178,6 +298,19 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds }: P
         <p>
           <strong>Outline</strong> = AI suggestion. <strong>Filled</strong> = human-verified.
         </p>
+        {osmPlaces && (
+          <>
+            <h2 className="legend-sub">Small dots: OpenStreetMap tag</h2>
+            <ul className="legend-osm">
+              {OSM_LEGEND.map((r) => (
+                <li key={r}>
+                  <OsmDot rating={r} />
+                  <span>{OSM_RATING_LABEL[r]}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </section>
   );

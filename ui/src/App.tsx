@@ -11,6 +11,10 @@ import { dataSource, type Dataset, type LoadedPoi } from './data/source';
 import type { Rating, Review } from './data/types';
 import { profileTypeOf } from './config/profileTypes';
 import { EXTENSIONS } from './features/registry';
+import { loadOsmLayer, type OsmLayer } from './osm/data';
+import { DEFAULT_OSM_FILTER, matchesOsm } from './osm/filter';
+import { OsmDetail } from './osm/OsmDetail';
+import { OsmPanel } from './osm/OsmPanel';
 import { confirmableRating, entranceNotVisible, isReviewable, rate, reviewQueue, UNREVIEWED } from './review';
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -34,6 +38,15 @@ export function App() {
   // Review mode is on while `queue` is set. The order is fixed when the mode starts.
   const [queue, setQueue] = useState<string[] | null>(null);
   const [session, setSession] = useState<{ startedAt: number | null; done: number }>({ startedAt: null, done: 0 });
+  // OpenStreetMap background layer: every place OSM knows, with its wheelchair tag.
+  const [osmLayer, setOsmLayer] = useState<OsmLayer | null>(null);
+  const [osmError, setOsmError] = useState<string | null>(null);
+  const [osmFilter, setOsmFilter] = useState(DEFAULT_OSM_FILTER);
+  const [selectedOsmId, setSelectedOsmId] = useState<string | null>(null);
+
+  useEffect(() => {
+    loadOsmLayer().then(setOsmLayer, (e: unknown) => setOsmError(message(e)));
+  }, []);
 
   useEffect(() => {
     if (datasets[collection]) return;
@@ -50,6 +63,7 @@ export function App() {
     setFilter(NO_FILTER);
     setHighlight(null);
     setError(null);
+    setSelectedOsmId(null);
   };
 
   const pois = useMemo(() => dataset?.pois ?? [], [dataset]);
@@ -59,6 +73,29 @@ export function App() {
     [pois, filter],
   );
   const selected = pois.find((p) => p.poi_id === selectedId) ?? null;
+  // The OSM layer belongs to the main places map, not to extension panels or other datasets.
+  const osmEnabled = collection === 'places' && !panelView;
+  const ourIds = useMemo(() => pois.map((p) => p.poi_id).join('|'), [pois]);
+  /** OSM places that are not in our dataset (those have their own pin). */
+  const osmPlaces = useMemo(() => {
+    if (!osmLayer) return [];
+    const ours = new Set(ourIds.split('|'));
+    return osmLayer.places.filter((p) => !ours.has(p.id));
+  }, [osmLayer, ourIds]);
+  const osmShown = useMemo(
+    () => (osmFilter.show ? osmPlaces.filter((p) => matchesOsm(p, osmFilter)) : []),
+    [osmPlaces, osmFilter],
+  );
+  const selectedOsm = (osmEnabled && osmLayer?.places.find((p) => p.id === selectedOsmId)) || null;
+  const selectPoi = useCallback((id: string | null) => {
+    setSelectedOsmId(null);
+    setSelectedId(id);
+  }, []);
+  const selectOsm = useCallback((id: string) => {
+    setSelectedId(null);
+    setSelectedOsmId(id);
+  }, []);
+
   const highlightSet = useMemo(() => (panelView && highlight ? new Set(highlight) : null), [panelView, highlight]);
 
   const saveReview = useCallback(async (poi: LoadedPoi, review: Review, spoken: string) => {
@@ -104,6 +141,7 @@ export function App() {
   const startReview = () => {
     setQueue(todo.map((p) => p.poi_id));
     setSession((s) => ({ ...s, startedAt: s.startedAt ?? Date.now() }));
+    setSelectedOsmId(null);
     setSelectedId(todo[0]?.poi_id ?? null);
   };
   const exitReview = () => setQueue(null);
@@ -236,6 +274,8 @@ export function App() {
             >
               {reviewBar}
             </DetailPanel>
+          ) : selectedOsm ? (
+            <OsmDetail place={selectedOsm} onClose={() => setSelectedOsmId(null)} />
           ) : (
             !panelView && reviewBar
           )}
@@ -247,16 +287,31 @@ export function App() {
               </ErrorBoundary>
             </div>
           )}
-          {dataset && !selected && !panelView && (
-            <PlaceList pois={visible} total={pois.length} onSelect={setSelectedId} />
+          {dataset && !selected && !selectedOsm && osmEnabled && !reviewing && (
+            <OsmPanel
+              layer={osmLayer}
+              error={osmError}
+              places={osmPlaces}
+              shown={osmShown}
+              filter={osmFilter}
+              onChange={setOsmFilter}
+              onSelect={selectOsm}
+            />
+          )}
+          {dataset && !selected && !selectedOsm && !panelView && (
+            <PlaceList pois={visible} total={pois.length} onSelect={selectPoi} />
           )}
         </aside>
         {/* After the panel in the page, so keyboard users reach the list before 30+ map pins. */}
         <MapView
           pois={panelView ? pois : visible}
           selectedId={selectedId}
-          onSelect={setSelectedId}
+          onSelect={selectPoi}
           highlightIds={highlightSet}
+          osmPlaces={osmEnabled ? osmShown : undefined}
+          selectedOsmId={osmEnabled ? selectedOsmId : null}
+          onSelectOsm={selectOsm}
+          osmFadeRated={osmFilter.fadeRated}
         />
       </main>
     </div>

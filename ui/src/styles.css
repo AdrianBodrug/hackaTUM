@@ -253,3 +253,66 @@ kbd {
   .legend { display: none; }
   .subbar { padding-bottom: 0.5rem; }
 }
+
+/* ---- photo: click for a wider panel, +/- to zoom inside the frame ---- */
+.photo-frame { position: relative; overflow: hidden; border-radius: var(--radius); background: #e8eaed; }
+.photo .photo-frame img { cursor: zoom-in; touch-action: none; user-select: none; transform-origin: center; transition: max-height 200ms var(--ease-out); }
+.photo .photo-frame--wide img { max-height: 30rem; cursor: zoom-out; }
+.photo .photo-frame.is-zoomed img { cursor: grab; }
+.photo .photo-frame.is-zoomed img:active { cursor: grabbing; }
+/* The panel grows with the photo. Only on wide screens, where it floats over the map. */
+@media (min-width: 801px) {
+  .side:has(.photo-frame--wide) { width: 40rem; transition: width 200ms var(--ease-out); }
+}
+.photo-tools {
+  position: absolute; right: 0.4rem; bottom: 0.4rem; display: flex; align-items: center; gap: 0.1rem;
+  padding: 0.15rem; border-radius: 999px; background: rgb(0 0 0 / 0.68); color: #fff;
+}
+.photo-tools button {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem;
+  padding: 0; border: 0; border-radius: 999px; background: none; color: inherit;
+  font: inherit; font-size: 1.05rem; font-weight: 700; line-height: 1; cursor: pointer;
+}
+.photo-tools button:hover { background: rgb(255 255 255 / 0.18); }
+.photo-tools button:disabled { opacity: 0.4; cursor: default; background: none; }
+.photo-tools button[aria-pressed='true'] { background: rgb(255 255 255 / 0.24); }
+.photo-tools output { min-width: 2.6rem; font-size: 0.75rem; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---- OpenStreetMap layer ---- */
+.osm-panel { margin-bottom: 1rem; padding: 0.6rem 0.75rem; border-radius: var(--radius); background: var(--fill); }
+.osm-panel summary {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem;
+  font-weight: 700; cursor: pointer; list-style: none;
+}
+.osm-panel summary::-webkit-details-marker { display: none; }
+.osm-panel summary::before { content: '▸'; margin-right: 0.35rem; color: var(--muted); transition: transform 120ms ease-out; }
+.osm-panel[open] summary::before { transform: rotate(90deg); }
+.osm-panel summary > span:first-of-type { margin-right: auto; }
+.osm-body { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.6rem; }
+.switch { display: flex; align-items: center; gap: 0.45rem; font-size: 0.875rem; font-weight: 600; }
+.switch input { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; padding: 0; border: 0; }
+.chips:disabled { opacity: 0.5; }
+.chips legend { width: 100%; margin-bottom: 0.25rem; padding: 0; color: var(--muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2rem; padding: 0.15rem 0.6rem;
+  border: 1px solid var(--control-border); border-radius: 999px; background: #fff; color: var(--ink);
+  font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer;
+}
+.chip:hover { background: #f0f1f3; }
+.chip[aria-pressed='false'] { border-style: dashed; color: var(--muted); background: transparent; }
+.chip[aria-pressed='false'] .osm-dot { opacity: 0.35; }
+.chip[aria-pressed='true'] { background: #dbe7ff; border-color: var(--accent); }
+.chip-count { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.link-btn { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-transform: none; letter-spacing: 0; text-decoration: underline; cursor: pointer; }
+.osm-search input {
+  width: 100%; min-height: 2.25rem; padding: 0.3rem 0.6rem; border: 1px solid var(--control-border);
+  border-radius: 0.625rem; background: #fff; color: var(--ink); font: inherit;
+}
+.osm-results { margin-top: 0; }
+.osm-more { padding: 0.4rem 0.5rem; }
+.osm-dot { flex: none; display: block; }
+.banner-inline { padding: 0.4rem 0.6rem; border-radius: 0.5rem; background: #fde7e9; color: #8a1c1c; }
+.legend-sub { margin-top: 0.5rem; }
+.legend-osm li { gap: 0.45rem; }
+.osm-fade { align-self: flex-start; }

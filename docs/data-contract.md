@@ -195,3 +195,14 @@ All of these are **optional and additive**. A `results.json` without them stays 
 `ui/public/mock/results.json` is built by `python3 ui/scripts/make_mock.py`. The places are real (from `data/osm/*.geojson`). The photos, AI answers and reviews are **invented**, and the file carries `"mock": true`. The images are local SVG drawings, no Mapillary photos.
 
 It covers: every `ai.rating`, every `step_count`, ramp, entrance not visible, name mismatch, no sign readable, all four review states, places with 0 to 3 photos, a photo without date and creator, an answer without confidence, `ai: null` with and without a photo, an unnamed place, a `way/` id, and 8 rated places including one false green (model says `yes`, OSM says `no`).
+
+## OpenStreetMap background layer (`ui/public/osm/places.json`)
+
+Separate from `results.json` and read-only. Every place from `data/overpass/*.overpassql` (rated and unrated), drawn as small dots under our own pins, with filters for wheelchair tag, place type and name. Places that are also in `results.json` (same `poi_id`) are not drawn twice.
+
+```bash
+python3 ui/scripts/build_osm_layer.py           # from the snapshot in data/osm/*.geojson
+python3 ui/scripts/build_osm_layer.py --fetch   # fresh from the Overpass API
+```
+
+Rows are arrays in the order given by `fields`: `id, name, key, category, lat, lon, wheelchair, toilets_wheelchair, description, address`. `wheelchair` is `yes | limited | no | null` (`designated` → `yes`, other odd values → first known value or `null`). The URL can be changed with `VITE_OSM_URL`.

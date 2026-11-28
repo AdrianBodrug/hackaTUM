@@ -4,6 +4,7 @@ import { profileTypeOf } from '../config/profileTypes';
 import type { Rating } from '../data/types';
 import { KIND_LABEL, pinState } from '../rating';
 import { confirmableRating, isReviewable, needsDoorPhoto } from '../review';
+import { PhotoViewer } from './PhotoViewer';
 import { Pin } from './Pin';
 import { ProfileFacts } from './ProfileFacts';
 
@@ -139,7 +140,7 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
       {photo ? (
         <figure className="photo">
           {photo.image_url ? (
-            <img src={photo.image_url} alt={`Street-level photo near ${poi.name}`} />
+            <PhotoViewer src={photo.image_url} alt={`Street-level photo near ${poi.name}`} />
           ) : (
             <p className="photo-missing">This photo was not downloaded.</p>
           )}

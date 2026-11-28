@@ -7,4 +7,5 @@ interface ImportMetaEnv {
   readonly VITE_TILE_URL?: string;
   readonly VITE_MAP_STYLE?: string;
   readonly VITE_EXTENSIONS?: 'off';
+  readonly VITE_OSM_URL?: string;
 }
