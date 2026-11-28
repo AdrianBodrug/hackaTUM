@@ -214,6 +214,17 @@ kbd {
 .views button[aria-current='page'] { background: var(--ink); color: #fff; }
 .tag--notice { background: #e8defc; color: #3b1d8f; font-weight: 700; }
 .pin--dim { opacity: 0.35; }
+/* A group of our own places, zoomed out: how many, and (green) how many have an AI draft to review. */
+.pin-cluster { background: none; border: 0; }
+.pin-cluster__badge {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 0.25rem; height: 1.75rem; padding: 0 0.45rem; border-radius: 0.6rem; white-space: nowrap;
+  background: #1f2a3d; color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.45);
+  font-size: 0.75rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.pin-cluster:hover .pin-cluster__badge { background: #0b57d0; }
+.pin-cluster__drafts { padding: 0.15rem 0.3rem; border-radius: 999px; background: #2fb457; color: #06250f; font-size: 0.6875rem; }
+.place-list__more { margin-top: 0.6rem; }
 .pin--hl { filter: drop-shadow(0 0 0.3rem #6d28d9) drop-shadow(0 0 1px #6d28d9); }
 .fact { display: contents; }
 

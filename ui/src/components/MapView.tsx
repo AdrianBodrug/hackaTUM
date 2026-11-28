@@ -70,6 +70,20 @@ async function loadStyle(): Promise<StyleSpecification> {
 }
 
 const PIN_SIZE = 30;
+/** From this many places on, nearby pins merge into numbered badges until the map is zoomed in. */
+const CLUSTER_FROM = 400;
+type PlaceMarker = L.Marker & { draft?: boolean };
+
+/** Badge for a group of our own places: how many, and how many of them have an AI draft to review. */
+function pinClusterIcon(cluster: { getChildCount(): number; getAllChildMarkers(): unknown[] }): L.DivIcon {
+  const drafts = (cluster.getAllChildMarkers() as PlaceMarker[]).filter((marker) => marker.draft).length;
+  return L.divIcon({
+    className: 'pin-cluster',
+    // The badge is as wide as its numbers: the icon itself has no size and the badge is centred on it.
+    html: `<span class="pin-cluster__badge"><span>${cluster.getChildCount()}</span>${drafts ? `<span class="pin-cluster__drafts">${drafts}</span>` : ''}</span>`,
+    iconSize: [0, 0],
+  });
+}
 /** The side panel floats over the left of the map on wide screens. Keep pins out from under it. */
 const panelInset = () => {
   if (!window.matchMedia('(min-width: 801px)').matches) return 0;
@@ -94,7 +108,10 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
   const pois = useMemo(() => allPois.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon)), [allPois]);
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
-  const markers = useRef(new Map<string, { marker: L.Marker; look: string }>());
+  const markers = useRef(new Map<string, { marker: PlaceMarker; look: string; label: string }>());
+  // Large datasets: our pins live in a cluster group, which also keeps pins outside the view off the page.
+  const pinGroup = useRef<MarkerClusterGroup<PlaceMarker> | null>(null);
+  const clustered = useRef(false);
   const fitted = useRef(false);
   const select = useRef(onSelect);
   select.current = onSelect;
@@ -128,6 +145,16 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
     };
     // The plugin ships Leaflet 2 types; at runtime it is a normal layer for Leaflet 1.9.
     m.addLayer(osm.current.group as unknown as L.Layer);
+    pinGroup.current = new MarkerClusterGroup<PlaceMarker>({
+      iconCreateFunction: pinClusterIcon,
+      maxClusterRadius: (zoom) => (zoom >= 16 ? 36 : 60),
+      disableClusteringAtZoom: 17,
+      showCoverageOnHover: false,
+      spiderfyOnMaxZoom: false,
+      chunkedLoading: true,
+      animate: !reducedMotion(),
+    });
+    m.addLayer(pinGroup.current as unknown as L.Layer);
     // Zoomed far out, the bubbles cover most of the map: CSS makes them more see-through there.
     const markDistance = () => {
       const zoom = m.getZoom();
@@ -160,6 +187,8 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
       m.remove();
       map.current = null;
       osm.current = null;
+      pinGroup.current = null;
+      clustered.current = false;
       known.clear();
       knownOsm.clear();
       onMap.clear();
@@ -172,13 +201,28 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
     const m = map.current;
     if (!m) return;
     const known = markers.current;
+    const group = pinGroup.current;
+    // Few places: every pin is on the map, as always. Many: nearby pins merge until zoomed in.
+    const cluster = !!group && pois.length > CLUSTER_FROM;
+    if (cluster !== clustered.current) {
+      for (const entry of known.values()) entry.marker.remove();
+      group?.clearLayers();
+      known.clear();
+      clustered.current = cluster;
+    }
     const wanted = new Set(pois.map((p) => p.poi_id));
+    const gone: PlaceMarker[] = [];
     for (const [id, entry] of known) {
       if (!wanted.has(id)) {
-        entry.marker.remove();
+        gone.push(entry.marker);
         known.delete(id);
       }
     }
+    if (cluster) {
+      if (gone.length) group!.removeLayers(gone);
+    } else gone.forEach((marker) => marker.remove());
+    const added: PlaceMarker[] = [];
+    const changed: PlaceMarker[] = [];
     for (const poi of pois) {
       const state = pinState(poi);
       const selected = poi.poi_id === selectedId;
@@ -187,25 +231,40 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
       let entry = known.get(poi.poi_id);
       if (!entry) {
         // Created with its final kind of icon: Leaflet then keeps the same element on later icon changes.
-        const marker = L.marker([poi.lat, poi.lon], { keyboard: true, icon: icon(state, selected, emphasis) }).addTo(m);
+        const marker: PlaceMarker = L.marker([poi.lat, poi.lon], { keyboard: true, icon: icon(state, selected, emphasis) });
+        const made = { marker, look: '', label: '' };
         marker.on('click', () => select.current(poi.poi_id));
-        // Enter or Space on a focused pin opens the place. The element is reused when the icon changes.
-        marker.getElement()?.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            select.current(poi.poi_id);
-          }
+        // Each time the pin comes onto the map it gets a fresh element: name it, and let Enter or Space open the place.
+        marker.on('add', () => {
+          const el = marker.getElement();
+          if (!el) return;
+          el.setAttribute('aria-label', made.label);
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              select.current(poi.poi_id);
+            }
+          });
         });
-        entry = { marker, look: '' };
+        entry = made;
         known.set(poi.poi_id, entry);
+        added.push(marker);
       }
       if (entry.look !== look) {
+        const draft = !state.verified && state.kind !== 'none' && state.kind !== 'unclear';
+        if (entry.look && entry.marker.draft !== draft) changed.push(entry.marker);
+        entry.marker.draft = draft;
+        entry.label = `${poi.name}, ${poi.category}: ${pinLabel(state, profileTypeOf(poi).subject)}`;
         entry.marker.setIcon(icon(state, selected, emphasis));
         entry.marker.setZIndexOffset(selected ? 1000 : emphasis === 'hl' ? 500 : state.verified ? 100 : 0);
-        entry.marker.getElement()?.setAttribute('aria-label', `${poi.name}, ${poi.category}: ${pinLabel(state, profileTypeOf(poi).subject)}`);
+        entry.marker.getElement()?.setAttribute('aria-label', entry.label);
         entry.look = look;
       }
     }
+    if (cluster) {
+      if (added.length) group!.addLayers(added);
+      if (changed.length) group!.refreshClusters(changed);
+    } else added.forEach((marker) => marker.addTo(m));
     if (!fitted.current && pois.length > 0) {
       m.fitBounds(L.latLngBounds(pois.map((p) => [p.lat, p.lon])), {
         paddingTopLeft: [panelInset() + 32, 32],
@@ -317,14 +376,21 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
     const m = map.current;
     const entry = selectedId ? markers.current.get(selectedId) : undefined;
     if (!m || !entry) return;
-    const inset = panelInset();
-    const at = m.latLngToContainerPoint(entry.marker.getLatLng());
-    const size = m.getSize();
-    const inView = at.x > inset + 48 && at.x < size.x - 48 && at.y > 48 && at.y < size.y - 48;
-    if (!inView) {
-      // Centre the pin in the part of the map the panel does not cover.
-      m.panTo(m.containerPointToLatLng(at.subtract([inset / 2, 0])), { animate: !reducedMotion() });
-    }
+    const clear = () => {
+      const inset = panelInset();
+      const at = m.latLngToContainerPoint(entry.marker.getLatLng());
+      const size = m.getSize();
+      const inView = at.x > inset + 48 && at.x < size.x - 48 && at.y > 48 && at.y < size.y - 48;
+      if (!inView) {
+        // Centre the pin in the part of the map the panel does not cover.
+        m.panTo(m.containerPointToLatLng(at.subtract([inset / 2, 0])), { animate: !reducedMotion() });
+      }
+    };
+    const group = pinGroup.current;
+    // Hidden inside a badge or outside the view: zoom and pan until it is its own pin.
+    if (clustered.current && group && group.hasLayer(entry.marker) && !m.hasLayer(entry.marker)) {
+      group.zoomToShowLayer(entry.marker, clear);
+    } else clear();
   }, [selectedId]);
 
   return (
@@ -348,6 +414,11 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
         <p>
           <strong>Outline</strong> = AI suggestion. <strong>Filled</strong> = human-verified.
         </p>
+        {pois.length > CLUSTER_FROM && (
+          <p>
+            <strong>Dark badge</strong> = several of these places; zoom in to see them. <strong>Green number</strong> = how many have an AI draft.
+          </p>
+        )}
         {osmPlaces && (
           <>
             <h2 className="legend-sub">Small dots: OpenStreetMap tag</h2>
