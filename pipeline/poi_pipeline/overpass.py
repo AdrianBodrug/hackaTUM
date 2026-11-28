@@ -32,6 +32,8 @@ DEFAULT_ENTRANCE_RANK = 2
 RANK_PENALTY_M = 5.0
 # Wheelmap's traffic-light values; anything else (e.g. "designated", typos) is not usable ground truth.
 RATINGS = ("yes", "limited", "no")
+# Never treated as places to rate, even with AMENITY_TYPES=* (they are context, e.g. disabled parking).
+NON_POI_AMENITIES = {"parking", "parking_space", "parking_entrance", "bench", "waste_basket", "bicycle_parking"}
 
 
 class OverpassError(RuntimeError):
@@ -127,7 +129,11 @@ def _category(tags: dict[str, str], amenities: list[str] | None) -> tuple[str, s
 
 
 def parse_pois(data: dict[str, Any], amenities: list[str] | None, mode: str = "unrated") -> list[Poi]:
-    """Turn Overpass elements into ``Poi`` objects (deduplicated, entrance-tagged nodes noted)."""
+    """Turn Overpass elements into ``Poi`` objects (deduplicated, entrance-tagged nodes noted).
+
+    ``mode``: "unrated" keeps places without wheelchair=*, "rated" keeps yes/limited/no only,
+    "all" keeps both and records whatever wheelchair value is present.
+    """
     pois: dict[tuple[str, int], Poi] = {}
     for el in data.get("elements", []):
         tags = el.get("tags") or {}
@@ -137,7 +143,7 @@ def parse_pois(data: dict[str, Any], amenities: list[str] | None, mode: str = "u
         if mode == "rated" and rating not in RATINGS:
             continue
         cat = _category(tags, amenities)
-        if cat is None:
+        if cat is None or cat[1] in NON_POI_AMENITIES:
             continue
         if el["type"] == "node":
             lat, lon = el.get("lat"), el.get("lon")
@@ -157,7 +163,7 @@ def parse_pois(data: dict[str, Any], amenities: list[str] | None, mode: str = "u
             target_lat=lat,
             target_lon=lon,
             way_node_ids=el.get("nodes", []) if el["type"] == "way" else [],
-            wheelchair=rating if mode == "rated" else None,
+            wheelchair=rating if mode != "unrated" else None,
         )
         # A shop mapped directly as the door node: it already is the entrance.
         if el["type"] == "node" and tags.get("entrance") and tags["entrance"] not in EXCLUDED_ENTRANCES:

@@ -104,6 +104,8 @@ _TEMPLATE = """<!doctype html>
               justify-content: center; z-index: 5; cursor: zoom-out; }
   #lightbox img { max-width: 96vw; max-height: 94vh; }
   .empty { color: var(--muted); padding: 40px; text-align: center; }
+  .nophoto { margin: 0; padding: 10px 12px; border-radius: 6px; background: var(--bg); color: var(--muted); font-size: 13px; }
+  .nophoto b { color: #e8710a; }
   footer { color: var(--muted); font-size: 12px; padding: 0 20px 24px; }
 </style>
 </head>
@@ -112,6 +114,8 @@ _TEMPLATE = """<!doctype html>
   <h1>__TITLE__</h1>
   <label>Rating <select id="f-label"></select></label>
   <label>Category <select id="f-cat"></select></label>
+  <label id="photo-filter">Photos <select id="f-photo">
+    <option value="">all</option><option value="with">with photos</option><option value="without">without (volunteer mission)</option></select></label>
   <input id="f-text" type="search" placeholder="Search name or id">
   <span class="count" id="count"></span>
 </header>
@@ -132,6 +136,7 @@ function fillSelect(sel, values, allLabel) {
 const countBy = (f) => Object.entries(DATA.reduce((m, d) => (m[f(d)] = (m[f(d)] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1]);
 fillSelect($("f-label"), countBy(d => d.ground_truth_wheelchair || "unrated"), "all");
 fillSelect($("f-cat"), countBy(d => d.category), "all");
+if (!DATA.some(d => !d.candidates.length)) $("photo-filter").style.display = "none";
 if (!hasTruth) $("f-label").parentElement.style.display = "none";
 
 function card(d) {
@@ -158,22 +163,26 @@ function card(d) {
     f.append(cap);
     imgs.append(f);
   });
-  c.append(imgs);
+  if (d.candidates.length) c.append(imgs);
+  else { const p = el("p", "nophoto"); p.append(el("b", null, "No usable street photo"),
+         " (none within the search radius facing the entrance). Needs a volunteer visit."); c.append(p); }
   return c;
 }
 
 function render() {
+  const ph = $("f-photo").value;
   const lab = $("f-label").value, cat = $("f-cat").value, q = $("f-text").value.trim().toLowerCase();
   const rows = DATA.filter(d =>
     (!lab || (d.ground_truth_wheelchair || "unrated") === lab) &&
     (!cat || d.category === cat) &&
+    (!ph || (ph === "with") === (d.candidates.length > 0)) &&
     (!q || d.name.toLowerCase().includes(q) || d.poi_id.includes(q)));
   const list = $("list"); list.replaceChildren();
   rows.forEach(d => list.append(card(d)));
   if (!rows.length) list.append(el("div", "empty", "No places match these filters."));
   $("count").textContent = `${rows.length} of ${DATA.length} places`;
 }
-["f-label", "f-cat", "f-text"].forEach(id => $(id).addEventListener("input", render));
+["f-label", "f-cat", "f-photo", "f-text"].forEach(id => $(id).addEventListener("input", render));
 
 const lb = $("lightbox");
 document.addEventListener("click", (e) => {

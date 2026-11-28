@@ -18,7 +18,7 @@ from .config import Settings
 from .download import DownloadStatus, download_image
 from .filtering import filter_images, select_top
 from .http import JsonCache, atomic_write_bytes, build_session
-from .mapillary import MapillaryAuthError, MapillaryClient
+from .mapillary import MapillaryAuthError
 from .models import (
     MAPILLARY_LICENSE,
     OSM_ATTRIBUTION,
@@ -29,6 +29,8 @@ from .models import (
     ScoredImage,
 )
 from .overpass import fetch_pois
+from .panorama import relative_yaw
+from .sources import ImageSources
 from .review import write_review_files
 
 log = logging.getLogger(__name__)
@@ -46,10 +48,10 @@ class PoiResult:
     error: str | None = None
 
 
-def _search_images(poi: Poi, client: MapillaryClient, settings: Settings, now: datetime) -> PoiResult:
-    radius = settings.search_radius_meters + settings.bbox_buffer_meters
+def _search_images(poi: Poi, client: ImageSources, settings: Settings, now: datetime) -> PoiResult:
+    radius = settings.radius_for(poi.category) + settings.bbox_buffer_meters
     try:
-        images = client.images_near(poi.target_lat, poi.target_lon, radius)
+        images = client.near(poi.target_lat, poi.target_lon, radius, poi=poi)
     except MapillaryAuthError:
         raise
     except (requests.RequestException, ValueError) as exc:
@@ -94,8 +96,9 @@ def run(
     cache = JsonCache(settings.cache_dir, enabled_read=not refresh_cache)
 
     # Validate the token before the (potentially slow) Overpass step.
-    client = MapillaryClient(settings.mapillary_access_token, session, cache, settings.http_timeout_s)
-    client.check_token()
+    client = ImageSources(settings, session, cache)
+    client.check()
+    log.info("image providers: %s (download size %s)", ", ".join(client.names), settings.image_size)
 
     # ---- Step 1: POIs --------------------------------------------------------------
     pois = sorted(fetch_pois(settings, session, cache, geojson_path), key=lambda p: (p.osm_type, p.osm_id))
@@ -151,7 +154,7 @@ def run(
             path = local_paths.get((r.poi.poi_id, s.image.image_id))
             if not dry_run and path is None:
                 continue  # download failed; the VLM cannot use it
-            candidates.append(_candidate(s, path, settings.output_dir))
+            candidates.append(_candidate(s, path, settings.output_dir, settings))
         if candidates:
             manifest.append(_entry(r.poi, candidates))
         else:
@@ -185,7 +188,10 @@ def run(
         "poi_mode": settings.poi_mode,
         "ground_truth_labels": labels or None,
         "poi_source": str(geojson_path) if geojson_path else "overpass",
-        "attribution": {"osm": OSM_ATTRIBUTION, "mapillary": f"Images from Mapillary, {MAPILLARY_LICENSE}"},
+        "attribution": {"osm": OSM_ATTRIBUTION, "mapillary": f"Images from Mapillary, {MAPILLARY_LICENSE}",
+                        "panoramax": "Images from Panoramax contributors, CC-BY-SA 4.0 / Etalab 2.0 (per image)"},
+        "image_providers": client.names,
+        "panoramax_failures": client.secondary_failures,
         "funnel": totals.model_dump(),
         "config": settings.public_dump(),
     }
@@ -193,24 +199,34 @@ def run(
     return summary
 
 
-def _candidate(s: ScoredImage, path: Path | None, output_dir: Path) -> Candidate:
+def _candidate(s: ScoredImage, path: Path | None, output_dir: Path, settings: Settings | None = None) -> Candidate:
     rel = path.relative_to(output_dir).as_posix() if path is not None else None
     img = s.image
+    cropped = s.crop_panorama and img.compass_angle is not None
+    pano_crop = None
+    if cropped and settings is not None:
+        pano_crop = {"yaw_deg": round(relative_yaw(s.target_bearing_degrees, img.compass_angle), 2),
+                     "pitch_deg": settings.pano_pitch_deg, "fov_deg": settings.pano_fov_deg}
     return Candidate(
         image_id=img.image_id,
         local_image_path=rel,
         distance_meters=s.distance_meters,
         angle_diff_degrees=s.angle_diff_degrees,
         target_bearing_degrees=s.target_bearing_degrees,
-        camera_heading_degrees=round(img.compass_angle, 2) if img.compass_angle is not None else None,
+        # A cropped panorama is already centred on the target: no heading, so consumers do not re-crop.
+        camera_heading_degrees=None if cropped else (round(img.compass_angle, 2) if img.compass_angle is not None else None),
         angle_source="panorama" if img.is_pano else img.angle_source,
         captured_at=img.captured_at,
-        is_pano=img.is_pano,
+        is_pano=img.is_pano and not cropped,
+        source_is_pano=img.is_pano,
+        pano_crop=pano_crop,
         score=s.score,
         sequence_id=img.sequence_id,
-        mapillary_url=f"https://www.mapillary.com/app/?pKey={img.image_id}",
+        mapillary_url=img.viewer_url,
         creator_username=img.creator_username,
+        license=img.license or MAPILLARY_LICENSE,
         quality_score=img.quality_score,
+        provider=img.provider,
     )
 
 

@@ -40,7 +40,7 @@ The first Overpass call can take a minute. All raw API responses are cached in `
 | `--dry-run` | no image downloads (`local_image_path` is `null`) |
 | `--rated` | evaluation mode, see below |
 | `--from-geojson PATH` | read POIs from an overpass-turbo export (e.g. `data/osm/unrated.geojson`) instead of Overpass |
-| `--include-panoramas` | keep 360° images. They skip the heading test, and `target_bearing_degrees` tells you where to crop. |
+| `--include-panoramas` | (now the default) keep 360° images and deliver them as crops aimed at the door |
 | `--no-entrances` | aim at the POI point, as in the original spec |
 | `--refresh-cache`, `--workers N`, `-v` | as named |
 
@@ -115,6 +115,30 @@ Manifest entry:
 ```
 
 `local_image_path` is relative to the manifest file.
+
+## Image sources
+
+| Provider | Default | What it adds | Licence |
+|---|---|---|---|
+| **Mapillary** | on | Most coverage. Flat photos and 360° panoramas. Downloaded at 2,048 px (`IMAGE_SIZE`; originals are 2.6k to 8k). | CC-BY-SA 4.0 |
+| **Panoramax** | on | Open and run by OSM France and IGN, so no token is needed. Sparse in Munich, often sharper. Volunteer uploads land here. | CC-BY-SA 4.0 / Etalab 2.0 |
+| **Wikimedia Commons** | on, civic places only | Deliberate photos of town halls, libraries and theatres. They have no heading, so the photo's title or description must name the place, and the distance limit is 80 m. | CC0 / PD / CC BY / CC BY-SA |
+| **KartaView** | off | `api.kartaview.org` answers, but Munich has only a handful of photos from 2016. Enable it with `IMAGE_PROVIDERS=…,kartaview`. | CC-BY-SA 4.0 |
+
+**360° panoramas** are kept, not discarded. The full panorama is downloaded into memory and cut into a flat 1024 × 1024 view (70° wide, tilted 5° down) aimed at the door, using `py360convert`. Only that crop is saved.
+
+In the manifest a crop has these values, so the VLM does not crop it again:
+
+| Field | Value for a crop |
+|---|---|
+| `is_pano` | `false` |
+| `source_is_pano` | `true` |
+| `pano_crop` | `{yaw_deg, pitch_deg, fov_deg}` |
+| `camera_heading_degrees` | `null` |
+
+**Effect** on the 300-place Munich sample, same filters, 28 Nov 2026: places with a usable photo went from **125 to 157**. 81 of the new photos are 360° crops, which usually face the shopfront straight on. Panoramax added 7.
+
+Every candidate carries `provider`, `license` and `creator_username`. `mapillary_url` is the viewer link for whichever provider supplied the photo; the name was kept so the UI contract stays the same.
 
 ## What is beyond the spec, and why
 

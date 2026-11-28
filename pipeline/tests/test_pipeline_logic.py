@@ -106,7 +106,7 @@ def test_distance_pano_age_and_heading_filters():
         image(-10, 1, 0, captured_at=NOW - timedelta(days=365 * 10)),  # too old
         image(-10, 2, None),                                # no heading
     ]
-    _, st = filter_images(poi(), imgs, settings(max_image_age_years=6), NOW)
+    _, st = filter_images(poi(), imgs, settings(max_image_age_years=6, include_panoramas=False), NOW)
     assert (st.images_dropped_distance, st.images_dropped_too_close, st.images_dropped_pano,
             st.images_dropped_too_old, st.images_dropped_no_heading) == (1, 1, 1, 1, 1)
     assert st.pois_with_any_image_in_radius == 1 and st.pois_with_facing_image == 0

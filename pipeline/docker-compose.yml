@@ -1,0 +1,26 @@
+# PostgreSQL 16 + PostGIS 3.4 for the tile-queue scanner.
+#   docker compose -f pipeline/docker-compose.yml up -d
+# schema.sql runs automatically on the first start (empty volume). Host port 5433 avoids
+# clashing with a locally installed PostgreSQL on 5432.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: wheelmap-postgis
+    environment:
+      POSTGRES_USER: wheelmap
+      POSTGRES_PASSWORD: wheelmap   # local development only
+      POSTGRES_DB: wheelmap
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wheelmap -d wheelmap"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  pgdata:
