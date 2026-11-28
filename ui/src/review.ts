@@ -27,13 +27,33 @@ export function isReviewable(poi: LoadedPoi): boolean {
   return poi.candidates.some((c) => c.image_url);
 }
 
-/** Lower = the human should look at it sooner. Without a confidence, abstentions come first. */
+/**
+ * Lower = the human should look at it sooner. Places where the AI gave a rating come first, least
+ * certain first (0 to 1; 0.5 if the model gave no confidence). Places where the AI could not judge
+ * the photo come after them: a human rarely can either, they need a new photo. No AI answer: last.
+ */
 function urgency(poi: LoadedPoi): number {
-  if (!poi.ai) return 2; // photo but no AI answer: last
-  return poi.ai.confidence ?? (poi.ai.rating === 'unclear' ? 0 : 0.5);
+  if (!poi.ai) return 3;
+  if (poi.ai.rating === 'unclear') return 2;
+  return poi.ai.confidence ?? 0.5;
 }
 
-/** Unreviewed places a human can judge, least certain AI answer first. */
+/** A human or OpenStreetMap already says how accessible this place is. */
+export function hasKnownRating(poi: LoadedPoi): boolean {
+  return poi.review.status === 'confirmed' || poi.review.status === 'corrected' || poi.ground_truth_wheelchair !== null;
+}
+
+/**
+ * The street photos cannot settle this place: there is none, the AI could not judge it, or a human
+ * marked it as not visible. It needs a photo taken in front of the door. Never true for a place that
+ * a human or OpenStreetMap has already rated.
+ */
+export function needsDoorPhoto(poi: LoadedPoi): boolean {
+  if (hasKnownRating(poi)) return false;
+  return !isReviewable(poi) || poi.ai?.rating === 'unclear' || poi.review.status === 'entrance_not_visible';
+}
+
+/** Unreviewed places a human can judge: AI ratings first (least certain first), then the rest. */
 export function reviewQueue(pois: LoadedPoi[]): LoadedPoi[] {
   return pois
     .filter((p) => p.review.status === 'unreviewed' && isReviewable(p))

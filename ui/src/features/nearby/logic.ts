@@ -22,6 +22,16 @@ export function isHumanRated(poi: LoadedPoi): boolean {
   return poi.review.status === 'confirmed' || poi.review.status === 'corrected';
 }
 
+/** OpenStreetMap already has a wheelchair tag for this place (yes, limited or no). */
+export function hasOsmRating(poi: LoadedPoi): boolean {
+  return poi.ground_truth_wheelchair !== null;
+}
+
+/** How many places are left out of photo requests because OpenStreetMap already rates them. */
+export function countSettledByOsm(pois: LoadedPoi[], config: NearbyConfig = NEARBY_CONFIG): number {
+  return pois.filter((poi) => hasOsmRating(poi) && !isBlocked(poi, config)).length;
+}
+
 /** No human rating and no existing OSM wheelchair tag. */
 export function isUnrated(poi: LoadedPoi): boolean {
   return !isHumanRated(poi) && poi.ground_truth_wheelchair === null;
@@ -34,7 +44,9 @@ export function isBlocked(poi: LoadedPoi, config: NearbyConfig = NEARBY_CONFIG):
 /** Every reason why a new photo or a visit would help. Empty = nothing needed. */
 export function reasonsFor(poi: LoadedPoi, config: NearbyConfig = NEARBY_CONFIG): Reason[] {
   const reasons: Reason[] = [];
-  if (!isHumanRated(poi)) {
+  // A rating from a human reviewer or an existing wheelchair tag in OpenStreetMap settles the
+  // question: no new photo is requested for such a place. Only missing tags can still be collected.
+  if (!isHumanRated(poi) && !hasOsmRating(poi)) {
     if (!poi.candidates.some((candidate) => candidate.image_url)) reasons.push({ kind: 'no_photo' });
     if (
       poi.review.status === 'entrance_not_visible' ||

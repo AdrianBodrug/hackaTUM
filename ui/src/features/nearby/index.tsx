@@ -4,7 +4,7 @@ import { FEATURES } from '../../config/features';
 import { pinState } from '../../rating';
 import type { Extension, ExtensionPanelProps } from '../registry';
 import { NEARBY_CONFIG, type LatLon } from './config';
-import { formatDistance, gainText, nearbyNeeds, reasonText, type NeedEntry } from './logic';
+import { countSettledByOsm, formatDistance, gainText, nearbyNeeds, reasonText, type NeedEntry } from './logic';
 import './nearby.css';
 
 type Place = { point: LatLon; source: 'device' | 'demo' };
@@ -75,6 +75,10 @@ function NearbyPanel({ pois, onSelect, onHighlight }: ExtensionPanelProps) {
         </button>
       </div>
       <p className="muted small">Your location stays in this page. It is not stored or sent anywhere.</p>
+      <p className="muted small">
+        Places that already have a wheelchair tag in OpenStreetMap or a human rating are not asked for a photo (
+        {countSettledByOsm(pois)} with an OpenStreetMap tag here).
+      </p>
       <p className="nearby__status small" aria-live="polite">
         {status}
       </p>

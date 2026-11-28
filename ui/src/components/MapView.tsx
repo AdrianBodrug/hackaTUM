@@ -2,7 +2,7 @@ import L from 'leaflet';
 import type { StyleSpecification } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '@maplibre/maplibre-gl-leaflet';
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { LoadedPoi } from '../data/source';
 import { profileTypeOf } from '../config/profileTypes';
 import { pinLabel, pinState, pinSvg, type PinState } from '../rating';
@@ -57,7 +57,9 @@ function icon(state: PinState, selected: boolean, emphasis: '' | 'hl' | 'dim' = 
   });
 }
 
-export function MapView({ pois, selectedId, onSelect, highlightIds }: Props) {
+export function MapView({ pois: allPois, selectedId, onSelect, highlightIds }: Props) {
+  // A dataset may hold places without a position (the door-photo control set). They get no pin.
+  const pois = useMemo(() => allPois.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon)), [allPois]);
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const markers = useRef(new Map<string, { marker: L.Marker; look: string }>());
@@ -165,7 +167,7 @@ export function MapView({ pois, selectedId, onSelect, highlightIds }: Props) {
             <li key={state.kind}>
               <Pin state={state} />
               <Pin state={{ ...state, verified: true }} />
-              <span>{state.kind === 'unclear' ? `Unclear / ${subject} not visible` : pinLabel(state).split(',')[0]}</span>
+              <span>{state.kind === 'unclear' ? `Needs a photo of the ${subject}` : pinLabel(state).split(',')[0]}</span>
             </li>
           ))}
           <li>

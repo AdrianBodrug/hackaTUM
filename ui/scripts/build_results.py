@@ -45,12 +45,59 @@ def to_ai(row: dict) -> dict:
     }
 
 
+OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+
+
+def check_osm(pois: list[dict]) -> None:
+    """Fill ground_truth_wheelchair for places that have a wheelchair tag in OSM today.
+
+    The pipeline's list of unrated places is a snapshot. A place tagged since then needs no AI draft and
+    no new photo. One read-only Overpass query with the OSM ids; nothing is ever written to OSM.
+    """
+    import urllib.parse
+    import urllib.request
+
+    ids: dict[str, list[str]] = {"node": [], "way": [], "relation": []}
+    for poi in pois:
+        kind, _, number = poi["poi_id"].partition("/")
+        if kind in ids and number.isdigit():
+            ids[kind].append(number)
+    parts = "".join(f"{kind}(id:{','.join(numbers)});" for kind, numbers in ids.items() if numbers)
+    if not parts:
+        print("check-osm: no OSM ids in this dataset, skipped", file=sys.stderr)
+        return
+    query = f"[out:json][timeout:60];({parts});out tags;"
+    request = urllib.request.Request(
+        OVERPASS_URL, data=urllib.parse.urlencode({"data": query}).encode(),
+        headers={"User-Agent": "wheelmap-prelabel-ui/0.1 (hackathon project)"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=90) as response:
+            elements = json.load(response)["elements"]
+    except Exception as error:  # noqa: BLE001 - offline or rate-limited: keep the snapshot, say so
+        print(f"check-osm: Overpass could not be reached ({error}); kept the pipeline's snapshot", file=sys.stderr)
+        return
+    tags = {f"{e['type']}/{e['id']}": e.get("tags", {}).get("wheelchair") for e in elements}
+    newly = 0
+    for poi in pois:
+        value = tags.get(poi["poi_id"])
+        if value in RATINGS and poi.get("ground_truth_wheelchair") is None:
+            poi["ground_truth_wheelchair"] = value
+            newly += 1
+    print(f"check-osm: {len(tags)} of {sum(map(len, ids.values()))} places found in OSM, "
+          f"{newly} got a wheelchair tag since the pipeline ran")
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("pipeline_dir", type=Path, help="e.g. data/vlm_ready (contains vlm_input_manifest.json)")
     p.add_argument("predictions", type=Path, nargs="?", help="VLM answers, JSONL or JSON list (optional)")
     p.add_argument("--out", type=Path, default=Path("ui/public/data"))
     p.add_argument("--area", default=None, help="label shown in the UI, e.g. 'München Maxvorstadt'")
+    p.add_argument("--name", default="results", help="file name without .json. Anything but 'results' is a second "
+                   "dataset next to results.json, e.g. --name control")
+    p.add_argument("--check-osm", action="store_true", help="ask Overpass (read-only) whether places got a "
+                   "wheelchair tag since the pipeline ran, and record it as ground_truth_wheelchair")
     args = p.parse_args()
 
     manifest = json.loads((args.pipeline_dir / "vlm_input_manifest.json").read_text(encoding="utf-8"))
@@ -60,6 +107,12 @@ def main() -> int:
 
     pois = [{**entry, "ai": answers.get(entry["poi_id"])} for entry in manifest]
     pois += [{**entry, "candidates": [], "ai": None} for entry in without]
+
+    for n, poi in enumerate(pois, start=1):
+        if not poi.get("name"):
+            poi["name"] = f"Entrance photo {n}" if args.name != "results" else "Unnamed"
+    if args.check_osm:
+        check_osm(pois)
 
     known = {poi["poi_id"] for poi in pois}
     unmatched = sorted(set(answers) - known)
@@ -72,13 +125,25 @@ def main() -> int:
         "pois": pois,
     }
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "results.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     images = args.pipeline_dir / "images"
     if images.is_dir():
         shutil.copytree(images, args.out / "images", dirs_exist_ok=True)
+    # Photos that are not under images/ (the control set keeps them next to its manifest) go into
+    # a folder named after the dataset, so two datasets can never overwrite each other's files.
+    for poi in pois:
+        for cand in poi["candidates"]:
+            rel = cand.get("local_image_path")
+            if not rel or rel.startswith("images/") or not (args.pipeline_dir / rel).is_file():
+                continue
+            target = Path(args.name) / Path(rel).name
+            (args.out / target).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(args.pipeline_dir / rel, args.out / target)
+            cand["local_image_path"] = target.as_posix()
+    out_file = args.out / f"{args.name}.json"
+    out_file.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     rated = sum(1 for poi in pois if poi["ai"])
-    print(f"{len(pois)} places ({len(without)} without photo), {rated} with an AI answer -> {args.out / 'results.json'}")
+    print(f"{len(pois)} places ({len(without)} without photo), {rated} with an AI answer -> {out_file}")
     if unmatched:
         print(f"warning: {len(unmatched)} answers match no place, e.g. {unmatched[:3]}", file=sys.stderr)
     return 0

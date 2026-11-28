@@ -41,6 +41,8 @@ export function pinState(poi: LoadedPoi): PinState {
 export function pinLabel(state: PinState, subject = 'entrance'): string {
   if (state.kind === 'none') return 'No AI rating yet';
   if (state.verified && state.kind === 'unclear') return `${subject[0].toUpperCase()}${subject.slice(1)} not visible, checked by a human`;
+  // The AI abstaining is not a rating: it means the photo does not show enough.
+  if (state.kind === 'unclear') return `AI could not judge this photo: needs a photo of the ${subject}`;
   return `${KIND_LABEL[state.kind]}, ${state.verified ? 'human-verified' : 'AI suggestion'}`;
 }
 

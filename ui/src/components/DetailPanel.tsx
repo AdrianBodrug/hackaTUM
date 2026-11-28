@@ -3,7 +3,7 @@ import type { LoadedPoi } from '../data/source';
 import { profileTypeOf } from '../config/profileTypes';
 import type { Rating } from '../data/types';
 import { KIND_LABEL, pinState } from '../rating';
-import { confirmableRating, isReviewable } from '../review';
+import { confirmableRating, isReviewable, needsDoorPhoto } from '../review';
 import { Pin } from './Pin';
 import { ProfileFacts } from './ProfileFacts';
 
@@ -29,6 +29,34 @@ const STATUS_TEXT = {
 
 const date = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
+/** Where a link leads, by its address. Photos and places can come from OSM, Mapillary or Commons. */
+function source(url: string): string {
+  if (url.includes('mapillary.com')) return 'Mapillary';
+  if (url.includes('wikimedia.org')) return 'Wikimedia Commons';
+  if (url.includes('openstreetmap.org')) return 'OpenStreetMap';
+  return 'Source';
+}
+
+const LICENCE_URL: Record<string, string> = {
+  'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
+  'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
+  'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
+  'GFDL 1.2': 'https://www.gnu.org/licenses/old-licenses/fdl-1.2.html',
+};
+
+/** The photo's own licence, linked when it is one we know. Mapillary photos are CC BY-SA 4.0. */
+function licence(value: string | undefined) {
+  const name = (value || 'CC BY-SA 4.0').replace('CC-BY', 'CC BY');
+  const url = LICENCE_URL[name];
+  if (!url) return name;
+  return (
+    <a href={url} target="_blank" rel="noreferrer">
+      {name}
+      <span className="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
 const Key = ({ k, show }: { k: string; show?: boolean }) => (show ? <kbd aria-hidden="true">{k}</kbd> : null);
 
 export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisible, onUndo, onClose, children }: Props) {
@@ -63,7 +91,8 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
           <p className="muted">
             {poi.category.replaceAll('_', ' ')} ·{' '}
             <a href={poi.osm_url} target="_blank" rel="noreferrer">
-              OpenStreetMap<span className="visually-hidden"> (opens in a new tab)</span>
+              {source(poi.osm_url)}
+              <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
           </p>
         </div>
@@ -87,6 +116,14 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
         </p>
       )}
 
+      {needsDoorPhoto(poi) && (
+        <p className="door-note">
+          <strong>Needs a photo taken at the door.</strong>{' '}
+          {photo
+            ? `This street photo does not show the ${type.subject} well enough to count steps.`
+            : `There is no usable street photo of this ${type.subject}.`}
+        </p>
+      )}
       {photo ? (
         <figure className="photo">
           {photo.image_url ? (
@@ -118,19 +155,19 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
               </span>
             )}
             <span>
-              {taken ? `Taken ${taken}` : 'Date unknown'} · {photo.distance_meters.toFixed(0)} m from the place
+              {taken ? `Taken ${taken}` : 'Date unknown'} · {photo.distance_meters.toFixed(0)} m from the {type.subject}
             </span>
             <span>
               Photo: {photo.creator_username ?? 'unknown contributor'},{' '}
-              {mock ? 'Mapillary' : (
+              {mock ? (
+                source(photo.mapillary_url)
+              ) : (
                 <a href={photo.mapillary_url} target="_blank" rel="noreferrer">
-                  Mapillary<span className="visually-hidden"> (opens in a new tab)</span>
+                  {source(photo.mapillary_url)}
+                  <span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
               )}
-              ,{' '}
-              <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
-                CC BY-SA 4.0<span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
+              , {licence(photo.license)}
             </span>
           </figcaption>
         </figure>
@@ -176,7 +213,15 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
         )}
         {poi.ground_truth_wheelchair && (
           <p className="truth">
-            Existing OSM tag: <strong>wheelchair={poi.ground_truth_wheelchair}</strong> (evaluation place)
+            {source(poi.osm_url) === 'OpenStreetMap' ? (
+              <>
+                Existing OSM tag: <strong>wheelchair={poi.ground_truth_wheelchair}</strong> (evaluation place)
+              </>
+            ) : (
+              <>
+                Reference rating by a reviewer: <strong>{KIND_LABEL[poi.ground_truth_wheelchair]}</strong>
+              </>
+            )}
             {ai && ai.rating !== 'unclear' && ai.rating !== poi.ground_truth_wheelchair && '. The AI disagrees.'}
           </p>
         )}
