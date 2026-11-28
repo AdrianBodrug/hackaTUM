@@ -164,6 +164,31 @@ The VLM step writes **one line per place** (JSON Lines, or one JSON list):
 4. `"unclear"` is the only word for "cannot tell", in `rating` and in `step_count`.
 5. Places without a photo stay in the file with empty `candidates` and `ai: null`.
 
+## Optional additions for the extensions (proposed, not agreed yet)
+
+All of these are **optional and additive**. A `results.json` without them stays valid and the UI works as before. Nothing existing is renamed or removed.
+
+| Where | Field | Type | Used by |
+|---|---|---|---|
+| POI | `profile_type` | string, default `"entrance"` | Which checklist the AI filled in. `"playground"` for the second checklist. |
+| POI | `missing_tags` | list of OSM keys, e.g. `["toilets:wheelchair"]` | "Needs a photo" panel: tags worth collecting on site. |
+| `ai` | `profile` | object, keys below | Detail panel, improvement measures. |
+
+`ai.profile` for an **entrance** (every key optional, `null` or `"unclear"` = cannot tell):
+
+| Key | Type | Notes |
+|---|---|---|
+| `step_count_exact` | integer \| `null` | `step_count` only knows `"2+"`. Measures need to tell 2 to 3 steps (fixed ramp) from more (case by case). Without it, `"2+"` is treated as 2 to 3 and marked as an estimate. |
+| `step_height` | `"flush_or_tiny"` \| `"low_up_to_7cm"` \| `"high_over_7cm"` \| `"not_applicable"` \| `"unclear"` | Same values as `vision/triage.py` already produces. |
+| `threshold` | `"none"` \| `"low"` \| `"high"` \| `"unclear"` | Door threshold. |
+| `door` | `"automatic"` \| `"manual_light"` \| `"manual_heavy"` \| `"unclear"` | |
+| `width_class` | `"narrow"` \| `"standard"` \| `"wide"` \| `"unclear"` | Under 80 cm, 80 to 90 cm, over 90 cm. |
+| `obstacles` | list of strings | e.g. `["display_stand", "doormat"]`. Empty list = none seen. |
+
+`ai.profile` for a **playground** (placeholder keys, sample data only; they will be replaced by the published checklist): `surface`, `path_step_free`, `equipment_wheelchair_usable`, `gate_width_class`, `seating`.
+
+**Second dataset.** A second file in the same format can sit next to `results.json`, named `<collection>.json` (the mock ships `playgrounds.json`). Reviews for it are stored separately. The REST stub uses `GET /<collection>`.
+
 ## About the mock
 
 `ui/public/mock/results.json` is built by `python3 ui/scripts/make_mock.py`. The places are real (from `data/osm/*.geojson`). The photos, AI answers and reviews are **invented**, and the file carries `"mock": true`. The images are local SVG drawings, no Mapillary photos.

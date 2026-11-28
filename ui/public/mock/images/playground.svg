@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder photo: playground">
+<rect width="800" height="600" fill="#cfe3ee"/>
+<rect y="430" width="800" height="170" fill="#d9c7a3"/>
+<rect x="0" y="470" width="800" height="50" fill="#b9bfc4"/>
+<path d="M150 430 L230 200 L310 430" fill="none" stroke="#455a64" stroke-width="10"/>
+<path d="M230 200 H470 M470 200 L550 430 M470 200 L390 430" fill="none" stroke="#455a64" stroke-width="10"/>
+<path d="M290 200 V360 M340 200 V360" stroke="#263238" stroke-width="4"/><rect x="278" y="360" width="74" height="12" fill="#c62828"/>
+<rect x="600" y="330" width="120" height="100" fill="#8d6e63" stroke="#455a64" stroke-width="6"/><path d="M590 330 L660 270 L730 330 Z" fill="#b35900" stroke="#455a64" stroke-width="6"/>
+<rect x="0" y="0" width="800" height="54" fill="#263238"/>
+<text x="20" y="36" font-family="sans-serif" font-size="24" fill="#fff">SAMPLE PHOTO · playground</text>
+</svg>

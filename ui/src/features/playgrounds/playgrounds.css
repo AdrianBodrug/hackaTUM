@@ -1,0 +1,16 @@
+.pg-preview {
+  margin: 0 0 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 2px dashed #3b1d8f;
+  border-radius: var(--radius);
+  background: #f3eefe;
+  color: var(--ink);
+}
+.pg-preview__title {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  color: #3b1d8f;
+}
+.pg-preview p {
+  margin: 0;
+}

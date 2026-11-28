@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DetailPanel } from './components/DetailPanel';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Filters, matches, NO_FILTER } from './components/Filters';
 import { MapView } from './components/MapView';
 import { PlaceList } from './components/PlaceList';
@@ -8,12 +9,23 @@ import { StatsBar } from './components/StatsBar';
 import { exportReviews } from './data/exportReviews';
 import { dataSource, type Dataset, type LoadedPoi } from './data/source';
 import type { Rating, Review } from './data/types';
+import { profileTypeOf } from './config/profileTypes';
+import { EXTENSIONS } from './features/registry';
 import { confirmableRating, entranceNotVisible, isReviewable, rate, reviewQueue, UNREVIEWED } from './review';
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export function App() {
-  const [dataset, setDataset] = useState<Dataset | null>(null);
+  // 'review' is the core tool. Any other value is the id of an extension (src/features/registry.ts).
+  const [view, setView] = useState('review');
+  const extension = EXTENSIONS.find((e) => e.id === view) ?? null;
+  const collection = extension?.collection ?? 'places';
+  /** An extension without its own dataset shows its panel beside the map of the normal places. */
+  const ExtensionPanel = extension?.Panel ?? null;
+  const panelView = extension !== null && !extension.collection;
+  const [datasets, setDatasets] = useState<Record<string, Dataset>>({});
+  const dataset = datasets[collection] ?? null;
+  const [highlight, setHighlight] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
@@ -24,8 +36,21 @@ export function App() {
   const [session, setSession] = useState<{ startedAt: number | null; done: number }>({ startedAt: null, done: 0 });
 
   useEffect(() => {
-    dataSource.load().then(setDataset, (e: unknown) => setError(message(e)));
-  }, []);
+    if (datasets[collection]) return;
+    dataSource.load(collection).then(
+      (loaded) => setDatasets((all) => ({ ...all, [collection]: loaded })),
+      (e: unknown) => setError(message(e)),
+    );
+  }, [collection, datasets]);
+
+  const openView = (id: string) => {
+    setView(id);
+    setSelectedId(null);
+    setQueue(null);
+    setFilter(NO_FILTER);
+    setHighlight(null);
+    setError(null);
+  };
 
   const pois = useMemo(() => dataset?.pois ?? [], [dataset]);
   // Filters decide what the map and the list show. Review mode always covers every unreviewed place.
@@ -34,11 +59,16 @@ export function App() {
     [pois, filter],
   );
   const selected = pois.find((p) => p.poi_id === selectedId) ?? null;
+  const highlightSet = useMemo(() => (panelView && highlight ? new Set(highlight) : null), [panelView, highlight]);
 
   const saveReview = useCallback(async (poi: LoadedPoi, review: Review, spoken: string) => {
     try {
-      const saved = await dataSource.saveReview(poi.poi_id, review);
-      setDataset((d) => d && { ...d, pois: d.pois.map((p) => (p.poi_id === poi.poi_id ? { ...p, review: saved } : p)) });
+      const saved = await dataSource.saveReview(poi.poi_id, review, collection);
+      setDatasets((all) => {
+        const d = all[collection];
+        if (!d) return all;
+        return { ...all, [collection]: { ...d, pois: d.pois.map((p) => (p.poi_id === poi.poi_id ? { ...p, review: saved } : p)) } };
+      });
       setAnnouncement(`${poi.name}: ${spoken}`);
       setError(null);
       return true;
@@ -46,7 +76,7 @@ export function App() {
       setError(message(e));
       return false;
     }
-  }, []);
+  }, [collection]);
 
   const todo = useMemo(() => reviewQueue(pois), [pois]);
 
@@ -89,7 +119,7 @@ export function App() {
     const next = rate(poi, rating);
     return review(poi, next, `${next.status} as ${rating}.`);
   };
-  const onNotVisible = (poi: LoadedPoi) => review(poi, entranceNotVisible(), 'marked as entrance not visible.');
+  const onNotVisible = (poi: LoadedPoi) => review(poi, entranceNotVisible(), `marked as ${profileTypeOf(poi).notVisibleLabel.toLowerCase()}.`);
   const onUndo = async (poi: LoadedPoi) => {
     if (poi.review.status === 'unreviewed') return;
     if ((await saveReview(poi, UNREVIEWED, 'review removed.')) && queue) {
@@ -143,7 +173,8 @@ export function App() {
         <h1>Wheelmap pre-label review</h1>
         {dataset?.area && <span className="tag">{dataset.area}</span>}
         {dataset?.mock && <span className="tag tag--warn">Mock data: AI answers and photos are invented</span>}
-        {dataset && !reviewing && (
+        {extension?.notice && <span className="tag tag--notice">{extension.notice}</span>}
+        {dataset && !reviewing && !panelView && (
           <button type="button" className="btn btn--primary" onClick={startReview} disabled={todo.length === 0}>
             Start review ({todo.length} to do)
           </button>
@@ -158,10 +189,27 @@ export function App() {
           </button>
         )}
       </header>
+      {EXTENSIONS.length > 0 && (
+        <nav className="views" aria-label="Views">
+          {[{ id: 'review', label: 'Review' }, ...EXTENSIONS].map((v) => (
+            <button key={v.id} type="button" aria-current={view === v.id ? 'page' : undefined} onClick={() => openView(v.id)}>
+              {v.label}
+            </button>
+          ))}
+        </nav>
+      )}
       {dataset && (
         <div className="subbar">
           <StatsBar pois={pois} />
-          <Filters filter={filter} shown={visible.length} total={pois.length} onChange={setFilter} />
+          {!panelView && (
+            <Filters
+              filter={filter}
+              shown={visible.length}
+              total={pois.length}
+              onChange={setFilter}
+              notVisibleLabel={pois[0] ? profileTypeOf(pois[0]).notVisibleLabel : undefined}
+            />
+          )}
         </div>
       )}
       {error && (
@@ -189,14 +237,27 @@ export function App() {
               {reviewBar}
             </DetailPanel>
           ) : (
-            <>
-              {reviewBar}
-              {dataset && <PlaceList pois={visible} total={pois.length} onSelect={setSelectedId} />}
-            </>
+            !panelView && reviewBar
+          )}
+          {/* The extension's panel stays mounted while a place is open, so its state survives. */}
+          {dataset && extension && ExtensionPanel && (
+            <div hidden={selected !== null}>
+              <ErrorBoundary key={extension.id} name={extension.label}>
+                <ExtensionPanel pois={pois} mock={dataset.mock} onSelect={setSelectedId} onHighlight={setHighlight} />
+              </ErrorBoundary>
+            </div>
+          )}
+          {dataset && !selected && !panelView && (
+            <PlaceList pois={visible} total={pois.length} onSelect={setSelectedId} />
           )}
         </aside>
         {/* After the panel in the page, so keyboard users reach the list before 30+ map pins. */}
-        <MapView pois={visible} selectedId={selectedId} onSelect={setSelectedId} />
+        <MapView
+          pois={panelView ? pois : visible}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          highlightIds={highlightSet}
+        />
       </main>
     </div>
   );

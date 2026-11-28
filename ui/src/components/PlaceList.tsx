@@ -1,4 +1,5 @@
 import type { LoadedPoi } from '../data/source';
+import { profileTypeOf } from '../config/profileTypes';
 import { pinState } from '../rating';
 import { Pin } from './Pin';
 
@@ -14,7 +15,7 @@ export function PlaceList({ pois, total, onSelect }: { pois: LoadedPoi[]; total:
         {pois.map((poi) => (
           <li key={poi.poi_id}>
             <button type="button" onClick={() => onSelect(poi.poi_id)}>
-              <Pin state={pinState(poi)} size={22} />
+              <Pin state={pinState(poi)} size={22} subject={profileTypeOf(poi).subject} />
               <span className="place-name">{poi.name}</span>
               <span className="muted">{poi.category.replaceAll('_', ' ')}</span>
             </button>

@@ -21,6 +21,9 @@ export interface Candidate {
   license: string; // "CC-BY-SA 4.0"
 }
 
+/** One value of the optional detailed profile. */
+export type ProfileValue = string | number | boolean | null | string[];
+
 /** What the vision model said. Written by the VLM step. */
 export interface AiAssessment {
   model: string;
@@ -35,6 +38,11 @@ export interface AiAssessment {
   /** 0 to 1. null if the model gives no confidence. */
   confidence: number | null;
   reasoning: string;
+  /**
+   * Optional detailed profile. Keys depend on `Poi.profile_type`; see docs/data-contract.md.
+   * Entrance: step_count_exact, step_height, threshold, door, width_class, obstacles.
+   */
+  profile?: Record<string, ProfileValue>;
 }
 
 /** Written by the UI only. The pipeline may leave it out. */
@@ -61,6 +69,10 @@ export interface Poi {
   /** null = the VLM has not looked at this place (yet, or there is no photo). */
   ai: AiAssessment | null;
   review?: Review;
+  /** Optional. Which checklist the AI filled in. Missing = "entrance". */
+  profile_type?: string;
+  /** Optional. OSM tags worth collecting on site, e.g. ["toilets:wheelchair"]. */
+  missing_tags?: string[];
 }
 
 export interface ResultsFile {

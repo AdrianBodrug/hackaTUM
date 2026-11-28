@@ -46,7 +46,15 @@
         "ramp_visible": false,
         "rating": "yes",
         "confidence": 0.91,
-        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name.",
+        "profile": {
+          "step_count_exact": 0,
+          "step_height": "not_applicable",
+          "threshold": "none",
+          "door": "automatic",
+          "width_class": "wide",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -83,7 +91,15 @@
         "ramp_visible": false,
         "rating": "yes",
         "confidence": 0.86,
-        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name.",
+        "profile": {
+          "step_count_exact": 0,
+          "step_height": "not_applicable",
+          "threshold": "none",
+          "door": "automatic",
+          "width_class": "wide",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -138,7 +154,15 @@
         "ramp_visible": false,
         "rating": "yes",
         "confidence": 0.78,
-        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name.",
+        "profile": {
+          "step_count_exact": 0,
+          "step_height": "not_applicable",
+          "threshold": "none",
+          "door": "automatic",
+          "width_class": "wide",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -175,13 +199,26 @@
         "ramp_visible": true,
         "rating": "yes",
         "confidence": 0.74,
-        "reasoning": "One step at the door, but a fixed ramp with a handrail runs along the facade to the entrance."
+        "reasoning": "One step at the door, but a fixed ramp with a handrail runs along the facade to the entrance.",
+        "profile": {
+          "step_count_exact": 1,
+          "step_height": "low_up_to_7cm",
+          "threshold": "low",
+          "door": "manual_light",
+          "width_class": "standard",
+          "obstacles": [
+            "display_stand"
+          ]
+        }
       },
       "review": {
         "status": "unreviewed",
         "rating": null,
         "reviewed_at": null
-      }
+      },
+      "missing_tags": [
+        "toilets:wheelchair"
+      ]
     },
     {
       "poi_id": "node/13198256060",
@@ -221,7 +258,17 @@
         "ramp_visible": false,
         "rating": "limited",
         "confidence": 0.71,
-        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible.",
+        "profile": {
+          "step_count_exact": 1,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "manual_light",
+          "width_class": "standard",
+          "obstacles": [
+            "display_stand"
+          ]
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -230,13 +277,13 @@
       }
     },
     {
-      "poi_id": "node/13527088832",
-      "osm_url": "https://www.openstreetmap.org/node/13527088832",
-      "name": "hannes roether",
-      "category": "clothes",
-      "category_key": "shop",
-      "lat": 48.1521143,
-      "lon": 11.5772928,
+      "poi_id": "node/3780493811",
+      "osm_url": "https://www.openstreetmap.org/node/3780493811",
+      "name": "Zahnarztpraxis (mock name)",
+      "category": "dentist",
+      "category_key": "amenity",
+      "lat": 48.1522096,
+      "lon": 11.5725765,
       "ground_truth_wheelchair": null,
       "candidates": [
         {
@@ -258,7 +305,17 @@
         "ramp_visible": false,
         "rating": "limited",
         "confidence": null,
-        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible.",
+        "profile": {
+          "step_count_exact": 1,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "manual_light",
+          "width_class": "standard",
+          "obstacles": [
+            "display_stand"
+          ]
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -295,7 +352,17 @@
         "ramp_visible": true,
         "rating": "limited",
         "confidence": 0.62,
-        "reasoning": "One step at the main door. A folding ramp is leaning next to the entrance, so access probably needs staff help."
+        "reasoning": "One step at the main door. A folding ramp is leaning next to the entrance, so access probably needs staff help.",
+        "profile": {
+          "step_count_exact": 1,
+          "step_height": "low_up_to_7cm",
+          "threshold": "low",
+          "door": "manual_light",
+          "width_class": "standard",
+          "obstacles": [
+            "display_stand"
+          ]
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -304,13 +371,13 @@
       }
     },
     {
-      "poi_id": "node/1453430755",
-      "osm_url": "https://www.openstreetmap.org/node/1453430755",
-      "name": "toto matcha",
-      "category": "tea",
-      "category_key": "shop",
-      "lat": 48.1508944,
-      "lon": 11.5741506,
+      "poi_id": "node/6347649373",
+      "osm_url": "https://www.openstreetmap.org/node/6347649373",
+      "name": "Arztpraxis (mock name)",
+      "category": "doctors",
+      "category_key": "amenity",
+      "lat": 48.1468585,
+      "lon": 11.5768086,
       "ground_truth_wheelchair": null,
       "candidates": [
         {
@@ -341,22 +408,37 @@
         "ramp_visible": false,
         "rating": "no",
         "confidence": 0.88,
-        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo."
+        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo.",
+        "profile": {
+          "step_count_exact": 3,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "automatic",
+          "width_class": "standard",
+          "obstacles": [
+            "doormat",
+            "bicycle_rack"
+          ]
+        }
       },
       "review": {
         "status": "unreviewed",
         "rating": null,
         "reviewed_at": null
-      }
+      },
+      "missing_tags": [
+        "toilets:wheelchair",
+        "opening_hours"
+      ]
     },
     {
-      "poi_id": "node/1836900094",
-      "osm_url": "https://www.openstreetmap.org/node/1836900094",
-      "name": "Next Level",
-      "category": "hairdresser",
+      "poi_id": "node/6389119856",
+      "osm_url": "https://www.openstreetmap.org/node/6389119856",
+      "name": "Meri's Früchtehaus",
+      "category": "supermarket",
       "category_key": "shop",
-      "lat": 48.1515761,
-      "lon": 11.5738018,
+      "lat": 48.1527803,
+      "lon": 11.5650965,
       "ground_truth_wheelchair": null,
       "candidates": [
         {
@@ -378,7 +460,15 @@
         "ramp_visible": false,
         "rating": "no",
         "confidence": 0.67,
-        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo."
+        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo.",
+        "profile": {
+          "step_count_exact": 2,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "manual_heavy",
+          "width_class": "narrow",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -387,13 +477,13 @@
       }
     },
     {
-      "poi_id": "node/3252640795",
-      "osm_url": "https://www.openstreetmap.org/node/3252640795",
-      "name": "Galli Theater",
-      "category": "theatre",
+      "poi_id": "node/14307457990",
+      "osm_url": "https://www.openstreetmap.org/node/14307457990",
+      "name": "barer41",
+      "category": "bank",
       "category_key": "amenity",
-      "lat": 48.1517115,
-      "lon": 11.5775752,
+      "lat": 48.1509355,
+      "lon": 11.5730143,
       "ground_truth_wheelchair": null,
       "candidates": [
         {
@@ -415,7 +505,17 @@
         "ramp_visible": false,
         "rating": "no",
         "confidence": 0.41,
-        "reasoning": "Stairs lead up to a door, but the sign shows a different name. This may be the neighbouring entrance."
+        "reasoning": "Stairs lead up to a door, but the sign shows a different name. This may be the neighbouring entrance.",
+        "profile": {
+          "step_count_exact": 5,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "manual_heavy",
+          "width_class": "standard",
+          "obstacles": [
+            "display_stand"
+          ]
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -452,7 +552,15 @@
         "ramp_visible": false,
         "rating": "unclear",
         "confidence": 0.2,
-        "reasoning": "The photo shows the street and facade, but no entrance of this place can be identified."
+        "reasoning": "The photo shows the street and facade, but no entrance of this place can be identified.",
+        "profile": {
+          "step_count_exact": null,
+          "step_height": "unclear",
+          "threshold": "unclear",
+          "door": "unclear",
+          "width_class": "unclear",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -498,13 +606,24 @@
         "ramp_visible": false,
         "rating": "unclear",
         "confidence": 0.35,
-        "reasoning": "A door is visible, but a parked van hides the ground in front of it, so steps cannot be counted. No sign readable."
+        "reasoning": "A door is visible, but a parked van hides the ground in front of it, so steps cannot be counted. No sign readable.",
+        "profile": {
+          "step_count_exact": null,
+          "step_height": "unclear",
+          "threshold": "unclear",
+          "door": "unclear",
+          "width_class": "unclear",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "unreviewed",
         "rating": null,
         "reviewed_at": null
-      }
+      },
+      "missing_tags": [
+        "toilets:wheelchair"
+      ]
     },
     {
       "poi_id": "node/4470359353",
@@ -535,7 +654,15 @@
         "ramp_visible": false,
         "rating": "yes",
         "confidence": 0.83,
-        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name.",
+        "profile": {
+          "step_count_exact": 0,
+          "step_height": "not_applicable",
+          "threshold": "none",
+          "door": "automatic",
+          "width_class": "wide",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "confirmed",
@@ -572,7 +699,18 @@
         "ramp_visible": false,
         "rating": "no",
         "confidence": 0.79,
-        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo."
+        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo.",
+        "profile": {
+          "step_count_exact": 3,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "automatic",
+          "width_class": "standard",
+          "obstacles": [
+            "doormat",
+            "bicycle_rack"
+          ]
+        }
       },
       "review": {
         "status": "confirmed",
@@ -618,7 +756,17 @@
         "ramp_visible": false,
         "rating": "limited",
         "confidence": 0.66,
-        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible.",
+        "profile": {
+          "step_count_exact": 1,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "manual_light",
+          "width_class": "standard",
+          "obstacles": [
+            "display_stand"
+          ]
+        }
       },
       "review": {
         "status": "confirmed",
@@ -655,13 +803,25 @@
         "ramp_visible": false,
         "rating": "yes",
         "confidence": 0.58,
-        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name.",
+        "profile": {
+          "step_count_exact": 0,
+          "step_height": "not_applicable",
+          "threshold": "none",
+          "door": "automatic",
+          "width_class": "wide",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "corrected",
         "rating": "limited",
         "reviewed_at": "2026-11-28T14:06:30Z"
-      }
+      },
+      "missing_tags": [
+        "toilets:wheelchair",
+        "opening_hours"
+      ]
     },
     {
       "poi_id": "node/6437122451",
@@ -692,7 +852,18 @@
         "ramp_visible": false,
         "rating": "no",
         "confidence": 0.52,
-        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo."
+        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo.",
+        "profile": {
+          "step_count_exact": 3,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "automatic",
+          "width_class": "standard",
+          "obstacles": [
+            "doormat",
+            "bicycle_rack"
+          ]
+        }
       },
       "review": {
         "status": "corrected",
@@ -729,7 +900,17 @@
         "ramp_visible": false,
         "rating": "limited",
         "confidence": 0.31,
-        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible.",
+        "profile": {
+          "step_count_exact": 1,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "manual_light",
+          "width_class": "standard",
+          "obstacles": [
+            "display_stand"
+          ]
+        }
       },
       "review": {
         "status": "entrance_not_visible",
@@ -798,7 +979,10 @@
         "status": "unreviewed",
         "rating": null,
         "reviewed_at": null
-      }
+      },
+      "missing_tags": [
+        "toilets:wheelchair"
+      ]
     },
     {
       "poi_id": "node/929181227",
@@ -863,7 +1047,15 @@
         "ramp_visible": false,
         "rating": "yes",
         "confidence": 0.89,
-        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name.",
+        "profile": {
+          "step_count_exact": 0,
+          "step_height": "not_applicable",
+          "threshold": "none",
+          "door": "automatic",
+          "width_class": "wide",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -900,13 +1092,25 @@
         "ramp_visible": false,
         "rating": "yes",
         "confidence": 0.81,
-        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name.",
+        "profile": {
+          "step_count_exact": 0,
+          "step_height": "not_applicable",
+          "threshold": "none",
+          "door": "automatic",
+          "width_class": "wide",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "confirmed",
         "rating": "yes",
         "reviewed_at": "2026-11-28T14:11:20Z"
-      }
+      },
+      "missing_tags": [
+        "toilets:wheelchair",
+        "opening_hours"
+      ]
     },
     {
       "poi_id": "node/283031238",
@@ -946,7 +1150,17 @@
         "ramp_visible": false,
         "rating": "limited",
         "confidence": 0.64,
-        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible.",
+        "profile": {
+          "step_count_exact": 1,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "manual_light",
+          "width_class": "standard",
+          "obstacles": [
+            "display_stand"
+          ]
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -983,7 +1197,17 @@
         "ramp_visible": false,
         "rating": "limited",
         "confidence": 0.72,
-        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible.",
+        "profile": {
+          "step_count_exact": 1,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "manual_light",
+          "width_class": "standard",
+          "obstacles": [
+            "display_stand"
+          ]
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -1020,7 +1244,15 @@
         "ramp_visible": false,
         "rating": "unclear",
         "confidence": 0.28,
-        "reasoning": "A door is visible, but a parked van hides the ground in front of it, so steps cannot be counted. No sign readable."
+        "reasoning": "A door is visible, but a parked van hides the ground in front of it, so steps cannot be counted. No sign readable.",
+        "profile": {
+          "step_count_exact": null,
+          "step_height": "unclear",
+          "threshold": "unclear",
+          "door": "unclear",
+          "width_class": "unclear",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "unreviewed",
@@ -1057,13 +1289,27 @@
         "ramp_visible": false,
         "rating": "no",
         "confidence": 0.84,
-        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo."
+        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo.",
+        "profile": {
+          "step_count_exact": 3,
+          "step_height": "high_over_7cm",
+          "threshold": "low",
+          "door": "automatic",
+          "width_class": "standard",
+          "obstacles": [
+            "doormat",
+            "bicycle_rack"
+          ]
+        }
       },
       "review": {
         "status": "unreviewed",
         "rating": null,
         "reviewed_at": null
-      }
+      },
+      "missing_tags": [
+        "toilets:wheelchair"
+      ]
     },
     {
       "poi_id": "node/3178491361",
@@ -1094,7 +1340,15 @@
         "ramp_visible": false,
         "rating": "yes",
         "confidence": 0.6,
-        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name.",
+        "profile": {
+          "step_count_exact": 0,
+          "step_height": "not_applicable",
+          "threshold": "none",
+          "door": "automatic",
+          "width_class": "wide",
+          "obstacles": []
+        }
       },
       "review": {
         "status": "unreviewed",

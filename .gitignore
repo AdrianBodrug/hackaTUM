@@ -24,3 +24,10 @@ node_modules/
 ui/dist/
 ui/public/data/
 ui/.env.local
+
+# local Claude Code skills
+.claude/
+skills-lock.json
+
+# git worktrees for parallel feature work
+.worktrees/

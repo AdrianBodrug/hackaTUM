@@ -1,0 +1,42 @@
+/* Improvement measures panel. Uses the shared tokens from styles.css. */
+.measures { display: flex; flex-direction: column; gap: 0.75rem; }
+.measures h3 {
+  margin-top: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+.measures__budget {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.35rem 0.75rem;
+  padding: 0.75rem; border-radius: var(--radius); background: var(--fill);
+}
+.measures__budget label { font-weight: 600; }
+.measures__value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.measures__budget input[type='range'] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+
+.measures__sentence { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+
+.measures__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.measures__entry {
+  display: flex; gap: 0.6rem; padding: 0.65rem 0.75rem;
+  border: 1px solid var(--hairline); border-radius: var(--radius);
+}
+.measures__entry--in { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.measures__rank { min-width: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.measures__body { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; flex: 1; }
+
+.measures__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.measures__name {
+  padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--accent);
+  text-align: left; text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer;
+}
+.measures__name:hover { color: var(--accent-strong); }
+
+.measures__status { font-weight: 600; color: var(--muted); }
+.measures__status--in { color: var(--accent-strong); }
+
+.measures__measures { margin: 0; padding-left: 1.1rem; }
+
+.measures__draft {
+  align-self: flex-start; padding: 0.1rem 0.5rem; border: 1px dashed var(--control-border);
+  border-radius: 999px; color: var(--ink);
+}

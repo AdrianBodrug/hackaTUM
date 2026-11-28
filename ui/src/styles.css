@@ -160,7 +160,7 @@ kbd {
 .photo-missing { padding: 2rem 1rem; border-radius: var(--radius); background: var(--fill); text-align: center; font-weight: 500; }
 .facts { display: grid; grid-template-columns: max-content 1fr; }
 .facts dt, .facts dd { padding: 0.3rem 0; border-top: 1px solid var(--hairline); }
-.facts dt:first-of-type, .facts dd:first-of-type { border-top: 0; }
+.facts > dt:first-of-type, .facts > dd:first-of-type { border-top: 0; }
 .facts dt { padding-right: 1.25rem; color: var(--muted); }
 .facts dd { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .facts meter { width: 5rem; }
@@ -192,6 +192,19 @@ kbd {
 .review-progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
 .review-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .review-nav p { margin-right: auto; font-size: 0.875rem; }
+
+/* ---- extensions: view switcher, emphasised pins ---- */
+.views { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0 1.25rem 0.5rem; background: #fff; }
+.views button {
+  min-height: 2.25rem; padding: 0.3rem 0.9rem; border: 1px solid transparent; border-radius: 999px;
+  background: var(--fill); color: var(--ink); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+}
+.views button:hover { background: var(--fill-strong); }
+.views button[aria-current='page'] { background: var(--ink); color: #fff; }
+.tag--notice { background: #e8defc; color: #3b1d8f; font-weight: 700; }
+.pin--dim { opacity: 0.35; }
+.pin--hl { filter: drop-shadow(0 0 0.3rem #6d28d9) drop-shadow(0 0 1px #6d28d9); }
+.fact { display: contents; }
 
 /* ---- motion: only for people who have not asked for less of it ---- */
 @media (prefers-reduced-motion: no-preference) {

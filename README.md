@@ -287,6 +287,16 @@ The file format, and what the VLM step has to write, is in [docs/data-contract.m
 
 The basemap is an [OpenFreeMap](https://openfreemap.org) vector style (OpenStreetMap data, no API key). Without WebGL or network access to it, the map falls back to standard OSM image tiles. `VITE_MAP_STYLE` and `VITE_TILE_URL` change it; see `ui/.env.example`.
 
+**Extensions** (branch `feature/extensions`). Three extra views sit beside the core review tool and are switched in `ui/src/config/features.ts`; with all three off (or `VITE_EXTENSIONS=off`) the app is the plain review tool. Each lives in its own folder under `ui/src/features/` and is registered with one line in `ui/src/features/registry.ts`.
+
+| View | What it shows | What is real |
+|---|---|---|
+| Measures | Places with steps, ranked by benefit per euro under a budget slider | Ranking logic is tested. **All cost ranges and category weights are placeholders** (`ui/src/features/measures/config.ts`). |
+| Playgrounds | The same review flow on a second checklist type | **Sample data and placeholder checklist fields**, labelled "Preview, sample data". |
+| Needs a photo | The five nearest places that need a new entrance photo or tags | Derived from the loaded data. "Add photo" is a mock; nothing is uploaded and the location never leaves the browser. |
+
+`npm test` runs the unit tests (vitest).
+
 All data access goes through `ui/src/data/source.ts`. `VITE_DATA_SOURCE=rest` switches to a REST stub (`GET /pois`, `POST /pois/:id/review`) for a later backend; see `ui/.env.example`.
 
 ## 10. Rules we must not break (licences)
