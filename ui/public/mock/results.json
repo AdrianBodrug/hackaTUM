@@ -1,0 +1,1123 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-28T13:00:00Z",
+  "mock": true,
+  "area": "München Maxvorstadt",
+  "attribution": {
+    "osm": "© OpenStreetMap contributors, ODbL 1.0",
+    "images": "Mapillary, CC-BY-SA 4.0"
+  },
+  "pois": [
+    {
+      "poi_id": "node/1005405909",
+      "osm_url": "https://www.openstreetmap.org/node/1005405909",
+      "name": "Suzy B.",
+      "category": "bar",
+      "category_key": "amenity",
+      "lat": 48.1505455,
+      "lon": 11.5753662,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-01-1",
+          "local_image_path": "images/step0.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-01-1",
+          "captured_at": "2022-04-14T10:21:04Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 11.6,
+          "license": "CC-BY-SA 4.0"
+        },
+        {
+          "image_id": "mock-01-2",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-01-2",
+          "captured_at": "2023-05-14T10:21:04Z",
+          "creator_username": "mock_mapper_3",
+          "distance_meters": 16.6,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-01-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "0",
+        "ramp_visible": false,
+        "rating": "yes",
+        "confidence": 0.91,
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/10706133097",
+      "osm_url": "https://www.openstreetmap.org/node/10706133097",
+      "name": "Unnamed",
+      "category": "kindergarten",
+      "category_key": "amenity",
+      "lat": 48.1466751,
+      "lon": 11.5769057,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-02-1",
+          "local_image_path": "images/step0.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-02-1",
+          "captured_at": "2023-07-14T10:21:04Z",
+          "creator_username": "mock_mapper_3",
+          "distance_meters": 18.7,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-02-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "0",
+        "ramp_visible": false,
+        "rating": "yes",
+        "confidence": 0.86,
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/11952039943",
+      "osm_url": "https://www.openstreetmap.org/node/11952039943",
+      "name": "Fairweg",
+      "category": "travel_agency",
+      "category_key": "shop",
+      "lat": 48.1538678,
+      "lon": 11.574934,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-03-1",
+          "local_image_path": "images/step0.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-03-1",
+          "captured_at": "2024-10-14T10:21:04Z",
+          "creator_username": "mock_mapper_4",
+          "distance_meters": 10.8,
+          "license": "CC-BY-SA 4.0"
+        },
+        {
+          "image_id": "mock-03-2",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-03-2",
+          "captured_at": "2025-11-14T10:21:04Z",
+          "creator_username": "mock_mapper_1",
+          "distance_meters": 15.8,
+          "license": "CC-BY-SA 4.0"
+        },
+        {
+          "image_id": "mock-03-3",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-03-3",
+          "captured_at": "2021-12-14T10:21:04Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 5.8,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-03-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "0",
+        "ramp_visible": false,
+        "rating": "yes",
+        "confidence": 0.78,
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/12346156069",
+      "osm_url": "https://www.openstreetmap.org/node/12346156069",
+      "name": "Orplid",
+      "category": "hairdresser",
+      "category_key": "shop",
+      "lat": 48.1523006,
+      "lon": 11.5692558,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-04-1",
+          "local_image_path": "images/ramp.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-04-1",
+          "captured_at": "2025-01-14T10:21:04Z",
+          "creator_username": "mock_mapper_1",
+          "distance_meters": 17.9,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-04-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "1",
+        "ramp_visible": true,
+        "rating": "yes",
+        "confidence": 0.74,
+        "reasoning": "One step at the door, but a fixed ramp with a handrail runs along the facade to the entrance."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/13198256060",
+      "osm_url": "https://www.openstreetmap.org/node/13198256060",
+      "name": "Unnamed",
+      "category": "tattoo",
+      "category_key": "shop",
+      "lat": 48.1523417,
+      "lon": 11.5739371,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-05-1",
+          "local_image_path": "images/step1.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-05-1",
+          "captured_at": "2021-04-14T10:21:04Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 10.0,
+          "license": "CC-BY-SA 4.0"
+        },
+        {
+          "image_id": "mock-05-2",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-05-2",
+          "captured_at": "2022-05-14T10:21:04Z",
+          "creator_username": "mock_mapper_3",
+          "distance_meters": 15.0,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-05-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "1",
+        "ramp_visible": false,
+        "rating": "limited",
+        "confidence": 0.71,
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/13527088832",
+      "osm_url": "https://www.openstreetmap.org/node/13527088832",
+      "name": "hannes roether",
+      "category": "clothes",
+      "category_key": "shop",
+      "lat": 48.1521143,
+      "lon": 11.5772928,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-06-1",
+          "local_image_path": "images/step1.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-06-1",
+          "captured_at": "2022-07-14T10:21:04Z",
+          "creator_username": "mock_mapper_3",
+          "distance_meters": 17.1,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-06-1",
+        "entrance_visible": true,
+        "name_match": null,
+        "step_count": "1",
+        "ramp_visible": false,
+        "rating": "limited",
+        "confidence": 0.55,
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/14202167901",
+      "osm_url": "https://www.openstreetmap.org/node/14202167901",
+      "name": "Kinderoase der TU München",
+      "category": "kindergarten",
+      "category_key": "amenity",
+      "lat": 48.1476745,
+      "lon": 11.5671808,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-07-1",
+          "local_image_path": "images/ramp.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-07-1",
+          "captured_at": "2023-10-14T10:21:04Z",
+          "creator_username": "mock_mapper_4",
+          "distance_meters": 9.2,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-07-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "1",
+        "ramp_visible": true,
+        "rating": "limited",
+        "confidence": 0.62,
+        "reasoning": "One step at the main door. A folding ramp is leaning next to the entrance, so access probably needs staff help."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/1453430755",
+      "osm_url": "https://www.openstreetmap.org/node/1453430755",
+      "name": "toto matcha",
+      "category": "tea",
+      "category_key": "shop",
+      "lat": 48.1508944,
+      "lon": 11.5741506,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-08-1",
+          "local_image_path": "images/step2.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-08-1",
+          "captured_at": "2024-01-14T10:21:04Z",
+          "creator_username": "mock_mapper_1",
+          "distance_meters": 16.3,
+          "license": "CC-BY-SA 4.0"
+        },
+        {
+          "image_id": "mock-08-2",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-08-2",
+          "captured_at": "2025-02-14T10:21:04Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 6.3,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-08-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "2+",
+        "ramp_visible": false,
+        "rating": "no",
+        "confidence": 0.88,
+        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/1836900094",
+      "osm_url": "https://www.openstreetmap.org/node/1836900094",
+      "name": "Next Level",
+      "category": "hairdresser",
+      "category_key": "shop",
+      "lat": 48.1515761,
+      "lon": 11.5738018,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-09-1",
+          "local_image_path": "images/step2.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-09-1",
+          "captured_at": "2025-04-14T10:21:04Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 8.4,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-09-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "2+",
+        "ramp_visible": false,
+        "rating": "no",
+        "confidence": 0.67,
+        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/3252640795",
+      "osm_url": "https://www.openstreetmap.org/node/3252640795",
+      "name": "Galli Theater",
+      "category": "theatre",
+      "category_key": "amenity",
+      "lat": 48.1517115,
+      "lon": 11.5775752,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-10-1",
+          "local_image_path": "images/step2.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-10-1",
+          "captured_at": "2021-07-14T10:21:04Z",
+          "creator_username": "mock_mapper_3",
+          "distance_meters": 14.5,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-10-1",
+        "entrance_visible": true,
+        "name_match": false,
+        "step_count": "2+",
+        "ramp_visible": false,
+        "rating": "no",
+        "confidence": 0.41,
+        "reasoning": "Stairs lead up to a door, but the sign shows a different name. This may be the neighbouring entrance."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/3739778201",
+      "osm_url": "https://www.openstreetmap.org/node/3739778201",
+      "name": "Galerie Jordanow",
+      "category": "art",
+      "category_key": "shop",
+      "lat": 48.1527548,
+      "lon": 11.5692199,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-11-1",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-11-1",
+          "captured_at": "2022-10-14T10:21:04Z",
+          "creator_username": "mock_mapper_4",
+          "distance_meters": 6.6,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-11-1",
+        "entrance_visible": false,
+        "name_match": null,
+        "step_count": "unknown",
+        "ramp_visible": false,
+        "rating": "unclear",
+        "confidence": 0.2,
+        "reasoning": "The photo shows the street and facade, but no entrance of this place can be identified."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/390080410",
+      "osm_url": "https://www.openstreetmap.org/node/390080410",
+      "name": "Supernova",
+      "category": "restaurant",
+      "category_key": "amenity",
+      "lat": 48.1524846,
+      "lon": 11.5771713,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-12-1",
+          "local_image_path": "images/blocked.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-12-1",
+          "captured_at": "2023-01-14T10:21:04Z",
+          "creator_username": "mock_mapper_1",
+          "distance_meters": 13.7,
+          "license": "CC-BY-SA 4.0"
+        },
+        {
+          "image_id": "mock-12-2",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-12-2",
+          "captured_at": "2024-02-14T10:21:04Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 18.7,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-12-1",
+        "entrance_visible": true,
+        "name_match": null,
+        "step_count": "unknown",
+        "ramp_visible": false,
+        "rating": "unclear",
+        "confidence": 0.35,
+        "reasoning": "A door is visible, but a parked van hides the ground in front of it, so steps cannot be counted. No sign readable."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/4470359353",
+      "osm_url": "https://www.openstreetmap.org/node/4470359353",
+      "name": "Komitee",
+      "category": "restaurant",
+      "category_key": "amenity",
+      "lat": 48.1485743,
+      "lon": 11.5650402,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-13-1",
+          "local_image_path": "images/step0.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-13-1",
+          "captured_at": "2024-04-14T10:21:04Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 5.8,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-13-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "0",
+        "ramp_visible": false,
+        "rating": "yes",
+        "confidence": 0.83,
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+      },
+      "review": {
+        "status": "confirmed",
+        "rating": "yes",
+        "reviewed_at": "2026-11-28T14:02:11Z"
+      }
+    },
+    {
+      "poi_id": "node/5465258222",
+      "osm_url": "https://www.openstreetmap.org/node/5465258222",
+      "name": "Levi Asian Fusion Kitchen",
+      "category": "restaurant",
+      "category_key": "amenity",
+      "lat": 48.1494018,
+      "lon": 11.5777012,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-14-1",
+          "local_image_path": "images/step2.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-14-1",
+          "captured_at": "2025-07-14T10:21:04Z",
+          "creator_username": "mock_mapper_3",
+          "distance_meters": 12.9,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-14-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "2+",
+        "ramp_visible": false,
+        "rating": "no",
+        "confidence": 0.79,
+        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo."
+      },
+      "review": {
+        "status": "confirmed",
+        "rating": "no",
+        "reviewed_at": "2026-11-28T14:03:40Z"
+      }
+    },
+    {
+      "poi_id": "node/5862775989",
+      "osm_url": "https://www.openstreetmap.org/node/5862775989",
+      "name": "Arnold Sommerfeld Center",
+      "category": "university",
+      "category_key": "amenity",
+      "lat": 48.1479303,
+      "lon": 11.5734693,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-15-1",
+          "local_image_path": "images/step1.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-15-1",
+          "captured_at": "2021-10-14T10:21:04Z",
+          "creator_username": "mock_mapper_4",
+          "distance_meters": 5.0,
+          "license": "CC-BY-SA 4.0"
+        },
+        {
+          "image_id": "mock-15-2",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-15-2",
+          "captured_at": "2022-11-14T10:21:04Z",
+          "creator_username": "mock_mapper_1",
+          "distance_meters": 10.0,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-15-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "1",
+        "ramp_visible": false,
+        "rating": "limited",
+        "confidence": 0.66,
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+      },
+      "review": {
+        "status": "confirmed",
+        "rating": "limited",
+        "reviewed_at": "2026-11-28T14:05:02Z"
+      }
+    },
+    {
+      "poi_id": "node/6391813740",
+      "osm_url": "https://www.openstreetmap.org/node/6391813740",
+      "name": "Bang! Onigiri San",
+      "category": "fast_food",
+      "category_key": "amenity",
+      "lat": 48.1500539,
+      "lon": 11.5756466,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-16-1",
+          "local_image_path": "images/step1.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-16-1",
+          "captured_at": "2022-01-14T10:21:04Z",
+          "creator_username": "mock_mapper_1",
+          "distance_meters": 12.1,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-16-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "0",
+        "ramp_visible": false,
+        "rating": "yes",
+        "confidence": 0.58,
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+      },
+      "review": {
+        "status": "corrected",
+        "rating": "limited",
+        "reviewed_at": "2026-11-28T14:06:30Z"
+      }
+    },
+    {
+      "poi_id": "node/6437122451",
+      "osm_url": "https://www.openstreetmap.org/node/6437122451",
+      "name": "Antiquariat Brehmer",
+      "category": "antiques",
+      "category_key": "shop",
+      "lat": 48.1465554,
+      "lon": 11.576158,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-17-1",
+          "local_image_path": "images/ramp.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-17-1",
+          "captured_at": "2023-04-14T10:21:04Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 19.2,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-17-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "2+",
+        "ramp_visible": false,
+        "rating": "no",
+        "confidence": 0.52,
+        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo."
+      },
+      "review": {
+        "status": "corrected",
+        "rating": "yes",
+        "reviewed_at": "2026-11-28T14:08:15Z"
+      }
+    },
+    {
+      "poi_id": "node/7775849853",
+      "osm_url": "https://www.openstreetmap.org/node/7775849853",
+      "name": "Hochschule für Musik und Theater München",
+      "category": "university",
+      "category_key": "amenity",
+      "lat": 48.1460982,
+      "lon": 11.5674452,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-18-1",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-18-1",
+          "captured_at": "2024-07-14T10:21:04Z",
+          "creator_username": "mock_mapper_3",
+          "distance_meters": 11.3,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-18-1",
+        "entrance_visible": true,
+        "name_match": null,
+        "step_count": "1",
+        "ramp_visible": false,
+        "rating": "limited",
+        "confidence": 0.31,
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+      },
+      "review": {
+        "status": "entrance_not_visible",
+        "rating": null,
+        "reviewed_at": "2026-11-28T14:09:47Z"
+      }
+    },
+    {
+      "poi_id": "node/8176199555",
+      "osm_url": "https://www.openstreetmap.org/node/8176199555",
+      "name": "Lovaas",
+      "category": "art",
+      "category_key": "shop",
+      "lat": 48.1466843,
+      "lon": 11.5772089,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-19-1",
+          "local_image_path": "images/step0.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-19-1",
+          "captured_at": "2025-10-14T10:21:04Z",
+          "creator_username": "mock_mapper_4",
+          "distance_meters": 18.4,
+          "license": "CC-BY-SA 4.0"
+        },
+        {
+          "image_id": "mock-19-2",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-19-2",
+          "captured_at": "2021-11-14T10:21:04Z",
+          "creator_username": "mock_mapper_1",
+          "distance_meters": 8.4,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": null,
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/8668235442",
+      "osm_url": "https://www.openstreetmap.org/node/8668235442",
+      "name": "HNO-Gemeinschaftspraxis",
+      "category": "doctors",
+      "category_key": "amenity",
+      "lat": 48.1460263,
+      "lon": 11.575848,
+      "ground_truth_wheelchair": null,
+      "candidates": [
+        {
+          "image_id": "mock-20-1",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-20-1",
+          "captured_at": null,
+          "creator_username": null,
+          "distance_meters": 9.5,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": null,
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/929181227",
+      "osm_url": "https://www.openstreetmap.org/node/929181227",
+      "name": "Napoli Slice",
+      "category": "fast_food",
+      "category_key": "amenity",
+      "lat": 48.1520394,
+      "lon": 11.5737471,
+      "ground_truth_wheelchair": null,
+      "candidates": [],
+      "ai": null,
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "way/1430089431",
+      "osm_url": "https://www.openstreetmap.org/way/1430089431",
+      "name": "Unnamed",
+      "category": "toilets",
+      "category_key": "amenity",
+      "lat": 48.147438,
+      "lon": 11.5673513,
+      "ground_truth_wheelchair": null,
+      "candidates": [],
+      "ai": null,
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/2547288685",
+      "osm_url": "https://www.openstreetmap.org/node/2547288685",
+      "name": "Stiftung Lyrik Kabinett",
+      "category": "library",
+      "category_key": "amenity",
+      "lat": 48.1513693,
+      "lon": 11.5784492,
+      "ground_truth_wheelchair": "yes",
+      "candidates": [
+        {
+          "image_id": "mock-23-1",
+          "local_image_path": "images/step0.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-23-1",
+          "captured_at": "2024-10-14T10:21:04Z",
+          "creator_username": "mock_mapper_4",
+          "distance_meters": 15.8,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-23-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "0",
+        "ramp_visible": false,
+        "rating": "yes",
+        "confidence": 0.89,
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/2560210491",
+      "osm_url": "https://www.openstreetmap.org/node/2560210491",
+      "name": "Astor Film Lounge im ARRI",
+      "category": "cinema",
+      "category_key": "amenity",
+      "lat": 48.1532692,
+      "lon": 11.5777501,
+      "ground_truth_wheelchair": "yes",
+      "candidates": [
+        {
+          "image_id": "mock-24-1",
+          "local_image_path": "images/step0.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-24-1",
+          "captured_at": "2025-01-14T10:21:04Z",
+          "creator_username": "mock_mapper_1",
+          "distance_meters": 7.9,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-24-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "0",
+        "ramp_visible": false,
+        "rating": "yes",
+        "confidence": 0.81,
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+      },
+      "review": {
+        "status": "confirmed",
+        "rating": "yes",
+        "reviewed_at": "2026-11-28T14:11:20Z"
+      }
+    },
+    {
+      "poi_id": "node/283031238",
+      "osm_url": "https://www.openstreetmap.org/node/283031238",
+      "name": "Fakultät für Physik",
+      "category": "university",
+      "category_key": "amenity",
+      "lat": 48.1494272,
+      "lon": 11.5795225,
+      "ground_truth_wheelchair": "yes",
+      "candidates": [
+        {
+          "image_id": "mock-25-1",
+          "local_image_path": "images/step1.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-25-1",
+          "captured_at": "2021-04-14T10:21:04Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 15.0,
+          "license": "CC-BY-SA 4.0"
+        },
+        {
+          "image_id": "mock-25-2",
+          "local_image_path": "images/street.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-25-2",
+          "captured_at": "2022-05-14T10:21:04Z",
+          "creator_username": "mock_mapper_3",
+          "distance_meters": 5.0,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-25-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "1",
+        "ramp_visible": false,
+        "rating": "limited",
+        "confidence": 0.64,
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/329088197",
+      "osm_url": "https://www.openstreetmap.org/node/329088197",
+      "name": "Giesinger",
+      "category": "bar",
+      "category_key": "amenity",
+      "lat": 48.1501312,
+      "lon": 11.5760909,
+      "ground_truth_wheelchair": "limited",
+      "candidates": [
+        {
+          "image_id": "mock-26-1",
+          "local_image_path": "images/step1.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-26-1",
+          "captured_at": "2022-07-14T10:21:04Z",
+          "creator_username": "mock_mapper_3",
+          "distance_meters": 7.1,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-26-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "1",
+        "ramp_visible": false,
+        "rating": "limited",
+        "confidence": 0.72,
+        "reasoning": "A single step of roughly 10 cm in front of the door. No ramp visible."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/329092753",
+      "osm_url": "https://www.openstreetmap.org/node/329092753",
+      "name": "Schelling-Salon",
+      "category": "pub",
+      "category_key": "amenity",
+      "lat": 48.1512061,
+      "lon": 11.5731678,
+      "ground_truth_wheelchair": "limited",
+      "candidates": [
+        {
+          "image_id": "mock-27-1",
+          "local_image_path": "images/blocked.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-27-1",
+          "captured_at": "2023-10-14T10:21:04Z",
+          "creator_username": "mock_mapper_4",
+          "distance_meters": 14.2,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-27-1",
+        "entrance_visible": true,
+        "name_match": null,
+        "step_count": "unknown",
+        "ramp_visible": false,
+        "rating": "unclear",
+        "confidence": 0.28,
+        "reasoning": "A door is visible, but a parked van hides the ground in front of it, so steps cannot be counted. No sign readable."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/2589265328",
+      "osm_url": "https://www.openstreetmap.org/node/2589265328",
+      "name": "TelNet Kiosk und Handy Reperatur",
+      "category": "kiosk",
+      "category_key": "shop",
+      "lat": 48.1495746,
+      "lon": 11.5787982,
+      "ground_truth_wheelchair": "no",
+      "candidates": [
+        {
+          "image_id": "mock-28-1",
+          "local_image_path": "images/step2.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-28-1",
+          "captured_at": "2024-01-14T10:21:04Z",
+          "creator_username": "mock_mapper_1",
+          "distance_meters": 6.3,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-28-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "2+",
+        "ramp_visible": false,
+        "rating": "no",
+        "confidence": 0.84,
+        "reasoning": "Three steps lead up to the entrance. No ramp or lift visible in the photo."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/3178491361",
+      "osm_url": "https://www.openstreetmap.org/node/3178491361",
+      "name": "Unnamed",
+      "category": "pottery",
+      "category_key": "shop",
+      "lat": 48.1477553,
+      "lon": 11.5758224,
+      "ground_truth_wheelchair": "no",
+      "candidates": [
+        {
+          "image_id": "mock-29-1",
+          "local_image_path": "images/step0.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=mock-29-1",
+          "captured_at": "2025-04-14T10:21:04Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 13.4,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "mock-29-1",
+        "entrance_visible": true,
+        "name_match": true,
+        "step_count": "0",
+        "ramp_visible": false,
+        "rating": "yes",
+        "confidence": 0.6,
+        "reasoning": "Level entrance, the door threshold is flush with the pavement. The sign above the door matches the place name."
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "node/2335055401",
+      "osm_url": "https://www.openstreetmap.org/node/2335055401",
+      "name": "pureburrito",
+      "category": "fast_food",
+      "category_key": "amenity",
+      "lat": 48.1533245,
+      "lon": 11.5654711,
+      "ground_truth_wheelchair": "no",
+      "candidates": [],
+      "ai": null,
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    }
+  ]
+}
