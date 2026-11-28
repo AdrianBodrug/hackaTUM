@@ -66,17 +66,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/343096352",
-    "osm_url": "https://www.openstreetmap.org/node/343096352",
-    "name": "Gaststätte Harteck",
-    "category": "restaurant",
-    "lat": 48.2087225,
-    "lon": 11.5719454,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/365949573",
     "osm_url": "https://www.openstreetmap.org/node/365949573",
     "name": "Olymp",
@@ -96,17 +85,6 @@
     "lon": 11.4994393,
     "target_source": "poi",
     "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/500339709",
-    "osm_url": "https://www.openstreetmap.org/node/500339709",
-    "name": "Unnamed",
-    "category": "vacant",
-    "lat": 48.1619059,
-    "lon": 11.5402022,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
   {
@@ -165,17 +143,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/944697331",
-    "osm_url": "https://www.openstreetmap.org/node/944697331",
-    "name": "Weise Wassersport",
-    "category": "boat",
-    "lat": 48.1619984,
-    "lon": 11.5282975,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/1048673094",
     "osm_url": "https://www.openstreetmap.org/node/1048673094",
     "name": "Hauser Exkursionen",
@@ -195,17 +162,6 @@
     "lon": 11.4160241,
     "target_source": "poi",
     "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/1204405838",
-    "osm_url": "https://www.openstreetmap.org/node/1204405838",
-    "name": "Mobile Shop",
-    "category": "mobile_phone",
-    "lat": 48.1380081,
-    "lon": 11.5612076,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
   {
@@ -330,39 +286,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/1774782821",
-    "osm_url": "https://www.openstreetmap.org/node/1774782821",
-    "name": "Dream Hair Salon",
-    "category": "hairdresser",
-    "lat": 48.1410929,
-    "lon": 11.61484,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/1777421737",
-    "osm_url": "https://www.openstreetmap.org/node/1777421737",
-    "name": "Body & Beauty-Care",
-    "category": "beauty",
-    "lat": 48.1410517,
-    "lon": 11.6214667,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/1788287345",
-    "osm_url": "https://www.openstreetmap.org/node/1788287345",
-    "name": "Da Battista",
-    "category": "cafe",
-    "lat": 48.0992102,
-    "lon": 11.5191778,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/1898412005",
     "osm_url": "https://www.openstreetmap.org/node/1898412005",
     "name": "Dong Que Quan",
@@ -407,17 +330,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/2410663532",
-    "osm_url": "https://www.openstreetmap.org/node/2410663532",
-    "name": "AdventureRooms",
-    "category": "yes",
-    "lat": 48.1335013,
-    "lon": 11.5032269,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/2451963336",
     "osm_url": "https://www.openstreetmap.org/node/2451963336",
     "name": "Subway",
@@ -451,17 +363,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/2685665583",
-    "osm_url": "https://www.openstreetmap.org/node/2685665583",
-    "name": "Rudolf-Steiner-Kindergarten",
-    "category": "kindergarten",
-    "lat": 48.1333278,
-    "lon": 11.5039594,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/2983577911",
     "osm_url": "https://www.openstreetmap.org/node/2983577911",
     "name": "Kindergarten Höcherstraße 11",
@@ -484,28 +385,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/3217563994",
-    "osm_url": "https://www.openstreetmap.org/node/3217563994",
-    "name": "Bet 3000",
-    "category": "bookmaker",
-    "lat": 48.1098988,
-    "lon": 11.595293,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/3388258753",
-    "osm_url": "https://www.openstreetmap.org/node/3388258753",
-    "name": "Schneiderei Barbara Schulz",
-    "category": "tailor",
-    "lat": 48.1392459,
-    "lon": 11.5339054,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/3412309794",
     "osm_url": "https://www.openstreetmap.org/node/3412309794",
     "name": "Gärtnerei am Hart",
@@ -514,17 +393,6 @@
     "lon": 11.5804814,
     "target_source": "poi",
     "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/3458827593",
-    "osm_url": "https://www.openstreetmap.org/node/3458827593",
-    "name": "Paradoxx",
-    "category": "bar",
-    "lat": 48.1156767,
-    "lon": 11.6943608,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
   {
@@ -627,45 +495,12 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/4381195542",
-    "osm_url": "https://www.openstreetmap.org/node/4381195542",
-    "name": "Cochinchina",
-    "category": "restaurant",
-    "lat": 48.1610799,
-    "lon": 11.5820393,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/4419654031",
     "osm_url": "https://www.openstreetmap.org/node/4419654031",
     "name": "mybistro",
     "category": "cafe",
     "lat": 48.1313338,
     "lon": 11.5209139,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/4547362319",
-    "osm_url": "https://www.openstreetmap.org/node/4547362319",
-    "name": "Hobbygoldschmiede Oliver Kargus",
-    "category": "jewelry",
-    "lat": 48.1263649,
-    "lon": 11.6738249,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/4633014993",
-    "osm_url": "https://www.openstreetmap.org/node/4633014993",
-    "name": "Pasinger Nachtcafe bei Keko",
-    "category": "bar",
-    "lat": 48.1469607,
-    "lon": 11.455254,
     "target_source": "poi",
     "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
@@ -693,17 +528,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/4853554625",
-    "osm_url": "https://www.openstreetmap.org/node/4853554625",
-    "name": "inlingua",
-    "category": "school",
-    "lat": 48.1327549,
-    "lon": 11.5660092,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/4943998739",
     "osm_url": "https://www.openstreetmap.org/node/4943998739",
     "name": "Staatliche Dieter-Hildebrandt-Wirtschaftsschule München",
@@ -712,17 +536,6 @@
     "lon": 11.5377611,
     "target_source": "entrance",
     "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/5010931086",
-    "osm_url": "https://www.openstreetmap.org/node/5010931086",
-    "name": "Peter Sander",
-    "category": "hairdresser",
-    "lat": 48.1292766,
-    "lon": 11.5699128,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
   {
@@ -836,34 +649,12 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/6418521095",
-    "osm_url": "https://www.openstreetmap.org/node/6418521095",
-    "name": "PrimeInk",
-    "category": "tattoo",
-    "lat": 48.1380581,
-    "lon": 11.5487511,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/6420324525",
     "osm_url": "https://www.openstreetmap.org/node/6420324525",
     "name": "s'Krügerl",
     "category": "pub",
     "lat": 48.1804364,
     "lon": 11.5077796,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/6433211391",
-    "osm_url": "https://www.openstreetmap.org/node/6433211391",
-    "name": "Ebis",
-    "category": "hairdresser",
-    "lat": 48.1287049,
-    "lon": 11.5606534,
     "target_source": "poi",
     "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
@@ -910,17 +701,6 @@
     "lon": 11.420145,
     "target_source": "poi",
     "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/7994961043",
-    "osm_url": "https://www.openstreetmap.org/node/7994961043",
-    "name": "Dr. med. Gabriele Willkomm",
-    "category": "doctors",
-    "lat": 48.1618261,
-    "lon": 11.5274007,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
   {
@@ -1023,50 +803,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/9656402104",
-    "osm_url": "https://www.openstreetmap.org/node/9656402104",
-    "name": "Alba Trattoria",
-    "category": "restaurant",
-    "lat": 48.1554722,
-    "lon": 11.613784,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/9759127150",
-    "osm_url": "https://www.openstreetmap.org/node/9759127150",
-    "name": "Barbershop Kida Ramadan",
-    "category": "hairdresser",
-    "lat": 48.1623549,
-    "lon": 11.5859834,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/10157961765",
-    "osm_url": "https://www.openstreetmap.org/node/10157961765",
-    "name": "Dr. med. Eva Weidlich",
-    "category": "doctors",
-    "lat": 48.1593837,
-    "lon": 11.5463222,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/10202070049",
-    "osm_url": "https://www.openstreetmap.org/node/10202070049",
-    "name": "Lakoula",
-    "category": "clothes",
-    "lat": 48.1396834,
-    "lon": 11.5868219,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/10215176273",
     "osm_url": "https://www.openstreetmap.org/node/10215176273",
     "name": "Paritätische Kinderkrippe Krabbelkiste München",
@@ -1122,17 +858,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/10776438880",
-    "osm_url": "https://www.openstreetmap.org/node/10776438880",
-    "name": "Tempel – Piercing & Tattoo Studio",
-    "category": "tattoo",
-    "lat": 48.1275297,
-    "lon": 11.5954087,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/10867837446",
     "osm_url": "https://www.openstreetmap.org/node/10867837446",
     "name": "Südblick Augenzentrum",
@@ -1150,17 +875,6 @@
     "category": "massage",
     "lat": 48.155537,
     "lon": 11.5736795,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/11063970450",
-    "osm_url": "https://www.openstreetmap.org/node/11063970450",
-    "name": "Wohn Puls",
-    "category": "furniture",
-    "lat": 48.1211619,
-    "lon": 11.5413908,
     "target_source": "poi",
     "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
@@ -1276,17 +990,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/12297492958",
-    "osm_url": "https://www.openstreetmap.org/node/12297492958",
-    "name": "Mo's Friseur",
-    "category": "hairdresser",
-    "lat": 48.1087924,
-    "lon": 11.5661826,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/12506694020",
     "osm_url": "https://www.openstreetmap.org/node/12506694020",
     "name": "Emil Frey Exclusive Cars",
@@ -1371,28 +1074,6 @@
     "lat": 48.0822054,
     "lon": 11.5042802,
     "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/13108859341",
-    "osm_url": "https://www.openstreetmap.org/node/13108859341",
-    "name": "BeautYasemin",
-    "category": "beauty",
-    "lat": 48.1118924,
-    "lon": 11.7061086,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/13148891279",
-    "osm_url": "https://www.openstreetmap.org/node/13148891279",
-    "name": "Praxis für Diabetes Mellitus und Hormonstörungen",
-    "category": "doctors",
-    "lat": 48.1365922,
-    "lon": 11.575124,
-    "target_source": "entrance",
     "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
@@ -1507,17 +1188,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/13727139857",
-    "osm_url": "https://www.openstreetmap.org/node/13727139857",
-    "name": "Brandy Melville",
-    "category": "clothes",
-    "lat": 48.1359558,
-    "lon": 11.5716643,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/13787459554",
     "osm_url": "https://www.openstreetmap.org/node/13787459554",
     "name": "Floh Und Antiquitätenmarkt",
@@ -1526,17 +1196,6 @@
     "lon": 11.4962141,
     "target_source": "poi",
     "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/13946005180",
-    "osm_url": "https://www.openstreetmap.org/node/13946005180",
-    "name": "Zahnmedizin Neuhausen",
-    "category": "dentist",
-    "lat": 48.1612496,
-    "lon": 11.5412623,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
   {
@@ -1800,17 +1459,6 @@
     "lat": 48.1481679,
     "lon": 11.4640158,
     "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "way/334355896",
-    "osm_url": "https://www.openstreetmap.org/way/334355896",
-    "name": "Augustiner Bräustüberl",
-    "category": "restaurant",
-    "lat": 48.1391659,
-    "lon": 11.5450916,
-    "target_source": "poi",
     "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
