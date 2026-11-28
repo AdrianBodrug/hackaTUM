@@ -4,7 +4,7 @@
 
 > A volunteer and review toolkit built **on top of [Wheelmap.org](https://wheelmap.org)** that sends accessibility mappers to the places that matter most (kindergartens, schools, doctors in the under-mapped parts of Munich), guides them to capture a usable photo and an accurate rating, uses AI to triage and quality-check that work, and lets the charity approve every rating before it reaches the map.
 
-**Status (Sat 28 Nov, morning):** research done, idea chosen, **waiting for IMC to confirm** that building on top of an existing charity's platform is in scope. Nothing is built yet. Read the [Where we stand](#where-we-stand) section before you start coding.
+**Status (Sat 28 Nov, evening):** the chain works end to end. The pipeline collects street photos for places without a wheelchair rating, a vision model drafts an entrance check (steps, step height, ramp), and a human confirms or corrects every draft in the review UI. Where street photos are not enough, the app asks for a photo taken at the door and the AI judges that photo in a few seconds. Nothing is written to OpenStreetMap or Wheelmap. To see it: [Run the UI](#run-the-ui). Numbers for the pitch: [docs/pitch-numbers.md](docs/pitch-numbers.md). Demo walk-through: [docs/demo-script.md](docs/demo-script.md).
 
 ---
 
@@ -201,9 +201,12 @@ The tech stack is not decided yet. Pick something all four of us can work in qui
 | **IMC: is building on top of Wheelmap in scope?** | ⏳ **asking at the booth / on Discord** |
 | **IMC: is Sozialhelden e.V. an eligible charity?** | ⏳ asking IMC; we verify non-profit status ourselves |
 | Devpost registration | ⏳ **due Sat 10:00** |
-| Stricter image filter | 🟡 pipeline built: `pipeline/` (entrance targeting, heading/FOV filter, ranking, VLM manifest); thresholds still to tune |
-| Evaluation on rated places | 🟡 data side ready: `--rated` mode + `pipeline/evaluate_predictions.py`; needs the VLM |
-| App / dashboard / planner | ☐ not started |
+| Photo pipeline | ✅ `pipeline/`: entrance targeting, heading filter, 2,048 px photos, 360° crops aimed at the door, several photo sources. Guide to the datasets: `data/IMAGES.md` |
+| Vision check | ✅ `vision/`: local model (Ollama) or Claude through the API, same questions and fixed rules; the AI never publishes a rating |
+| Evaluation on rated places | ✅ `vision/compare_runs.py`; results in `data/eval/eval_report_sources_models.md` |
+| Review UI | ✅ `ui/`: map, detail panel, keyboard review mode, stats, filters, export |
+| Extra views | ✅ improvement measures under a budget, places that need a photo, door-photo check with live upload, OpenStreetMap layer. 🟡 playground checklist is a preview with sample data |
+| Tile-queue scanner | 🟡 built (`pipeline/SCANNER.md`), not part of the demo |
 | Contact Sozialhelden | ☐ not done; do not imply a partnership |
 
 **If IMC says no** to building on an existing platform, the research here still helps: the backup plan is a stand-alone volunteer mapping tool that exports open data. Discuss as a team.
