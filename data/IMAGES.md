@@ -9,7 +9,7 @@ For the vision lane (`vision/`) and the UI (`ui/`), and for any agent working on
 | `data/vlm_ready/` | Unrated Munich places (no `wheelchair=*` in OSM): a seeded random sample of 300, of which 214 have a usable photo. For 167 of them the first photo is from Google. | 214 | 306 Google + 416 open | no, these are the places to rate |
 | `data/vlm_eval/` | Already-rated Munich places: 50 yes, 50 limited and 50 no sampled, of which 129 have a usable photo. For 109 of them the first photo is from Google. | 129 (38 yes / 45 limited / 46 no) | 197 Google + 290 open | yes, `ground_truth_wheelchair` |
 | `data/vlm_eval_google/` | The **Google-only** view of `vlm_eval`, for a quality comparison: the same Google pictures, without the open ones. **Street-side only**: Google's own car imagery 3–25 m from the entrance, mostly 2 views per place. | 109 (29 / 40 / 40) | 197 | yes |
-| `data/vlm_eval_google2/` | **Fresh ground truth**: more already-rated Munich places, none of them in any earlier eval set, one place per z16 tile (spread over the city). Google-only, same rules as above (up to 2 views, 3–25 m, aimed at the OSM entrance where known). Built from the scanner database by `pipeline/make_google_eval_set.py`. | 52 (17 / 12 / 23) | 100 | yes |
+| `data/vlm_eval_google2/` | **Fresh ground truth, one photo per place**: 100 already-rated Munich places, none of them in any earlier eval set, at most 2 per z16 tile (spread over the city), labels balanced. Google-only, the single best view per place (3–25 m, about 10 m preferred, aimed at the OSM entrance where known: 21 of 100). Built from the scanner database by `pipeline/make_google_eval_set.py --places 100 --per-place 1 --append`. | 100 (34 / 33 / 33) | 100 | yes |
 
 Each folder contains:
 

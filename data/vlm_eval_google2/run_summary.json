@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-11-28T17:26:35Z",
+  "generated_at": "2026-11-28T17:34:19Z",
   "source": "scanner database (rated places), Google Street View views aimed at the entrance",
   "skipped_known_eval_places": 162,
-  "places_tried": 82,
-  "places_with_views": 52,
-  "places_without_views": 30,
+  "places_tried_this_run": 62,
+  "places_with_views": 100,
+  "places_without_views": 44,
   "images": 100,
   "ground_truth_labels": {
-    "yes": 17,
-    "limited": 12,
-    "no": 23
+    "yes": 34,
+    "limited": 33,
+    "no": 33
   },
-  "targets_at_entrance": 9,
+  "targets_at_entrance": 21,
   "seed": 20261128,
-  "per_place": 2,
-  "per_tile": 1,
+  "per_place": 1,
+  "per_tile": 2,
   "license": "Google Maps Platform terms: not open data, evaluation only, never derive OSM data",
-  "skipped_user_photospheres": 122
+  "skipped_user_photospheres": 107
 }
