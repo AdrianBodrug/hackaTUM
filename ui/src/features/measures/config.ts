@@ -25,7 +25,7 @@ export const COSTS = {
 } satisfies Record<string, CostRange>;
 
 /** Budget slider, in euros. */
-export const BUDGET = { min: 0, max: 30000, step: 500, default: 10000 };
+export const BUDGET = { min: 0, max: 30000, step: 500, default: 15000 };
 
 /** Benefit weight per OSM category. Every other category weighs DEFAULT_WEIGHT. */
 export const CATEGORY_WEIGHTS: Record<string, number> = {

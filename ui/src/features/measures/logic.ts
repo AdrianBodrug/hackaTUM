@@ -126,6 +126,8 @@ export function hasGap(poi: LoadedPoi, all: LoadedPoi[], radius = BONUS_RADIUS_M
 /** A place that is limited or not accessible because of steps, or null. */
 export function toCandidate(poi: LoadedPoi, all: LoadedPoi[]): Candidate | null {
   if (!poi.ai || poi.ai.ramp_visible) return null;
+  // A human looked and could not see the entrance: the AI's step count is not something to plan on.
+  if (poi.review.status === 'entrance_not_visible') return null;
   const rating = currentRating(poi);
   if (rating !== 'limited' && rating !== 'no') return null;
   // Already counted as accessible (OSM says yes): fixing it would not change the share.

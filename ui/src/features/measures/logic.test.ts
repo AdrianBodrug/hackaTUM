@@ -68,6 +68,11 @@ describe('measure class', () => {
     expect(four?.cost).toBeNull();
   });
 
+  it('leaves out a place where a human could not see the entrance', () => {
+    const review: Review = { status: 'entrance_not_visible', rating: null, reviewed_at: null };
+    expect(cand(poi({ exact: 1, review }))).toBeNull();
+  });
+
   it('treats "2+" without exact count as 2 to 3 steps, estimated', () => {
     const c = cand(poi({ stepCount: '2+' }));
     expect(c?.measure).toBe('fixed_ramp');
