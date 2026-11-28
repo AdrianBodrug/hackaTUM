@@ -1,3 +1,4 @@
+import { PhotoCheck } from '../../components/PhotoCheck';
 import { FEATURES } from '../../config/features';
 import type { Extension, ExtensionPanelProps } from '../registry';
 
@@ -33,6 +34,13 @@ function DoorPhotosPanel({ pois }: ExtensionPanelProps) {
       <p className="small muted">
         These photos are not in Munich and have no map position, so the map stays empty in this view.
       </p>
+      {FEATURES.photoCheck && (
+        <div className="door-photos__try">
+          <h3>Try it with your own photo</h3>
+          <p className="small">Take a photo in front of any door, with the ground in front of it in the picture.</p>
+          <PhotoCheck />
+        </div>
+      )}
     </section>
   );
 }

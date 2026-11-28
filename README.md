@@ -315,6 +315,17 @@ python3 vision/compare_runs.py data/vlm_eval/vlm_input_manifest.json data/predic
 
 False greens (AI says accessible, OSM says no) must stay at 0. More answers only count if they are also right.
 
+**Check a door photo live.** The "Door photos" view and the "Add photo" button under "Needs a photo" can send one photo to the AI and show its draft a few seconds later. This needs a small service on the same computer, which holds the API key so the browser never sees it:
+
+```bash
+pip install anthropic pillow numpy requests
+echo "ANTHROPIC_API_KEY=..." > .env          # in the repo root; .env is gitignored
+set -a; source .env; set +a
+python vision/judge_server.py                # http://127.0.0.1:8787
+```
+
+With a key the photo goes to Claude (about 3 to 5 s per photo); without one the service uses the local Ollama model and nothing leaves the computer. If the service is not running, the UI shows the photo instructions only. Nothing is stored: the answer is a draft on screen.
+
 **A frontier model instead of the local one.** `vision/triage.py` can send the same question and the same picture to Claude through the Anthropic API. On the 87 rated places this was clearly better than the small local model (see `data/eval/eval_report_sources_models.md`):
 
 ```bash

@@ -11,4 +11,6 @@ export const FEATURES = {
   nearby: !allOff && true,
   /** Control set: the same model on photos taken in front of the door. Real AI answers. */
   doorPhotos: !allOff && true,
+  /** Upload a door photo and get an AI draft. Needs vision/judge_server.py; without it the UI shows plain instructions. */
+  photoCheck: !allOff && true,
 };

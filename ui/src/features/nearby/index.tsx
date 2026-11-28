@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { PhotoCheck } from '../../components/PhotoCheck';
 import { Pin } from '../../components/Pin';
 import { FEATURES } from '../../config/features';
 import { pinState } from '../../rating';
@@ -145,14 +146,28 @@ function NeedItem({ entry, onSelect }: { entry: NeedEntry; onSelect: (poiId: str
         Add photo
       </button>
       <div id={helpId} className="nearby__help small" hidden={!open}>
-        <p>
-          <strong>Uploading is not available in this demo.</strong>
-        </p>
         <ol>
           <li>Stand across the street so the whole entrance fits in the picture.</li>
           <li>Hold the phone level and include the ground in front of the door.</li>
           <li>Wait until nobody is in the picture.</li>
         </ol>
+        {/* Mounted only when opened, so closed entries do not each look for the service. */}
+        {open &&
+          (FEATURES.photoCheck ? (
+            <PhotoCheck
+              placeName={poi.name}
+              category={poi.category}
+              fallback={
+                <p>
+                  <strong>Uploading is not available in this demo.</strong>
+                </p>
+              }
+            />
+          ) : (
+            <p>
+              <strong>Uploading is not available in this demo.</strong>
+            </p>
+          ))}
       </div>
         </>
       )}
