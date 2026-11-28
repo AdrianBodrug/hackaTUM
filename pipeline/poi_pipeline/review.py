@@ -12,6 +12,7 @@ from .http import atomic_write_bytes
 
 CSV_NAME = "review.csv"
 HTML_NAME = "review.html"
+GOOGLE_HTML_NAME = "review_google.html"  # only written for datasets that mix Google with open photos
 
 CSV_COLUMNS = [
     "poi_id", "name", "category", "ground_truth_wheelchair", "target_source", "n_images",
@@ -21,9 +22,18 @@ CSV_COLUMNS = [
 
 
 def write_review_files(output_dir: Path, manifest: list[dict[str, Any]], title: str) -> None:
-    """Write review.csv and review.html next to the manifest. Image paths stay relative."""
+    """Write review.csv and review.html next to the manifest. Image paths stay relative.
+
+    If any place has Google Street View candidates, also write review_google.html with only those."""
     atomic_write_bytes(output_dir / CSV_NAME, _csv(manifest))
     atomic_write_bytes(output_dir / HTML_NAME, _html(manifest, title).encode("utf-8"))
+    google = [{**e, "candidates": [c for c in e["candidates"] if c.get("provider") == "google"]} for e in manifest]
+    google = [e for e in google if e["candidates"]]
+    mixed = any(c.get("provider", "mapillary") != "google" for e in manifest for c in e["candidates"])
+    if google and mixed:
+        n_img = sum(len(e["candidates"]) for e in google)
+        title = f"Google Street View only: {len(google)} places, {n_img} images (not open data)"
+        atomic_write_bytes(output_dir / GOOGLE_HTML_NAME, _html(google, title).encode("utf-8"))
 
 
 def _csv(manifest: list[dict[str, Any]]) -> bytes:
@@ -120,10 +130,13 @@ _TEMPLATE = """<!doctype html>
   <span class="count" id="count"></span>
 </header>
 <main id="list"></main>
-<footer>Map data © OpenStreetMap contributors (ODbL). Images from Mapillary (CC-BY-SA 4.0), credited per photo.</footer>
+<footer>Map data © OpenStreetMap contributors (ODbL). Images: source and photographer credited under each photo
+(Mapillary, Panoramax and Wikimedia Commons: open licences; Google Street View: © Google, not open data).</footer>
 <div id="lightbox"><img alt=""></div>
 <script>
 const DATA = __DATA__;
+const SOURCES = { mapillary: "Mapillary", panoramax: "Panoramax", wikimedia: "Wikimedia Commons",
+                  kartaview: "KartaView", google: "Google Street View" };
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const link = (href, text) => { const a = el("a", null, text); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; };
@@ -157,9 +170,18 @@ function card(d) {
     img.src = x.local_image_path || x.mapillary_url;
     f.append(img);
     const cap = el("figcaption");
-    cap.append(`#${i + 1} · ${x.distance_meters.toFixed(1)} m · ${x.angle_diff_degrees.toFixed(0)}° off-axis · ${(x.captured_at || "").slice(0, 10)} · `);
-    cap.append(link(x.mapillary_url, "Mapillary"));
-    if (x.creator_username) cap.append(` · © ${x.creator_username}`);
+    const provider = x.provider || "mapillary";
+    const parts = [`#${i + 1}`, `${x.distance_meters.toFixed(1)} m`];
+    if (x.source_is_pano) parts.push("aimed at the entrance");
+    else if (x.angle_diff_degrees != null) parts.push(`${x.angle_diff_degrees.toFixed(0)}° off-axis`);
+    // Google only gives the capture month
+    if (x.captured_at) parts.push(x.captured_at.slice(0, provider === "google" ? 7 : 10));
+    cap.append(parts.join(" · ") + " · ");
+    cap.append(link(x.mapillary_url, SOURCES[provider] || provider));
+    if (x.creator_username) {
+      const credit = String(x.creator_username).trim();
+      cap.append(" · " + (credit.startsWith("©") ? credit : `© ${credit}`));
+    }
     f.append(cap);
     imgs.append(f);
   });

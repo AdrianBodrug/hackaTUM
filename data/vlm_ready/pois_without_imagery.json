@@ -11,39 +11,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/263838211",
-    "osm_url": "https://www.openstreetmap.org/node/263838211",
-    "name": "Jacques' Wein-Depot",
-    "category": "wine",
-    "lat": 48.1282306,
-    "lon": 11.6011718,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/271015734",
-    "osm_url": "https://www.openstreetmap.org/node/271015734",
-    "name": "Antica Cantina",
-    "category": "restaurant",
-    "lat": 48.1160149,
-    "lon": 11.6810903,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/276986469",
-    "osm_url": "https://www.openstreetmap.org/node/276986469",
-    "name": "Alma - Supermarkt",
-    "category": "supermarket",
-    "lat": 48.1960648,
-    "lon": 11.5838668,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/291642253",
     "osm_url": "https://www.openstreetmap.org/node/291642253",
     "name": "Material und Konzept",
@@ -62,17 +29,6 @@
     "lat": 48.188974,
     "lon": 11.5861762,
     "target_source": "entrance",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/365949573",
-    "osm_url": "https://www.openstreetmap.org/node/365949573",
-    "name": "Olymp",
-    "category": "pub",
-    "lat": 48.1774424,
-    "lon": 11.5650815,
-    "target_source": "poi",
     "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null
   },
@@ -110,17 +66,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/733153637",
-    "osm_url": "https://www.openstreetmap.org/node/733153637",
-    "name": "Ewiges Licht",
-    "category": "restaurant",
-    "lat": 48.1501951,
-    "lon": 11.5222829,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/885592365",
     "osm_url": "https://www.openstreetmap.org/node/885592365",
     "name": "Werner Rau",
@@ -143,17 +88,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/1048673094",
-    "osm_url": "https://www.openstreetmap.org/node/1048673094",
-    "name": "Hauser Exkursionen",
-    "category": "outdoor",
-    "lat": 48.1483315,
-    "lon": 11.459797,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/1066371361",
     "osm_url": "https://www.openstreetmap.org/node/1066371361",
     "name": "Haus für Kinder",
@@ -161,17 +95,6 @@
     "lat": 48.1552605,
     "lon": 11.4160241,
     "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/1314437918",
-    "osm_url": "https://www.openstreetmap.org/node/1314437918",
-    "name": "Shekh Kilo & Kollegen",
-    "category": "dentist",
-    "lat": 48.1161668,
-    "lon": 11.5272791,
-    "target_source": "entrance",
     "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null
   },
@@ -187,17 +110,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/1349790200",
-    "osm_url": "https://www.openstreetmap.org/node/1349790200",
-    "name": "Office Mastertec",
-    "category": "electronics",
-    "lat": 48.1290841,
-    "lon": 11.6048237,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/1429033004",
     "osm_url": "https://www.openstreetmap.org/node/1429033004",
     "name": "die Haarwerkstatt",
@@ -206,39 +118,6 @@
     "lon": 11.5916489,
     "target_source": "poi",
     "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/1437726398",
-    "osm_url": "https://www.openstreetmap.org/node/1437726398",
-    "name": "Kindergarten St. Josef",
-    "category": "kindergarten",
-    "lat": 48.2146893,
-    "lon": 11.532544,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/1508797801",
-    "osm_url": "https://www.openstreetmap.org/node/1508797801",
-    "name": "Unnamed",
-    "category": "hairdresser",
-    "lat": 48.1769352,
-    "lon": 11.5998475,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/1581245357",
-    "osm_url": "https://www.openstreetmap.org/node/1581245357",
-    "name": "Schirmer, Hertle Autoteile",
-    "category": "car_parts",
-    "lat": 48.1371984,
-    "lon": 11.5421311,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
   {
@@ -286,17 +165,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/1898412005",
-    "osm_url": "https://www.openstreetmap.org/node/1898412005",
-    "name": "Dong Que Quan",
-    "category": "restaurant",
-    "lat": 48.11427,
-    "lon": 11.5876626,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/1938371387",
     "osm_url": "https://www.openstreetmap.org/node/1938371387",
     "name": "Belova Nagel Studio",
@@ -319,56 +187,12 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/2335202734",
-    "osm_url": "https://www.openstreetmap.org/node/2335202734",
-    "name": "BN Beauty Studio",
-    "category": "beauty",
-    "lat": 48.1769804,
-    "lon": 11.5998832,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/2451963336",
-    "osm_url": "https://www.openstreetmap.org/node/2451963336",
-    "name": "Subway",
-    "category": "fast_food",
-    "lat": 48.1151174,
-    "lon": 11.476845,
-    "target_source": "entrance",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/2473241875",
     "osm_url": "https://www.openstreetmap.org/node/2473241875",
     "name": "Kindertagesstätte Bäckerstraße 62",
     "category": "kindergarten",
     "lat": 48.1383635,
     "lon": 11.4608423,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/2488191998",
-    "osm_url": "https://www.openstreetmap.org/node/2488191998",
-    "name": "Huna Asia Food",
-    "category": "restaurant",
-    "lat": 48.1165281,
-    "lon": 11.4798189,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/2983577911",
-    "osm_url": "https://www.openstreetmap.org/node/2983577911",
-    "name": "Kindergarten Höcherstraße 11",
-    "category": "kindergarten",
-    "lat": 48.193849,
-    "lon": 11.4602608,
     "target_source": "poi",
     "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null
@@ -382,17 +206,6 @@
     "lon": 11.6575159,
     "target_source": "poi",
     "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/3412309794",
-    "osm_url": "https://www.openstreetmap.org/node/3412309794",
-    "name": "Gärtnerei am Hart",
-    "category": "florist",
-    "lat": 48.2014053,
-    "lon": 11.5804814,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null
   },
   {
@@ -484,17 +297,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/4268520845",
-    "osm_url": "https://www.openstreetmap.org/node/4268520845",
-    "name": "Bogenbau Wörz",
-    "category": "musical_instrument",
-    "lat": 48.151077,
-    "lon": 11.5552901,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/4419654031",
     "osm_url": "https://www.openstreetmap.org/node/4419654031",
     "name": "mybistro",
@@ -517,17 +319,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/4720626740",
-    "osm_url": "https://www.openstreetmap.org/node/4720626740",
-    "name": "Nachbarschaftstreff",
-    "category": "community_centre",
-    "lat": 48.1793169,
-    "lon": 11.5098628,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/4943998739",
     "osm_url": "https://www.openstreetmap.org/node/4943998739",
     "name": "Staatliche Dieter-Hildebrandt-Wirtschaftsschule München",
@@ -536,28 +327,6 @@
     "lon": 11.5377611,
     "target_source": "entrance",
     "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/5023890525",
-    "osm_url": "https://www.openstreetmap.org/node/5023890525",
-    "name": "Denk mit",
-    "category": "kindergarten",
-    "lat": 48.0854099,
-    "lon": 11.6741059,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/5278098376",
-    "osm_url": "https://www.openstreetmap.org/node/5278098376",
-    "name": "Putzker",
-    "category": "doctors",
-    "lat": 48.147329,
-    "lon": 11.4583362,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
   {
@@ -594,39 +363,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/5976433156",
-    "osm_url": "https://www.openstreetmap.org/node/5976433156",
-    "name": "Treff Mosaik",
-    "category": "community_centre",
-    "lat": 48.145865,
-    "lon": 11.5022907,
-    "target_source": "entrance",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/6149692838",
-    "osm_url": "https://www.openstreetmap.org/node/6149692838",
-    "name": "Burak Supermarkt",
-    "category": "supermarket",
-    "lat": 48.185136,
-    "lon": 11.5628706,
-    "target_source": "entrance",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/6207097960",
-    "osm_url": "https://www.openstreetmap.org/node/6207097960",
-    "name": "Dr. Sommer",
-    "category": "dentist",
-    "lat": 48.1825643,
-    "lon": 11.5942145,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/6367775386",
     "osm_url": "https://www.openstreetmap.org/node/6367775386",
     "name": "MED-EL Care Center München Innenstadt",
@@ -649,17 +385,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/6420324525",
-    "osm_url": "https://www.openstreetmap.org/node/6420324525",
-    "name": "s'Krügerl",
-    "category": "pub",
-    "lat": 48.1804364,
-    "lon": 11.5077796,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/6786384878",
     "osm_url": "https://www.openstreetmap.org/node/6786384878",
     "name": "Cafegarten im Schwabinger",
@@ -667,17 +392,6 @@
     "lat": 48.1712293,
     "lon": 11.5776207,
     "target_source": "entrance",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/6820059733",
-    "osm_url": "https://www.openstreetmap.org/node/6820059733",
-    "name": "Aromare",
-    "category": "cosmetics",
-    "lat": 48.1540947,
-    "lon": 11.5756992,
-    "target_source": "poi",
     "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null
   },
@@ -690,17 +404,6 @@
     "lon": 11.5364541,
     "target_source": "poi",
     "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/7905580926",
-    "osm_url": "https://www.openstreetmap.org/node/7905580926",
-    "name": "Asia STREETFOOD Fam. Lang",
-    "category": "fast_food",
-    "lat": 48.142,
-    "lon": 11.420145,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null
   },
   {
@@ -803,17 +506,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/10215176273",
-    "osm_url": "https://www.openstreetmap.org/node/10215176273",
-    "name": "Paritätische Kinderkrippe Krabbelkiste München",
-    "category": "kindergarten",
-    "lat": 48.1164262,
-    "lon": 11.5792868,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/10315195904",
     "osm_url": "https://www.openstreetmap.org/node/10315195904",
     "name": "Zahnheilkunde",
@@ -833,50 +525,6 @@
     "lon": 11.483316,
     "target_source": "poi",
     "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/10605790117",
-    "osm_url": "https://www.openstreetmap.org/node/10605790117",
-    "name": "Vivante",
-    "category": "bathroom_furnishing",
-    "lat": 48.147525,
-    "lon": 11.5743294,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/10678762478",
-    "osm_url": "https://www.openstreetmap.org/node/10678762478",
-    "name": "praxis.ihbe",
-    "category": "dentist",
-    "lat": 48.0922923,
-    "lon": 11.5303493,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/10867837446",
-    "osm_url": "https://www.openstreetmap.org/node/10867837446",
-    "name": "Südblick Augenzentrum",
-    "category": "doctors",
-    "lat": 48.1559024,
-    "lon": 11.5315988,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/11038000537",
-    "osm_url": "https://www.openstreetmap.org/node/11038000537",
-    "name": "Jasmin",
-    "category": "massage",
-    "lat": 48.155537,
-    "lon": 11.5736795,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
   {
@@ -913,72 +561,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/11340778011",
-    "osm_url": "https://www.openstreetmap.org/node/11340778011",
-    "name": "Zentrum für Zahnmedizin Schwabing",
-    "category": "dentist",
-    "lat": 48.1649272,
-    "lon": 11.5776382,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/11883089539",
-    "osm_url": "https://www.openstreetmap.org/node/11883089539",
-    "name": "Fakultät für Tourismus (FK14)",
-    "category": "university",
-    "lat": 48.1538669,
-    "lon": 11.5463035,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/11910796235",
-    "osm_url": "https://www.openstreetmap.org/node/11910796235",
-    "name": "Hobbits",
-    "category": "kindergarten",
-    "lat": 48.1381691,
-    "lon": 11.5414609,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/11972052233",
-    "osm_url": "https://www.openstreetmap.org/node/11972052233",
-    "name": "Hörgeräte Seifert",
-    "category": "hearing_aids",
-    "lat": 48.111904,
-    "lon": 11.7060419,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/12009997541",
-    "osm_url": "https://www.openstreetmap.org/node/12009997541",
-    "name": "Semy's Hairsalon",
-    "category": "hairdresser",
-    "lat": 48.1815745,
-    "lon": 11.5127465,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/12086795148",
-    "osm_url": "https://www.openstreetmap.org/node/12086795148",
-    "name": "Rainbow Preschool e.V.",
-    "category": "kindergarten",
-    "lat": 48.144816,
-    "lon": 11.4603115,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/12174734598",
     "osm_url": "https://www.openstreetmap.org/node/12174734598",
     "name": "Edeka",
@@ -997,28 +579,6 @@
     "lat": 48.1864547,
     "lon": 11.5533045,
     "target_source": "entrance",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/12707787502",
-    "osm_url": "https://www.openstreetmap.org/node/12707787502",
-    "name": "Apotheke im Eichenhof",
-    "category": "pharmacy",
-    "lat": 48.1784406,
-    "lon": 11.4062852,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/12707895492",
-    "osm_url": "https://www.openstreetmap.org/node/12707895492",
-    "name": "Opel",
-    "category": "car_repair",
-    "lat": 48.1222991,
-    "lon": 11.5750878,
-    "target_source": "poi",
     "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null
   },
@@ -1067,28 +627,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "node/13040984699",
-    "osm_url": "https://www.openstreetmap.org/node/13040984699",
-    "name": "Drygalski-Arkaden",
-    "category": "mall",
-    "lat": 48.0822054,
-    "lon": 11.5042802,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/13185703601",
-    "osm_url": "https://www.openstreetmap.org/node/13185703601",
-    "name": "Frittenwerk",
-    "category": "fast_food",
-    "lat": 48.1476976,
-    "lon": 11.4640895,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "node/13272390529",
     "osm_url": "https://www.openstreetmap.org/node/13272390529",
     "name": "Augenzentrum Dr. Dashevsky",
@@ -1097,50 +635,6 @@
     "lon": 11.5501137,
     "target_source": "poi",
     "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/13277798223",
-    "osm_url": "https://www.openstreetmap.org/node/13277798223",
-    "name": "Pizza Avanti",
-    "category": "fast_food",
-    "lat": 48.1239957,
-    "lon": 11.5668476,
-    "target_source": "entrance",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/13281276902",
-    "osm_url": "https://www.openstreetmap.org/node/13281276902",
-    "name": "One Shop 1 - Lotto",
-    "category": "kiosk",
-    "lat": 48.1291783,
-    "lon": 11.4986217,
-    "target_source": "entrance",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/13390832601",
-    "osm_url": "https://www.openstreetmap.org/node/13390832601",
-    "name": "Magic Monkey",
-    "category": "tobacco",
-    "lat": 48.1816449,
-    "lon": 11.5718213,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/13410142850",
-    "osm_url": "https://www.openstreetmap.org/node/13410142850",
-    "name": "Unnamed",
-    "category": "toilets",
-    "lat": 48.1493511,
-    "lon": 11.5373043,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
     "ground_truth_wheelchair": null
   },
   {
@@ -1173,17 +667,6 @@
     "lat": 48.1599056,
     "lon": 11.5766358,
     "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "node/13722803801",
-    "osm_url": "https://www.openstreetmap.org/node/13722803801",
-    "name": "Fahrradwahn",
-    "category": "bicycle",
-    "lat": 48.1372009,
-    "lon": 11.5340548,
-    "target_source": "entrance",
     "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null
   },
@@ -1232,17 +715,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "relation/2098214",
-    "osm_url": "https://www.openstreetmap.org/relation/2098214",
-    "name": "Feierwerk Hansastraße 31-41",
-    "category": "community_centre",
-    "lat": 48.129259,
-    "lon": 11.5336627,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "relation/2139330",
     "osm_url": "https://www.openstreetmap.org/relation/2139330",
     "name": "Mittelschule Blumenau",
@@ -1271,17 +743,6 @@
     "category": "school",
     "lat": 48.136427,
     "lon": 11.5127538,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "way/37740891",
-    "osm_url": "https://www.openstreetmap.org/way/37740891",
-    "name": "M. Jonas GmbH",
-    "category": "wholesale",
-    "lat": 48.1269832,
-    "lon": 11.6617877,
     "target_source": "poi",
     "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null
@@ -1353,17 +814,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "way/207502750",
-    "osm_url": "https://www.openstreetmap.org/way/207502750",
-    "name": "Kinderkrippe Kastelburgstraße",
-    "category": "kindergarten",
-    "lat": 48.1581942,
-    "lon": 11.4208105,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "way/261133492",
     "osm_url": "https://www.openstreetmap.org/way/261133492",
     "name": "Dellel",
@@ -1372,17 +822,6 @@
     "lon": 11.4246671,
     "target_source": "entrance",
     "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "way/273454484",
-    "osm_url": "https://www.openstreetmap.org/way/273454484",
-    "name": "AWO-Kindergarten",
-    "category": "kindergarten",
-    "lat": 48.2097202,
-    "lon": 11.6145913,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null
   },
   {
@@ -1408,17 +847,6 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "way/326527397",
-    "osm_url": "https://www.openstreetmap.org/way/326527397",
-    "name": "Papeterie BATHELT",
-    "category": "stationery",
-    "lat": 48.1482098,
-    "lon": 11.4638403,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "way/326532006",
     "osm_url": "https://www.openstreetmap.org/way/326532006",
     "name": "Mobilcom Debitel",
@@ -1430,56 +858,12 @@
     "ground_truth_wheelchair": null
   },
   {
-    "poi_id": "way/326685739",
-    "osm_url": "https://www.openstreetmap.org/way/326685739",
-    "name": "BOSS",
-    "category": "clothes",
-    "lat": 48.1486751,
-    "lon": 11.4630502,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "way/326752104",
-    "osm_url": "https://www.openstreetmap.org/way/326752104",
-    "name": "eyes and more",
-    "category": "optician",
-    "lat": 48.1482108,
-    "lon": 11.4638334,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "way/326752106",
-    "osm_url": "https://www.openstreetmap.org/way/326752106",
-    "name": "O2",
-    "category": "mobile_phone",
-    "lat": 48.1481679,
-    "lon": 11.4640158,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": null
-  },
-  {
     "poi_id": "way/406471469",
     "osm_url": "https://www.openstreetmap.org/way/406471469",
     "name": "Mittelschule an der Ridlerstraße",
     "category": "school",
     "lat": 48.1318312,
     "lon": 11.5377409,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "way/593110845",
-    "osm_url": "https://www.openstreetmap.org/way/593110845",
-    "name": "A.T.U",
-    "category": "car_repair",
-    "lat": 48.1461329,
-    "lon": 11.4428991,
     "target_source": "poi",
     "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null
@@ -1546,17 +930,6 @@
     "category": "kindergarten",
     "lat": 48.0999283,
     "lon": 11.6538328,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": null
-  },
-  {
-    "poi_id": "way/1410934056",
-    "osm_url": "https://www.openstreetmap.org/way/1410934056",
-    "name": "Kinderkrippe Neue Wegelagerer Bingenerstraße",
-    "category": "kindergarten",
-    "lat": 48.187212,
-    "lon": 11.5254295,
     "target_source": "poi",
     "reason": "no_image_in_radius",
     "ground_truth_wheelchair": null

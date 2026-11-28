@@ -44,17 +44,6 @@
     "ground_truth_wheelchair": "no"
   },
   {
-    "poi_id": "node/308055997",
-    "osm_url": "https://www.openstreetmap.org/node/308055997",
-    "name": "Tem Thai Cooking",
-    "category": "restaurant",
-    "lat": 48.1596206,
-    "lon": 11.5754811,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "limited"
-  },
-  {
     "poi_id": "node/319481510",
     "osm_url": "https://www.openstreetmap.org/node/319481510",
     "name": "TribüHne",
@@ -63,17 +52,6 @@
     "lon": 11.6105174,
     "target_source": "entrance",
     "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": "limited"
-  },
-  {
-    "poi_id": "node/333218899",
-    "osm_url": "https://www.openstreetmap.org/node/333218899",
-    "name": "Osterwaldgarten",
-    "category": "restaurant",
-    "lat": 48.161978,
-    "lon": 11.5942107,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
     "ground_truth_wheelchair": "limited"
   },
   {
@@ -88,50 +66,6 @@
     "ground_truth_wheelchair": "yes"
   },
   {
-    "poi_id": "node/358496676",
-    "osm_url": "https://www.openstreetmap.org/node/358496676",
-    "name": "Noah‘s",
-    "category": "restaurant",
-    "lat": 48.134761,
-    "lon": 11.5737265,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": "limited"
-  },
-  {
-    "poi_id": "node/445638988",
-    "osm_url": "https://www.openstreetmap.org/node/445638988",
-    "name": "Tony's EssBar",
-    "category": "pub",
-    "lat": 48.1807842,
-    "lon": 11.5729024,
-    "target_source": "entrance",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": "no"
-  },
-  {
-    "poi_id": "node/683451950",
-    "osm_url": "https://www.openstreetmap.org/node/683451950",
-    "name": "indian fusion",
-    "category": "restaurant",
-    "lat": 48.1932154,
-    "lon": 11.4592272,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "yes"
-  },
-  {
-    "poi_id": "node/712613253",
-    "osm_url": "https://www.openstreetmap.org/node/712613253",
-    "name": "Gerner-Apotheke",
-    "category": "pharmacy",
-    "lat": 48.1609114,
-    "lon": 11.5239809,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "limited"
-  },
-  {
     "poi_id": "node/843807395",
     "osm_url": "https://www.openstreetmap.org/node/843807395",
     "name": "Eiscafe Venezia",
@@ -141,39 +75,6 @@
     "target_source": "poi",
     "reason": "no_image_facing_target",
     "ground_truth_wheelchair": "limited"
-  },
-  {
-    "poi_id": "node/986930763",
-    "osm_url": "https://www.openstreetmap.org/node/986930763",
-    "name": "biromiro",
-    "category": "stationery",
-    "lat": 48.1383259,
-    "lon": 11.5309184,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "no"
-  },
-  {
-    "poi_id": "node/1453552852",
-    "osm_url": "https://www.openstreetmap.org/node/1453552852",
-    "name": "Unnamed",
-    "category": "vacant",
-    "lat": 48.1504478,
-    "lon": 11.6184876,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": "yes"
-  },
-  {
-    "poi_id": "node/1611053070",
-    "osm_url": "https://www.openstreetmap.org/node/1611053070",
-    "name": "Hair Point.",
-    "category": "hairdresser",
-    "lat": 48.1393814,
-    "lon": 11.5313711,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "no"
   },
   {
     "poi_id": "node/1787001683",
@@ -187,17 +88,6 @@
     "ground_truth_wheelchair": "yes"
   },
   {
-    "poi_id": "node/1848141300",
-    "osm_url": "https://www.openstreetmap.org/node/1848141300",
-    "name": "Schraudolph",
-    "category": "houseware",
-    "lat": 48.1553852,
-    "lon": 11.5759899,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "no"
-  },
-  {
     "poi_id": "node/2524384517",
     "osm_url": "https://www.openstreetmap.org/node/2524384517",
     "name": "The Ash",
@@ -209,89 +99,12 @@
     "ground_truth_wheelchair": "yes"
   },
   {
-    "poi_id": "node/3370349533",
-    "osm_url": "https://www.openstreetmap.org/node/3370349533",
-    "name": "Süßling",
-    "category": "shoes",
-    "lat": 48.0801184,
-    "lon": 11.526127,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "no"
-  },
-  {
-    "poi_id": "node/3383823106",
-    "osm_url": "https://www.openstreetmap.org/node/3383823106",
-    "name": "Moderne Pfoten",
-    "category": "pet_grooming",
-    "lat": 48.1011576,
-    "lon": 11.5803148,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "limited"
-  },
-  {
-    "poi_id": "node/3651429073",
-    "osm_url": "https://www.openstreetmap.org/node/3651429073",
-    "name": "Marmaris",
-    "category": "restaurant",
-    "lat": 48.1379507,
-    "lon": 11.551461,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "limited"
-  },
-  {
-    "poi_id": "node/3682954250",
-    "osm_url": "https://www.openstreetmap.org/node/3682954250",
-    "name": "Kani Kids Parkstraße",
-    "category": "kindergarten",
-    "lat": 48.1367755,
-    "lon": 11.5438542,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "no"
-  },
-  {
-    "poi_id": "node/5153957377",
-    "osm_url": "https://www.openstreetmap.org/node/5153957377",
-    "name": "Thomas Lenz",
-    "category": "clothes",
-    "lat": 48.1517061,
-    "lon": 11.4196722,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "no"
-  },
-  {
-    "poi_id": "node/5826861106",
-    "osm_url": "https://www.openstreetmap.org/node/5826861106",
-    "name": "Café Exponat Deutsches Museum",
-    "category": "cafe",
-    "lat": 48.1304654,
-    "lon": 11.5836265,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "limited"
-  },
-  {
     "poi_id": "node/6225815986",
     "osm_url": "https://www.openstreetmap.org/node/6225815986",
     "name": "dm",
     "category": "chemist",
     "lat": 48.1458387,
     "lon": 11.5196544,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "yes"
-  },
-  {
-    "poi_id": "node/6502424957",
-    "osm_url": "https://www.openstreetmap.org/node/6502424957",
-    "name": "Am Rosenborgen",
-    "category": "florist",
-    "lat": 48.1930274,
-    "lon": 11.6180759,
     "target_source": "poi",
     "reason": "no_image_facing_target",
     "ground_truth_wheelchair": "yes"
@@ -330,39 +143,6 @@
     "ground_truth_wheelchair": "yes"
   },
   {
-    "poi_id": "node/9653456989",
-    "osm_url": "https://www.openstreetmap.org/node/9653456989",
-    "name": "Balanshop",
-    "category": "kiosk",
-    "lat": 48.1072664,
-    "lon": 11.6038774,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "yes"
-  },
-  {
-    "poi_id": "node/9819310731",
-    "osm_url": "https://www.openstreetmap.org/node/9819310731",
-    "name": "Fight Shop München",
-    "category": "sports",
-    "lat": 48.1224391,
-    "lon": 11.5483406,
-    "target_source": "entrance",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "limited"
-  },
-  {
-    "poi_id": "node/9834085714",
-    "osm_url": "https://www.openstreetmap.org/node/9834085714",
-    "name": "Sweet Monkeys'",
-    "category": "yes",
-    "lat": 48.1793369,
-    "lon": 11.4954925,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": "no"
-  },
-  {
     "poi_id": "node/10135549750",
     "osm_url": "https://www.openstreetmap.org/node/10135549750",
     "name": "La Vida",
@@ -372,17 +152,6 @@
     "target_source": "poi",
     "reason": "no_image_in_radius",
     "ground_truth_wheelchair": "limited"
-  },
-  {
-    "poi_id": "node/10991746328",
-    "osm_url": "https://www.openstreetmap.org/node/10991746328",
-    "name": "Unnamed",
-    "category": "toilets",
-    "lat": 48.1123258,
-    "lon": 11.5833537,
-    "target_source": "poi",
-    "reason": "no_image_in_radius",
-    "ground_truth_wheelchair": "yes"
   },
   {
     "poi_id": "node/11014604051",
@@ -427,28 +196,6 @@
     "target_source": "poi",
     "reason": "no_image_in_radius",
     "ground_truth_wheelchair": "yes"
-  },
-  {
-    "poi_id": "node/13507358049",
-    "osm_url": "https://www.openstreetmap.org/node/13507358049",
-    "name": "88 Almas",
-    "category": "kiosk",
-    "lat": 48.1647295,
-    "lon": 11.5868502,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "no"
-  },
-  {
-    "poi_id": "way/60911832",
-    "osm_url": "https://www.openstreetmap.org/way/60911832",
-    "name": "Sport Bittl",
-    "category": "clothes",
-    "lat": 48.1912736,
-    "lon": 11.4663493,
-    "target_source": "poi",
-    "reason": "no_image_facing_target",
-    "ground_truth_wheelchair": "limited"
   },
   {
     "poi_id": "way/62753178",

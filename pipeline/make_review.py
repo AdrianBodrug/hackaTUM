@@ -27,7 +27,14 @@ def main(argv: list[str]) -> int:
             continue
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         rated = any(e.get("ground_truth_wheelchair") for e in manifest)
-        write_review_files(d, manifest, review_title("rated" if rated else "unrated"))
+        providers = {c.get("provider", "mapillary") for e in manifest for c in e.get("candidates", [])}
+        if providers == {"google"}:
+            title = "Google Street View comparison set (not open data)"
+        else:
+            title = review_title("rated" if rated else "unrated")
+            if "google" in providers:
+                title += " (Google Street View first)"
+        write_review_files(d, manifest, title)
         print(f"{d / HTML_NAME}  ({len(manifest)} places)")
     return 0
 

@@ -90,5 +90,11 @@
     "http_timeout_s": 60.0,
     "max_retries": 6,
     "workers": 6
+  },
+  "google_street_view": {
+    "places_with_google_view": 109,
+    "places_gained": 23,
+    "candidate_order": "google first, then mapillary/panoramax/wikimedia",
+    "license": "Google Maps Platform terms: not open, never derive OSM data from provider=google"
   }
 }

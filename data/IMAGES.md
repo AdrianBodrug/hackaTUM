@@ -6,8 +6,8 @@ For the vision lane (`vision/`) and the UI (`ui/`), and for any agent working on
 
 | Folder | What it is | Places | Images | OSM rating included |
 |---|---|---|---|---|
-| `data/vlm_ready/` | Unrated Munich places (no `wheelchair=*` in OSM): a seeded random sample of 300, of which 157 have a usable photo | 157 | 416 | no, these are the places to rate |
-| `data/vlm_eval/` | Already-rated Munich places: 50 yes, 50 limited and 50 no sampled, of which 106 have a usable photo | 106 (33 yes / 36 limited / 37 no) | 290 | yes, `ground_truth_wheelchair` |
+| `data/vlm_ready/` | Unrated Munich places (no `wheelchair=*` in OSM): a seeded random sample of 300, of which 214 have a usable photo. For 167 of them the first photo is from Google. | 214 | 306 Google + 416 open | no, these are the places to rate |
+| `data/vlm_eval/` | Already-rated Munich places: 50 yes, 50 limited and 50 no sampled, of which 129 have a usable photo. For 109 of them the first photo is from Google. | 129 (38 yes / 45 limited / 46 no) | 197 Google + 290 open | yes, `ground_truth_wheelchair` |
 | `data/vlm_eval_google/` | Google Street View views of the `vlm_eval` places, for a quality comparison. **Street-side only**: Google's own car imagery 6–25 m from the entrance, mostly 2 views per place. | 87 (26 / 31 / 30) | 154 | yes |
 
 Each folder contains:
@@ -17,8 +17,20 @@ Each folder contains:
 | `vlm_input_manifest.json` | **the input**: a JSON list, one entry per place |
 | `images/` | the pictures. Paths in the manifest are **relative to the manifest file**. |
 | `review.html`, `review.csv` | for people: open `review.html` in a browser to page through every place |
+| `review_google.html` | the same, showing only the Google Street View photos (in `vlm_ready` and `vlm_eval`) |
 | `pois_without_imagery.json` | places with no usable photo, i.e. volunteer missions (not in the Google folder) |
 | `run_summary.json` | counts per filter stage, plus the config used (not in the Google folder) |
+
+## Google Street View comes first
+
+In `data/vlm_ready/` and `data/vlm_eval/`, every place for which Google has a street-side view now lists **up to 2 Google views first** in `candidates`. They were added with `pipeline/add_google_views.py`. The Mapillary, Panoramax and Wikimedia photos stay behind them as fallback.
+
+- `vision/triage.py --first-only` therefore judges the Google view whenever there is one.
+- Places that had no open photo but have Google coverage were moved from `pois_without_imagery.json` into the manifest.
+- To run on open photos only, skip candidates with `provider == "google"`.
+- `data/vlm_eval_google/` stays as a Google-only comparison set.
+
+**Never send a rating that is based on a `provider: "google"` picture to OpenStreetMap or Wheelmap** (see Licences below). Keep `provider` with every AI answer, so it is always known which picture a rating came from.
 
 ## Manifest format
 
@@ -88,7 +100,7 @@ Rule of thumb for any consumer: **crop towards the target only when `camera_head
 | Wikimedia Commons | CC0 / PD / CC BY / CC BY-SA (per image) | yes, with attribution |
 | **Google Street View** | Google Maps Platform terms, **not open** | **No.** For internal comparison only. Do not redistribute the images (this repository is private), do not publish them, and do not write any rating derived from them to OSM. |
 
-Keep `vlm_eval_google` results separate from the open-data results, e.g. `data/vision/google.json`, and label them as Google-based in any report or slide.
+Label Google-based results as such in any report or slide. In the mixed datasets, the `provider` of the judged picture decides: a rating from a `google` picture is for internal comparison or review only; a rating from a Mapillary, Panoramax or Wikimedia picture may go to OSM after human review.
 
 ## Running the VLM on them
 
@@ -108,7 +120,8 @@ You need a Mapillary token in `pipeline/.env`. Panoramax and Commons need none. 
 ```bash
 python pipeline/fetch_and_filter_pois.py --from-geojson data/osm/unrated.geojson --limit 300            # → data/vlm_ready
 python pipeline/fetch_and_filter_pois.py --rated --from-geojson data/osm/rated.geojson --limit 150     # → data/vlm_eval
-python pipeline/google_streetview_test.py                     # all vlm_eval places, 2 views each; needs GOOGLE_MAPS_API_KEY in pipeline/.env
+python pipeline/add_google_views.py data/vlm_ready data/vlm_eval   # Google views first; needs GOOGLE_MAPS_API_KEY in pipeline/.env
+python pipeline/google_streetview_test.py                         # Google-only comparison set data/vlm_eval_google
 ```
 
 Imagery © Mapillary, Panoramax and Wikimedia Commons contributors (per image in the manifest); Google Street View © Google. Map data © OpenStreetMap contributors (ODbL).
