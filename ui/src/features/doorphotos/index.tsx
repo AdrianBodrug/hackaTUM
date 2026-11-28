@@ -3,11 +3,12 @@ import { FEATURES } from '../../config/features';
 import type { Extension, ExtensionPanelProps } from '../registry';
 
 /**
- * The positive control: entrance photos taken in front of the door (Wikimedia Commons), judged by
- * the same model with the same prompt as the street photos. It shows what the AI can do once a
+ * The positive control: entrance photos taken in front of the door (Wikimedia Commons), judged with
+ * the same prompt as the street photos. It shows what the AI can do once a
  * volunteer supplies the photo that "Needs a photo" asks for. Real AI answers, not mock data.
  */
 function DoorPhotosPanel({ pois }: ExtensionPanelProps) {
+  const models = [...new Set(pois.map((p) => p.ai?.model).filter(Boolean))].join(', ');
   const judged = pois.filter((p) => p.ai && p.ai.rating !== 'unclear');
   const withReference = judged.filter((p) => p.ground_truth_wheelchair !== null);
   const right = withReference.filter((p) => p.ai?.rating === p.ground_truth_wheelchair).length;
@@ -17,8 +18,8 @@ function DoorPhotosPanel({ pois }: ExtensionPanelProps) {
     <section className="door-photos" aria-labelledby="door-photos-heading">
       <h2 id="door-photos-heading">Photos taken at the door</h2>
       <p className="small">
-        {pois.length} entrance photos from Wikimedia Commons, taken in front of the door. Same model and same
-        questions as for the street photos. These are real AI answers.
+        {pois.length} entrance photos from Wikimedia Commons, taken in front of the door. The same questions as for
+        the street photos, answered by {models || 'the AI'}. These are real AI answers.
       </p>
       <ul className="small">
         <li>

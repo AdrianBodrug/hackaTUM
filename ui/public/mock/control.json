@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-11-28T14:02:33Z",
+ "generated_at": "2026-11-28T17:07:01Z",
  "mock": false,
  "area": "Entrance photos taken at the door (control set)",
  "attribution": {
@@ -29,15 +29,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_01",
     "entrance_visible": true,
     "name_match": null,
     "step_count": "2+",
     "ramp_visible": false,
     "rating": "no",
-    "confidence": 0.98,
-    "reasoning": "Dark wooden double doors with glass panels, three stone steps leading up to them."
+    "confidence": 0.9,
+    "reasoning": "Three stone steps lead up to the double doors. Metal handrails on both sides. No ramp or lift visible."
    }
   },
   {
@@ -61,15 +61,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_02",
     "entrance_visible": true,
     "name_match": null,
-    "step_count": "1",
+    "step_count": "0",
     "ramp_visible": false,
-    "rating": "limited",
-    "confidence": 0.95,
-    "reasoning": "Doorway visible with one step up from pavement, illuminated interior, no ramp or lift."
+    "rating": "yes",
+    "confidence": 0.85,
+    "reasoning": "The entrance is open and the threshold appears level with the pavement, with no visible steps or ramp. No step seen; a human must confirm before it counts as accessible."
    }
   },
   {
@@ -93,15 +93,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_03",
     "entrance_visible": true,
     "name_match": null,
     "step_count": "1",
     "ramp_visible": false,
     "rating": "limited",
-    "confidence": 0.95,
-    "reasoning": "Red door with visible step up to threshold, no ramp or lift."
+    "confidence": 0.8,
+    "reasoning": "Red door with a small raised tiled threshold platform, no ramp or lift visible, doormat on top of the step."
    }
   },
   {
@@ -125,15 +125,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_04",
     "entrance_visible": true,
     "name_match": null,
     "step_count": "2+",
     "ramp_visible": false,
     "rating": "no",
-    "confidence": 0.95,
-    "reasoning": "Three concrete steps lead to double doors with painted glass panels."
+    "confidence": 0.9,
+    "reasoning": "Two or three concrete steps lead up to the double doors. No ramp or lift is visible."
    }
   },
   {
@@ -157,15 +157,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_05",
     "entrance_visible": true,
     "name_match": null,
     "step_count": "0",
     "ramp_visible": true,
     "rating": "yes",
-    "confidence": 0.98,
-    "reasoning": "Concrete ramp with metal handrails leads to glass door with house number 16. No step seen; a human must confirm before it counts as accessible."
+    "confidence": 0.9,
+    "reasoning": "Ramp with handrails leads to the door. Ground at threshold is level with ramp surface, no step visible. No step seen; a human must confirm before it counts as accessible."
    }
   },
   {
@@ -189,15 +189,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_06",
     "entrance_visible": true,
     "name_match": null,
     "step_count": "2+",
     "ramp_visible": false,
     "rating": "no",
-    "confidence": 0.95,
-    "reasoning": "Dark wooden door with decorative glass panels, brick steps leading up, no ramp visible."
+    "confidence": 0.9,
+    "reasoning": "Two distinct brick steps lead up to the dark wooden door of Weingartner. No ramp or lift is visible."
    }
   },
   {
@@ -221,15 +221,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_07",
     "entrance_visible": true,
     "name_match": null,
-    "step_count": "1",
+    "step_count": "0",
     "ramp_visible": false,
-    "rating": "limited",
-    "confidence": 0.95,
-    "reasoning": "Glass door with brown frame, one visible step, no ramp, door threshold visible."
+    "rating": "yes",
+    "confidence": 0.85,
+    "reasoning": "Paved path leads directly to glass door; threshold appears level with ground, no visible step or ramp. No step seen; a human must confirm before it counts as accessible."
    }
   },
   {
@@ -253,15 +253,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_08",
     "entrance_visible": true,
     "name_match": null,
     "step_count": "1",
     "ramp_visible": false,
     "rating": "limited",
-    "confidence": 0.95,
-    "reasoning": "Red door with glass panels, one low step, doormat, weathered frame."
+    "confidence": 0.85,
+    "reasoning": "Red door with a single raised concrete threshold/step at the entrance, no ramp or lift visible."
    }
   },
   {
@@ -285,15 +285,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_09",
     "entrance_visible": true,
     "name_match": null,
     "step_count": "2+",
     "ramp_visible": false,
     "rating": "no",
-    "confidence": 0.95,
-    "reasoning": "Staircase with multiple steps leading to revolving door entrance, no ramp visible."
+    "confidence": 0.9,
+    "reasoning": "Multiple stone steps lead up to the entrance platform. No ramp or lift visible. Railing on both sides of stairs."
    }
   },
   {
@@ -317,15 +317,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_10",
-    "entrance_visible": true,
+    "entrance_visible": false,
     "name_match": null,
-    "step_count": "0",
+    "step_count": "unclear",
     "ramp_visible": true,
-    "rating": "yes",
-    "confidence": 0.95,
-    "reasoning": "Curved ramp with handrails leads to entrance. No visible steps. Red pillars support covered porch. No step seen; a human must confirm before it counts as accessible."
+    "rating": "unclear",
+    "confidence": null,
+    "reasoning": "Ramp with handrails leads to entrance. Door threshold not visible due to distance and angle. Entrance not clearly visible: needs a volunteer visit."
    }
   },
   {
@@ -349,15 +349,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_11",
     "entrance_visible": true,
     "name_match": null,
     "step_count": "2+",
     "ramp_visible": false,
     "rating": "no",
-    "confidence": 0.95,
-    "reasoning": "Doorway with multiple tiled steps, each over 7cm high, leading to entrance under tree."
+    "confidence": 0.9,
+    "reasoning": "Two distinct steps lead up to the entrance platform. No ramp or lift is visible. The door is open and accessible from the top step."
    }
   },
   {
@@ -381,15 +381,15 @@
     }
    ],
    "ai": {
-    "model": "qwen3-vl:8b-instruct",
+    "model": "qwen3.8:27b",
     "image_id": "control_12",
-    "entrance_visible": true,
+    "entrance_visible": false,
     "name_match": null,
-    "step_count": "0",
+    "step_count": "unclear",
     "ramp_visible": true,
-    "rating": "yes",
-    "confidence": 0.98,
-    "reasoning": "A paved ramp with handrails leads up to the entrance door. No step seen; a human must confirm before it counts as accessible."
+    "rating": "unclear",
+    "confidence": null,
+    "reasoning": "A paved ramp with handrails leads up to the building entrance, providing a step-free path. Entrance not clearly visible: needs a volunteer visit."
    }
   }
  ]
