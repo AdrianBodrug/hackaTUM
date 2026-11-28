@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 OsmType = Literal["node", "way", "relation"]
 TargetSource = Literal["entrance", "poi"]
 AngleSource = Literal["computed_compass_angle", "compass_angle", "panorama"]
+ImageProvider = Literal["mapillary", "panoramax", "kartaview", "wikimedia"]
 
 MAPILLARY_LICENSE = "CC-BY-SA 4.0"
 OSM_ATTRIBUTION = "© OpenStreetMap contributors, ODbL 1.0"
@@ -45,7 +46,8 @@ class Poi(BaseModel):
 
 
 class MapillaryImage(BaseModel):
-    """A raw Mapillary image record, normalised."""
+    """A street-level image record, normalised. Despite the historical name, it is used for every
+    provider (see ``provider``); ``thumb_1024_url`` is simply the URL we download (size per IMAGE_SIZE)."""
 
     image_id: str
     lat: float
@@ -59,6 +61,16 @@ class MapillaryImage(BaseModel):
     creator_username: str | None = None
     quality_score: float | None = None
     used_computed_geometry: bool = True
+    provider: ImageProvider = "mapillary"
+    full_url: str | None = None  # full-resolution source (used for 360° crops)
+    page_url: str | None = None  # viewer link for attribution; None = derive from provider + id
+    license: str | None = None  # None = provider default
+
+    @property
+    def viewer_url(self) -> str:
+        if self.page_url:
+            return self.page_url
+        return f"https://www.mapillary.com/app/?pKey={self.image_id}"
 
 
 class ScoredImage(BaseModel):
@@ -67,8 +79,9 @@ class ScoredImage(BaseModel):
     image: MapillaryImage
     distance_meters: float
     target_bearing_degrees: float
-    angle_diff_degrees: float
+    angle_diff_degrees: float | None  # None = no camera heading (Wikimedia Commons)
     score: float = 0.0
+    crop_panorama: bool = False  # a 360° image that will be delivered as a perspective crop
 
 
 class Candidate(BaseModel):
@@ -77,18 +90,26 @@ class Candidate(BaseModel):
     image_id: str
     local_image_path: str | None  # relative to the manifest file; None in --dry-run
     distance_meters: float
-    angle_diff_degrees: float
+    angle_diff_degrees: float | None  # None = provider gives no camera heading (Wikimedia Commons)
     target_bearing_degrees: float  # useful to crop a panorama towards the door
     camera_heading_degrees: float | None
     angle_source: AngleSource | None
     captured_at: datetime | None
+    # True only if the delivered file is still an equirectangular panorama. Panoramas cropped by the
+    # pipeline are delivered as flat images: is_pano=False, source_is_pano=True, pano_crop set, and
+    # camera_heading_degrees=None (the crop is already centred on the target).
     is_pano: bool
+    source_is_pano: bool = False
+    pano_crop: dict | None = None  # {"yaw_deg", "pitch_deg", "fov_deg"} relative to the panorama centre
     score: float
     sequence_id: str | None
+    # Viewer link for the photo. Kept under this name for the UI/VLM contract; for Panoramax
+    # images it points to the Panoramax viewer (see ``provider``).
     mapillary_url: str
     creator_username: str | None
     license: str = MAPILLARY_LICENSE
     quality_score: float | None = None
+    provider: ImageProvider = "mapillary"
 
 
 class ManifestEntry(BaseModel):

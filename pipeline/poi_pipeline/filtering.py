@@ -22,19 +22,26 @@ def filter_images(
     The heading test: compute the forward azimuth from the *camera* to the *target* and compare it
     with the direction the camera was pointing (``computed_compass_angle``). Images whose shortest
     angular difference exceeds ``MAX_ANGLE_DIFF_DEGREES`` are dropped.
+
+    * Radius: ``SEARCH_RADIUS_METERS``, or ``CIVIC_SEARCH_RADIUS_METERS`` for civic categories.
+    * 360° panoramas always contain the target, but need a heading so the crop can be aimed.
+    * Wikimedia Commons photos have no heading; the client already matched them to the place by
+      name, so they use their own distance limit and skip the heading test.
     """
     now = now or datetime.now(timezone.utc)
     stats = FunnelStats(images_returned_by_api=len(images))
     kept: list[ScoredImage] = []
     any_in_radius = False
+    radius = settings.radius_for(poi.category)
 
     for img in images:
         d = haversine_m(img.lat, img.lon, poi.target_lat, poi.target_lon)
-        if d > settings.search_radius_meters:
+        named = img.provider == "wikimedia"
+        if d > (settings.wikimedia_max_distance_m if named else radius):
             stats.images_dropped_distance += 1
             continue
         any_in_radius = True
-        if d < settings.min_distance_meters:
+        if d < settings.min_distance_meters and not named:
             stats.images_dropped_too_close += 1
             continue
         if not img.thumb_1024_url:
@@ -55,8 +62,15 @@ def filter_images(
         heading_ok = img.compass_angle is not None and (
             img.angle_source == "computed_compass_angle" or settings.allow_raw_compass_fallback
         )
-        if img.is_pano:
-            # A 360° image always contains the target; keep the bearing so a crop can be taken later.
+        diff: float | None
+        if named:
+            diff = None  # matched by name; Commons has no camera heading
+        elif img.is_pano:
+            # A 360° image always contains the target. Cropping needs the heading to aim the crop;
+            # without cropping the raw panorama is delivered and the VLM gets the whole sphere.
+            if settings.crop_panoramas and not heading_ok:
+                stats.images_dropped_no_heading += 1
+                continue
             diff = angle_diff_deg(target_bearing, img.compass_angle) if heading_ok else 0.0
         else:
             if not heading_ok:
@@ -72,7 +86,8 @@ def filter_images(
                 image=img,
                 distance_meters=round(d, 2),
                 target_bearing_degrees=round(target_bearing, 2),
-                angle_diff_degrees=round(diff, 2),
+                angle_diff_degrees=round(diff, 2) if diff is not None else None,
+                crop_panorama=img.is_pano and settings.crop_panoramas,
             )
         )
 
@@ -87,12 +102,19 @@ def filter_images(
 def score_image(s: ScoredImage, settings: Settings, now: datetime) -> float:
     """Combined score in [0, 1]: well-aimed, close and recent images score high.
 
-    * angle:    1 at dead-centre, 0 at the edge of the allowed cone (panoramas count as 1)
-    * distance: 1 at the target, 0 at ``SEARCH_RADIUS_METERS``
+    * angle:    1 at dead-centre, 0 at the edge of the allowed cone (panoramas count as 1,
+                photos without heading as 0.5)
+    * distance: 1 at the target, 0 at the place's search radius (Commons: its own distance limit)
     * recency:  exponential decay with ``RECENCY_HALF_LIFE_YEARS`` (unknown date → 0)
     """
-    angle_term = 1.0 if s.image.is_pano else max(0.0, 1 - s.angle_diff_degrees / settings.max_angle_diff_degrees)
-    dist_term = max(0.0, 1 - s.distance_meters / settings.search_radius_meters)
+    if s.image.is_pano:
+        angle_term = 1.0
+    elif s.angle_diff_degrees is None:
+        angle_term = 0.5
+    else:
+        angle_term = max(0.0, 1 - s.angle_diff_degrees / settings.max_angle_diff_degrees)
+    max_d = settings.wikimedia_max_distance_m if s.image.provider == "wikimedia" else settings.max_radius
+    dist_term = max(0.0, 1 - s.distance_meters / max_d)
     if s.image.captured_at is None:
         recency_term = 0.0
     else:

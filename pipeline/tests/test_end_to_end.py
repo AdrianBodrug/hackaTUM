@@ -21,6 +21,21 @@ OVERPASS_POIS = {"elements": [
 ]}
 
 
+def _pano_jpeg() -> bytes:
+    import io
+
+    import numpy as np
+    from PIL import Image
+    arr = np.zeros((1024, 2048, 3), np.uint8)
+    arr[:, 1014:1034, 0] = 255  # red stripe at the panorama centre (= camera heading)
+    buf = io.BytesIO()
+    Image.fromarray(arr).save(buf, "JPEG")
+    return buf.getvalue()
+
+
+PANO_JPEG = _pano_jpeg()
+
+
 def raw_img(i, dy, heading, seq, pano=False):
     return {"id": str(i), "computed_geometry": {"type": "Point", "coordinates": [LON, LAT + dy * M_LAT]},
             "computed_compass_angle": heading, "captured_at": 1_750_000_000_000,
@@ -64,7 +79,12 @@ class FakeSession:
                 raw_img(13, -8, 180, "C"),   # facing away
                 raw_img(14, -8, 0, "D", pano=True),
             ]})
+        if "panoramax" in url:
+            self.calls["panoramax"] = self.calls.get("panoramax", 0) + 1
+            return FakeResp(payload={"features": [], "links": []})
         self.calls["cdn"] += 1
+        if url.endswith("/14.jpg"):  # the 360° image: serve a real equirectangular JPEG
+            return FakeResp(content=PANO_JPEG)
         return FakeResp()
 
 
@@ -72,7 +92,8 @@ def test_full_run(tmp_path, monkeypatch):
     fake = FakeSession()
     monkeypatch.setattr(pl, "build_session", lambda *a, **k: fake)
     s = Settings(_env_file=None, mapillary_access_token="MLY|test", output_dir=tmp_path / "out",
-                 cache_dir=tmp_path / "cache", max_images_per_poi=2, max_image_age_years=0, workers=2)
+                 cache_dir=tmp_path / "cache", max_images_per_poi=2, max_image_age_years=0, workers=2,
+                 image_size="1024", include_panoramas=False, image_providers="mapillary,panoramax")
 
     summary = pl.run(s)
     manifest = json.loads((tmp_path / "out" / pl.MANIFEST_NAME).read_text(encoding="utf-8"))
@@ -110,5 +131,26 @@ def test_bad_fields_fall_back_to_core(tmp_path):
                 return FakeResp(status=400)
             return FakeResp(payload={"data": [raw_img(1, -5, 0, "A")]})
 
-    client = MapillaryClient("MLY|x", Session400(), pl.JsonCache(tmp_path), 10)
+    client = MapillaryClient("MLY|x", Session400(), pl.JsonCache(tmp_path), 10, image_size="2048")
     assert len(client.images_near(LAT, LON, 25)) == 1
+
+
+def test_panorama_is_delivered_as_aimed_crop(tmp_path, monkeypatch):
+    from PIL import Image
+
+    fake = FakeSession()
+    monkeypatch.setattr(pl, "build_session", lambda *a, **k: fake)
+    s = Settings(_env_file=None, mapillary_access_token="MLY|test", output_dir=tmp_path / "out",
+                 cache_dir=tmp_path / "cache", max_images_per_poi=2, max_image_age_years=0, workers=2,
+                 image_size="1024", image_providers="mapillary")
+    pl.run(s)
+    entry = json.loads((tmp_path / "out" / pl.MANIFEST_NAME).read_text(encoding="utf-8"))[0]
+    by_id = {c["image_id"]: c for c in entry["candidates"]}
+    assert set(by_id) == {"14", "10"}  # the panorama is no longer discarded (ties with #10 on score)
+    pano = by_id["14"]
+    assert (pano["is_pano"], pano["source_is_pano"], pano["camera_heading_degrees"]) == (False, True, None)
+    assert abs(pano["pano_crop"]["yaw_deg"]) < 1 and pano["pano_crop"]["fov_deg"] == 70
+    crop = Image.open(tmp_path / "out" / pano["local_image_path"])
+    assert crop.size == (1024, 1024)
+    red_cols = [x for x in range(1024) if crop.getpixel((x, 400))[0] > 128]
+    assert red_cols and abs(sum(red_cols) / len(red_cols) - 512) < 20  # target straight ahead

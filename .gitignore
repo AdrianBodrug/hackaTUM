@@ -5,6 +5,7 @@ mly_tile_cache/
 data/cache/
 data/vlm_ready/
 data/vlm_eval/
+data/scanner/
 
 # secrets
 .env
