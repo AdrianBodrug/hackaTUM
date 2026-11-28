@@ -1,0 +1,423 @@
+<title>Review UI Variations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@700;900&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: a quiet gallery frame. One mockup at a time on a fixed 1200x720 artboard that scales to the
+   page width; a row of ten tabs above it, the idea and trade-offs below it. */
+:root {
+  --bg: #f3f4f6; --surface: #ffffff; --fg: #15181d; --muted: #566070; --line: #d5d9e0;
+  --accent: #0b57d0; --accent-fg: #ffffff; --good: #1a7f37; --risk: #a8480a;
+  --display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111418; --surface: #1b1f26; --fg: #eef1f5; --muted: #a3adbb; --line: #333a45;
+  --accent: #8ab4ff; --accent-fg: #0b1d3d; --good: #6fd08a; --risk: #f0a56b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111418; --surface: #1b1f26; --fg: #eef1f5; --muted: #a3adbb; --line: #333a45;
+  --accent: #8ab4ff; --accent-fg: #0b1d3d; --good: #6fd08a; --risk: #f0a56b; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--body); }
+.page { max-width: 1280px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 18px; }
+.page h1 { margin: 0; font: 700 clamp(1.5rem, 3vw, 2rem)/1.15 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.lede { margin: 6px 0 0; max-width: 68ch; color: var(--muted); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  color: var(--fg); font: 600 0.875rem var(--body); cursor: pointer; }
+.tabs button span { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.tabs button[aria-selected="true"] span { color: inherit; opacity: 0.75; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.frame { width: 100%; max-width: 100%; aspect-ratio: 1200 / 720; position: relative; overflow: hidden; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 30px rgb(0 0 0 / 0.12); }
+.board { position: absolute; top: 0; left: 0; width: 1200px; height: 720px; transform-origin: 0 0; overflow: hidden; }
+.note { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 28px; }
+.note > div { min-width: 0; }
+.note h2 { margin: 0 0 4px; font: 700 1.25rem/1.2 var(--display); letter-spacing: -0.01em; }
+.note h3 { margin: 0 0 4px; font: 600 0.75rem var(--body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.note h3.good { color: var(--good); } .note h3.risk { color: var(--risk); }
+.note p { margin: 0; }
+.nav { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 0.875rem; flex-wrap: wrap; }
+.nav button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: 600 0.875rem var(--body); cursor: pointer; }
+
+/* ---------- shared inside mockups ---------- */
+.board, .board * { box-sizing: border-box; }
+.board > div { position: relative; width: 1200px; height: 720px; overflow: hidden; }
+.board h4, .board p, .board ul, .board dl, .board dd { margin: 0; padding: 0; }
+.board ul { list-style: none; }
+.board svg { display: block; }
+.row { display: flex; align-items: center; gap: 8px; }
+.fake-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.k { display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; font: 700 11px/16px 'JetBrains Mono', ui-monospace, monospace; text-align: center; opacity: 0.8; }
+
+/* 1 Glass */
+.m1 { font-family: -apple-system, system-ui, 'Inter', sans-serif; color: #1d1d1f; background: #fff; }
+.m1 .top { height: 64px; display: flex; align-items: center; gap: 28px; padding: 0 20px; border-bottom: 1px solid #e3e3e6; }
+.m1 .top b { font-size: 20px; letter-spacing: -0.02em; margin-right: auto; }
+.m1 .stat { font-size: 11px; color: #5b6470; line-height: 1.2; } .m1 .stat i { display: block; font-weight: 700; font-size: 18px; line-height: 1.1; color: #1d1d1f; font-style: normal; }
+.m1 .cta { background: #0b57d0; color: #fff; padding: 9px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; }
+.m1 .mapwrap { position: absolute; inset: 64px 0 0 0; }
+.m1 .panel { position: absolute; left: 12px; top: 76px; bottom: 12px; width: 372px; border-radius: 18px; background: rgb(255 255 255 / 0.88);
+  backdrop-filter: blur(24px); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 12px 40px rgb(0 0 0 / 0.22); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.m1 .panel h4 { font-size: 22px; letter-spacing: -0.02em; } .m1 .sub { color: #5b6470; font-size: 13px; }
+.m1 .ph { border-radius: 12px; overflow: hidden; }
+.m1 dl { display: grid; grid-template-columns: auto 1fr; font-size: 13px; } .m1 dt, .m1 dd { padding: 4px 0; border-top: 1px solid #e6e6e9; } .m1 dt { color: #5b6470; padding-right: 18px; } .m1 dd { font-weight: 600; }
+.m1 .quote { background: #f0f0f2; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+.m1 .acts { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.m1 .acts .fake-btn { border: 1px solid #8a9099; border-radius: 10px; padding: 8px 4px; font: 600 12px inherit; background: #fff; }
+.m1 .acts .primary { grid-column: 1 / -1; background: #0b57d0; border-color: #0b57d0; color: #fff; font-size: 14px; padding: 10px; }
+
+/* 2 Swipe */
+.m2 { font-family: 'Inter', system-ui, sans-serif; background: #eaf1ee; color: #17302a; display: grid; grid-template-columns: 300px 1fr 320px; gap: 24px; padding: 28px; }
+.m2 .side h4 { font: 700 26px/1.1 'Space Grotesk', sans-serif; letter-spacing: -0.02em; } .m2 .side p { color: #48615a; font-size: 14px; margin-top: 8px; }
+.m2 .ring { margin-top: 28px; display: flex; gap: 16px; align-items: center; } .m2 .ring b { font: 700 34px/1 'Space Grotesk', sans-serif; display: block; }
+.m2 .streak { margin-top: 20px; padding: 12px 14px; background: #fff; border-radius: 14px; font-size: 14px; }
+.m2 .stack { position: relative; }
+.m2 .card { position: absolute; left: 50%; top: 4px; width: 400px; height: 560px; margin-left: -200px; background: #fff; border-radius: 28px; box-shadow: 0 18px 50px rgb(23 48 42 / 0.22); overflow: hidden; }
+.m2 .card.b1 { transform: translate(14px, 14px) rotate(3deg); background: #f6faf8; } .m2 .card.b2 { transform: translate(28px, 26px) rotate(6deg); background: #edf4f1; }
+.m2 .card .body { padding: 16px 20px; } .m2 .card h4 { font: 700 24px/1.15 'Space Grotesk', sans-serif; }
+.m2 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #fdecec; color: #8f1d1d; font: 600 13px inherit; margin-top: 8px; }
+.m2 .why { margin-top: 10px; font-size: 14px; color: #33463f; }
+.m2 .btns { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 22px; align-items: flex-end; }
+.m2 .round { width: 78px; height: 78px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgb(23 48 42 / 0.18); font-weight: 600; font-size: 10.5px; gap: 2px; }
+.m2 .round.big { width: 96px; height: 96px; }
+.m2 .mini { border-radius: 20px; overflow: hidden; box-shadow: 0 6px 18px rgb(23 48 42 / 0.12); }
+.m2 .hint { margin-top: 16px; font-size: 13px; color: #48615a; line-height: 2; }
+
+/* 3 Terminal */
+.m3 { background: #07110b; color: #7dffa1; font: 13px/1.55 'JetBrains Mono', ui-monospace, Menlo, monospace; padding: 14px 18px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }
+.m3 .hd { display: flex; justify-content: space-between; border-bottom: 1px dashed #2c7a45; padding-bottom: 6px; color: #b6ffca; }
+.m3 .cols { display: grid; grid-template-columns: 560px 1fr; gap: 18px; min-height: 0; }
+.m3 pre { margin: 0; font: inherit; white-space: pre; } .m3 .dim { color: #3f9a5c; } .m3 .hot { background: #7dffa1; color: #07110b; } .m3 .warn { color: #ffd166; } .m3 .bad { color: #ff7b7b; }
+.m3 .shot { position: relative; width: 280px; height: 180px; border: 1px solid #2c7a45; overflow: hidden; }
+.m3 .shot::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgb(7 17 11 / 0.55) 0 2px, transparent 2px 4px); }
+.m3 .ft { border-top: 1px dashed #2c7a45; padding-top: 8px; color: #b6ffca; }
+
+/* 4 Gazette */
+.m4 { background: #fbfbf8; color: #111; font: 15px/1.5 Georgia, 'Times New Roman', serif; padding: 22px 44px; }
+.m4 .mast { text-align: center; border-bottom: 4px double #111; padding-bottom: 8px; } .m4 .mast b { font: 900 44px/1 'Playfair Display', Georgia, serif; letter-spacing: -0.01em; }
+.m4 .dateline { display: flex; justify-content: space-between; font: 11px/1 'Inter', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 0; border-bottom: 1px solid #111; }
+.m4 .grid { display: grid; grid-template-columns: 1.55fr 1fr 0.9fr; gap: 26px; margin-top: 16px; }
+.m4 h4 { font: 900 34px/1.05 'Playfair Display', Georgia, serif; letter-spacing: -0.01em; } .m4 .deck { font-style: italic; margin: 8px 0 12px; font-size: 17px; }
+.m4 .cap { font: 11px/1.4 'Inter', sans-serif; color: #444; margin-top: 4px; }
+.m4 .col + .col { border-left: 1px solid #111; padding-left: 26px; }
+.m4 .kicker { font: 700 11px/1 'Inter', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #1b4fae; margin-bottom: 8px; }
+.m4 .drop::first-letter { float: left; font: 900 54px/0.85 'Playfair Display', Georgia, serif; padding: 4px 8px 0 0; }
+.m4 .ballot { border: 2px solid #111; padding: 10px 12px; margin-top: 8px; display: flex; align-items: center; gap: 10px; font: 600 14px 'Inter', sans-serif; }
+.m4 .ballot.on { background: #111; color: #fff; }
+.m4 .num { display: flex; justify-content: space-between; border-bottom: 1px dotted #111; padding: 5px 0; } .m4 .num b { font: 900 20px 'Playfair Display', serif; }
+
+/* 5 Brutal */
+.m5 { background: #ffe14d; color: #000; font: 600 14px/1.35 'Inter', system-ui, sans-serif; padding: 20px; display: grid; grid-template-columns: 1fr 420px; grid-template-rows: auto 1fr; gap: 18px; }
+.m5 .box { background: #fff; border: 4px solid #000; box-shadow: 8px 8px 0 #000; }
+.m5 .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 10px 16px; }
+.m5 .bar b { font: 400 28px/1 'Archivo Black', Impact, sans-serif; text-transform: uppercase; margin-right: auto; }
+.m5 .tagx { border: 3px solid #000; padding: 4px 10px; background: #b8f2ff; } .m5 .tagx i { font: 400 20px 'Archivo Black', sans-serif; font-style: normal; margin-right: 4px; }
+.m5 .mapb { overflow: hidden; position: relative; }
+.m5 .det { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.m5 .det h4 { font: 400 30px/1 'Archivo Black', Impact, sans-serif; text-transform: uppercase; }
+.m5 .verdict { background: #ff5d5d; border: 4px solid #000; padding: 8px 12px; font: 400 18px 'Archivo Black', sans-serif; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+.m5 .big { border: 4px solid #000; box-shadow: 5px 5px 0 #000; padding: 12px; font: 400 16px 'Archivo Black', sans-serif; text-transform: uppercase; text-align: center; }
+.m5 .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: auto; }
+
+/* 6 U-Bahn */
+.m6 { background: #fff; color: #10233f; font: 14px/1.4 'Inter', system-ui, sans-serif; }
+.m6 .sign { height: 60px; background: #0a3a8c; color: #fff; display: flex; align-items: center; gap: 16px; padding: 0 24px; }
+.m6 .sign .line { width: 40px; height: 40px; background: #fff; color: #0a3a8c; display: flex; align-items: center; justify-content: center; font: 700 20px 'Space Grotesk', sans-serif; border-radius: 6px; }
+.m6 .sign b { font: 700 22px 'Space Grotesk', sans-serif; margin-right: auto; }
+.m6 .net { position: absolute; left: 0; right: 0; top: 60px; height: 330px; }
+.m6 .call { position: absolute; left: 150px; top: 396px; width: 900px; height: 300px; border: 3px solid #10233f; border-radius: 14px; display: grid; grid-template-columns: 360px 1fr; overflow: hidden; background: #fff; }
+.m6 .call .info { padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+.m6 .call h4 { font: 700 26px/1.1 'Space Grotesk', sans-serif; }
+.m6 .plat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: auto; }
+.m6 .plat div { border: 2px solid #10233f; border-radius: 8px; padding: 8px 4px; text-align: center; font-weight: 700; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.m6 .plat .go { background: #10233f; color: #fff; }
+
+/* 7 Arcade */
+.m7 { background: #1a1036; color: #fff; font: 400 13px/1.5 'Silkscreen', 'JetBrains Mono', monospace; padding: 18px 22px; display: grid; grid-template-columns: 250px 1fr 250px; grid-template-rows: auto 1fr; gap: 16px; }
+.m7 .hud { grid-column: 1 / -1; display: flex; align-items: center; gap: 22px; }
+.m7 .hud b { color: #ffd23f; font-size: 18px; } .m7 .xp { flex: 1; height: 18px; border: 3px solid #fff; background: #000; } .m7 .xp i { display: block; height: 100%; width: 62%; background: repeating-linear-gradient(90deg, #3ef2a0 0 10px, #26c47e 10px 20px); }
+.m7 .px { border: 4px solid #fff; background: #241650; box-shadow: 0 0 0 4px #000, 6px 6px 0 4px #ff3d81; padding: 12px; }
+.m7 .boss { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.m7 .boss h4 { font-size: 22px; color: #ffd23f; font-weight: 700; }
+.m7 .abxy { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; margin-top: auto; }
+.m7 .abxy div { text-align: center; font-size: 11px; } .m7 .abxy i { display: flex; width: 54px; height: 54px; margin: 0 auto 4px; border-radius: 50%; border: 4px solid #000; align-items: center; justify-content: center; font: 700 20px 'Silkscreen', monospace; font-style: normal; color: #000; box-shadow: inset -4px -4px 0 rgb(0 0 0 / 0.25); }
+.m7 li { padding: 3px 0; display: flex; justify-content: space-between; } .m7 .sm { color: #b9a8ff; font-size: 11px; }
+
+/* 8 Darkroom */
+.m8 { background: #000; color: #fff; font: 14px/1.4 'Inter', system-ui, sans-serif; }
+.m8 .full { position: absolute; inset: 0; }
+.m8 .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0.7) 0, transparent 22%, transparent 62%, rgb(0 0 0 / 0.85) 100%); }
+.m8 .title { position: absolute; left: 28px; top: 22px; } .m8 .title h4 { font: 700 30px/1.1 'Space Grotesk', sans-serif; letter-spacing: -0.02em; } .m8 .title p { opacity: 0.8; }
+.m8 .count { position: absolute; right: 28px; top: 26px; font: 600 13px inherit; background: rgb(0 0 0 / 0.55); padding: 6px 12px; border-radius: 999px; }
+.m8 .tagb { position: absolute; border: 3px solid #ffe14d; border-radius: 4px; } .m8 .tagb.below span { top: auto; bottom: -27px; }
+.m8 .tagb span { position: absolute; left: -3px; top: -27px; background: #ffe14d; color: #000; font: 700 12px/24px inherit; padding: 0 8px; white-space: nowrap; }
+.m8 .verd { position: absolute; left: 28px; right: 28px; bottom: 22px; display: flex; align-items: flex-end; gap: 14px; }
+.m8 .say { flex: 1; } .m8 .say b { font: 700 20px 'Space Grotesk', sans-serif; display: flex; align-items: center; gap: 8px; } .m8 .say p { opacity: 0.85; margin-top: 4px; max-width: 520px; }
+.m8 .pill { padding: 12px 18px; border-radius: 999px; background: rgb(255 255 255 / 0.16); backdrop-filter: blur(12px); border: 1px solid rgb(255 255 255 / 0.5); font-weight: 600; }
+.m8 .pill.go { background: #fff; color: #000; }
+.m8 .mini { position: absolute; right: 28px; top: 74px; width: 170px; height: 170px; border-radius: 50%; overflow: hidden; border: 3px solid #fff; }
+.m8 .strip { position: absolute; left: 28px; top: 96px; display: flex; flex-direction: column; gap: 8px; } .m8 .strip div { width: 84px; height: 56px; border: 2px solid rgb(255 255 255 / 0.5); overflow: hidden; border-radius: 6px; } .m8 .strip .on { border-color: #ffe14d; }
+
+/* 9 Mission Control */
+.m9 { background: #0c1424; color: #dbe6ff; font: 12px/1.4 'Inter', system-ui, sans-serif; padding: 14px; display: grid; grid-template-columns: 300px 1fr 330px; grid-template-rows: auto 1fr 1fr; gap: 12px; }
+.m9 .t { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; } .m9 .t b { font: 700 18px 'Space Grotesk', sans-serif; margin-right: auto; letter-spacing: 0.02em; }
+.m9 .live { color: #5ee6a8; } .m9 .card { background: #131e36; border: 1px solid #24365f; border-radius: 8px; padding: 12px; min-height: 0; overflow: hidden; }
+.m9 h4 { font: 600 10px 'Inter', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #8aa0d0; margin-bottom: 8px; }
+.m9 .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .m9 .kpis b { font: 700 26px/1 'Space Grotesk', sans-serif; display: block; color: #fff; font-variant-numeric: tabular-nums; }
+.m9 table { width: 100%; border-collapse: collapse; font: inherit; color: inherit; font-variant-numeric: tabular-nums; } .m9 td, .m9 th { padding: 4px 6px; text-align: left; border-bottom: 1px solid #24365f; } .m9 th { color: #8aa0d0; font-weight: 600; }
+.m9 tr.sel td { background: #1d3160; color: #fff; }
+.m9 .cm { display: grid; grid-template-columns: 54px repeat(3, 1fr); gap: 3px; text-align: center; font-variant-numeric: tabular-nums; } .m9 .cm div { padding: 7px 0; border-radius: 4px; } .m9 .cm .h { color: #8aa0d0; font-size: 10px; }
+.m9 .mapc { grid-row: 2 / 4; grid-column: 2; padding: 0; position: relative; }
+.m9 .ins { position: absolute; left: 12px; bottom: 12px; right: 12px; background: rgb(12 20 36 / 0.92); border: 1px solid #3b5596; border-radius: 8px; padding: 10px 12px; display: flex; gap: 12px; align-items: center; }
+.m9 .ins .b { border: 1px solid #5d79bd; border-radius: 6px; padding: 6px 10px; font-weight: 600; white-space: nowrap; } .m9 .ins .b.go { background: #5ee6a8; color: #0c1424; border-color: #5ee6a8; }
+
+/* 10 Conversation */
+.m10 { background: #f4f1fb; color: #1f1a33; font: 14px/1.45 'Inter', system-ui, sans-serif; display: grid; grid-template-columns: 290px 1fr 300px; }
+.m10 .list { background: #fff; border-right: 1px solid #ddd6f0; padding: 16px 0; } .m10 .list h4 { font: 700 18px 'Space Grotesk', sans-serif; padding: 0 18px 10px; }
+.m10 .list li { display: flex; gap: 10px; align-items: center; padding: 9px 18px; } .m10 .list li.on { background: #ece6fb; } .m10 .list small { display: block; color: #6a6285; }
+.m10 .chat { padding: 20px 28px; display: flex; flex-direction: column; gap: 12px; }
+.m10 .who { font: 600 11px 'Inter', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #6a6285; }
+.m10 .ai { align-self: flex-start; max-width: 430px; background: #fff; border-radius: 4px 18px 18px 18px; padding: 12px 14px; box-shadow: 0 2px 8px rgb(31 26 51 / 0.08); }
+.m10 .me { align-self: flex-end; background: #4b2fc9; color: #fff; border-radius: 18px 4px 18px 18px; padding: 10px 14px; }
+.m10 .chips { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; } .m10 .chips div { border: 2px solid #4b2fc9; color: #33208f; background: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.m10 .chips .go { background: #4b2fc9; color: #fff; }
+.m10 .ctx { padding: 16px; display: flex; flex-direction: column; gap: 12px; border-left: 1px solid #ddd6f0; background: #fff; } .m10 .ctx h4 { font: 600 11px 'Inter', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #6a6285; }
+.m10 .round { border-radius: 14px; overflow: hidden; }
+.m10 .meter { height: 8px; border-radius: 999px; background: #e3dcf5; overflow: hidden; } .m10 .meter i { display: block; height: 100%; width: 41%; background: #4b2fc9; }
+</style>
+
+<div class="page">
+  <header>
+    <h1>Review UI: ten directions</h1>
+    <p class="lede">Static mockups of the same screen: a reviewer checks the AI's suggestion for the Galli Theater in Maxvorstadt. Same data in every version, mock photo and invented AI answer. The app code is unchanged. Pick with the tabs or the arrow keys.</p>
+  </header>
+  <div class="tabs" role="tablist" aria-label="Variations" id="tabs"></div>
+  <div class="frame" id="frame"><div class="board" id="board" role="tabpanel" aria-live="polite"></div></div>
+  <div class="nav"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><span id="pos"></span></div>
+  <section class="note" id="note"></section>
+</div>
+
+<script>
+const PAL = { yes: '#1a7f37', limited: '#b35900', no: '#c62828', unclear: '#4f5964', none: '#6e7781' };
+const NEON = { yes: '#3ef2a0', limited: '#ffd23f', no: '#ff5d73', unclear: '#b9a8ff', none: '#8a8fa8' };
+const LABEL = { yes: 'Accessible', limited: 'Partly accessible', no: 'Not accessible', unclear: 'Unclear', none: 'No AI rating' };
+
+// Rating symbol: shape + glyph carry the meaning. Outline = AI suggestion, filled = human-verified.
+function pinBody(kind, verified, pal = PAL, paper = '#fff') {
+  const c = pal[kind], fill = verified ? c : paper, ink = verified ? paper : c;
+  const o = `fill="${fill}" stroke="${c}" stroke-width="3" stroke-linejoin="round"`;
+  const s = `fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"`;
+  return {
+    yes: `<circle cx="12" cy="12" r="9.5" ${o}/><path d="M7.5 12.4l3.1 3.1 5.9-6.6" ${s}/>`,
+    limited: `<path d="M12 2.5 22.5 21h-21Z" ${o}/><path d="M12 9.5v5.2" ${s}/><circle cx="12" cy="17.7" r="1.4" fill="${ink}"/>`,
+    no: `<rect x="2.5" y="2.5" width="19" height="19" rx="2.5" ${o}/><path d="M8 8l8 8M16 8l-8 8" ${s}/>`,
+    unclear: `<path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" ${o}/><text x="12" y="16.6" text-anchor="middle" font-family="Arial" font-size="12.5" font-weight="700" fill="${ink}">?</text>`,
+    none: `<circle cx="12" cy="12" r="7.5" fill="${paper}" stroke="${c}" stroke-width="2.5"/><circle cx="12" cy="12" r="2.2" fill="${c}"/>`,
+  }[kind];
+}
+const pin = (kind, verified, size = 22, pal, paper) =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" style="flex:none">${pinBody(kind, verified, pal, paper)}</svg>`;
+
+// name, category, rating, verified, confidence, x, y (map position 0..1)
+const P = [
+  ['Galli Theater', 'theatre', 'no', 0, 41, .62, .44], ['Galerie Jordanow', 'art', 'unclear', 0, 20, .36, .30],
+  ['Schelling-Salon', 'pub', 'unclear', 0, 28, .50, .38], ['Supernova', 'restaurant', 'unclear', 0, 35, .70, .26],
+  ['hannes roether', 'clothes', 'limited', 0, null, .78, .40], ['Fairweg', 'travel agency', 'yes', 0, 86, .56, .16],
+  ['Orplid', 'hairdresser', 'yes', 0, 74, .30, .52], ['Komitee', 'restaurant', 'yes', 1, 83, .22, .70],
+  ['Levi Asian Fusion', 'restaurant', 'no', 1, 79, .84, .62], ['Bang! Onigiri San', 'fast food', 'limited', 1, 58, .66, .60],
+  ['Kinderoase', 'kindergarten', 'limited', 0, 62, .30, .82], ['Suzy B.', 'bar', 'yes', 0, 91, .74, .78],
+  ['Napoli Slice', 'fast food', 'none', 0, null, .46, .56], ['Lovaas', 'art', 'none', 0, null, .88, .84],
+];
+
+function map(w, h, t = {}) {
+  const o = { land: '#f3efe7', road: '#ffffff', major: '#f7d67a', park: '#cfe6b8', label: '#8a8272', pal: PAL, paper: '#fff', size: 26, cur: 0, ring: '#0b57d0', pins: P, ...t };
+  const big = Math.max(w, h) * 1.6, cx = w / 2, cy = h / 2;
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of Maxvorstadt with rated places"><rect width="${w}" height="${h}" fill="${o.land}"/><g transform="rotate(-17 ${cx} ${cy})">`;
+  s += `<rect x="${cx - 150}" y="${cy - 230}" width="170" height="150" rx="6" fill="${o.park}"/><rect x="${cx + 60}" y="${cy + 70}" width="230" height="170" rx="6" fill="${o.park}"/><rect x="${cx - 420}" y="${cy + 130}" width="150" height="110" rx="6" fill="${o.park}"/>`;
+  for (let x = cx - big; x < cx + big; x += 96) { const m = Math.round((x - cx) / 96) % 3 === 0; s += `<path d="M${x} ${cy - big}V${cy + big}" stroke="${m ? o.major : o.road}" stroke-width="${m ? 11 : 7}"/>`; }
+  for (let y = cy - big; y < cy + big; y += 82) { const m = Math.round((y - cy) / 82) % 4 === 0; s += `<path d="M${cx - big} ${y}H${cx + big}" stroke="${m ? o.major : o.road}" stroke-width="${m ? 11 : 7}"/>`; }
+  [['Theresienstraße', 0, 0], ['Schellingstraße', -140, -164], ['Gabelsbergerstraße', -200, 164]].forEach(([n, dx, dy]) => { s += `<text x="${cx + dx}" y="${cy + dy + 4}" font-family="Inter, sans-serif" font-size="11" fill="${o.label}">${n}</text>`; });
+  s += '</g>';
+  o.pins.forEach((p, i) => {
+    const x = p[5] * w, y = p[6] * h, z = i === o.cur ? o.size * 1.5 : o.size;
+    if (i === o.cur) s += `<circle cx="${x}" cy="${y}" r="${z * 0.78}" fill="${o.ring}" opacity="0.25"/>`;
+    s += `<svg x="${x - z / 2}" y="${y - z / 2}" width="${z}" height="${z}" viewBox="0 0 24 24">${pinBody(p[2], p[3], o.pal, o.paper)}</svg>`;
+  });
+  return s + '</svg>';
+}
+
+// Mock photo of an entrance with three steps. Colours per theme.
+function photo(w, h, t = {}) {
+  const o = { sky: '#cfd8dc', ground: '#90a4ae', wall: '#eceff1', edge: '#455a64', door: '#5d4037', step: '#b0bec5', tag: true, ...t };
+  const g = h * 0.8, dw = w * 0.17, dx = w / 2 - dw / 2, sh = h * 0.05, dt = g - sh * 3 - h * 0.42;
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mock photo: entrance with three steps"><rect width="${w}" height="${h}" fill="${o.sky}"/><rect y="${g}" width="${w}" height="${h - g}" fill="${o.ground}"/>`;
+  s += `<rect x="${w * 0.2}" y="${h * 0.1}" width="${w * 0.6}" height="${g - h * 0.1}" fill="${o.wall}" stroke="${o.edge}" stroke-width="4"/>`;
+  s += `<rect x="${w * 0.27}" y="${h * 0.2}" width="${w * 0.11}" height="${h * 0.2}" fill="${o.step}" stroke="${o.edge}" stroke-width="3"/><rect x="${w * 0.62}" y="${h * 0.2}" width="${w * 0.11}" height="${h * 0.2}" fill="${o.step}" stroke="${o.edge}" stroke-width="3"/>`;
+  s += `<rect x="${dx}" y="${dt}" width="${dw}" height="${h * 0.42}" fill="${o.door}" stroke="${o.edge}" stroke-width="4"/><circle cx="${dx + dw * 0.82}" cy="${dt + h * 0.22}" r="${w * 0.008}" fill="#ffd54f"/>`;
+  for (let i = 0; i < 3; i++) { const e = (2 - i) * w * 0.025; s += `<rect x="${dx - w * 0.03 - e}" y="${g - sh * (i + 1)}" width="${dw + w * 0.06 + e * 2}" height="${sh}" fill="${o.step}" stroke="${o.edge}" stroke-width="3"/>`; }
+  if (o.tag) s += `<rect width="${w}" height="${h * 0.09}" fill="#263238"/><text x="${w * 0.02}" y="${h * 0.064}" font-family="Inter, sans-serif" font-size="${h * 0.05}" fill="#fff">MOCK PHOTO</text>`;
+  return s + '</svg>';
+}
+const WHY = 'Three steps lead up to the entrance. No ramp or lift visible in the photo.';
+const bar = (n, len = 10) => '█'.repeat(Math.round(n / 100 * len)) + '░'.repeat(len - Math.round(n / 100 * len));
+
+const V = [
+  { id: 'glass', name: 'Glass', idea: 'Close to what is built now. The map is the page; one translucent panel floats over it with the photo, the facts and the review buttons.',
+    good: 'Calm and familiar. Map and detail are visible together, so the reviewer keeps a sense of place. Lowest effort: it exists.',
+    risk: 'The photo, which is what you actually judge, is the smallest thing on screen.',
+    html: () => `<div class="m1"><div class="top"><b>Wheelmap pre-label review</b><div class="stat"><i>30</i>Places</div><div class="stat"><i>22</i>AI-rated</div><div class="stat"><i>7</i>Human-verified</div><div class="stat"><i>4 of 6</i>Agreed with AI</div><div class="cta">Start review (19 to do)</div></div>
+      <div class="mapwrap">${map(1200, 656, { pins: P.map(p => [...p.slice(0, 5), .34 + p[5] * .64, p[6]]) })}</div>
+      <div class="panel"><div><h4>Galli Theater</h4><div class="sub">theatre · OpenStreetMap</div></div><div class="row" style="font-weight:600">${pin('no', 0)} Not accessible, AI suggestion</div>
+      <div class="ph" style="height:170px">${photo(340, 170)}</div><div class="sub">Taken 14 Oct 2022 · 7 m away · mock_mapper_4, Mapillary, CC BY-SA 4.0</div>
+      <dl><dt>Steps</dt><dd>2 or more</dd><dt>Ramp visible</dt><dd>No</dd><dt>Confidence</dt><dd>41%</dd></dl><div class="quote">${WHY}</div>
+      <div class="acts"><div class="fake-btn primary">Confirm: Not accessible <span class="k">C</span></div><div class="fake-btn">${pin('yes', 1, 16)} Accessible</div><div class="fake-btn">${pin('limited', 1, 16)} Partly</div><div class="fake-btn">${pin('no', 1, 16)} Not</div></div></div></div>` },
+
+  { id: 'swipe', name: 'Card stack', idea: 'One place, one card, one decision. The queue is a stack: decide and the next card comes up. Built for speed and for phones, like a volunteer on a tram.',
+    good: 'Fastest path to "N places in M minutes". Huge photo, three big targets, almost nothing to learn. The best demo moment.',
+    risk: 'No overview while reviewing. Must stay button-and-key driven: a swipe-only gesture would exclude people with limited hand movement.',
+    html: () => `<div class="m2"><div class="side"><h4>19 places need a human</h4><p>Least certain first. The AI never publishes: you decide.</p>
+      <div class="ring"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="#cfe0d9" stroke-width="10"/><circle cx="46" cy="46" r="38" fill="none" stroke="#17805a" stroke-width="10" stroke-linecap="round" stroke-dasharray="239" stroke-dashoffset="150" transform="rotate(-90 46 46)"/></svg><div><b>7 of 19</b>reviewed in 3 minutes</div></div>
+      <div class="streak"><b>You agreed with the AI 4 of 6 times.</b><br>Every correction makes the next model better.</div>
+      <div class="hint"><span class="k">1</span> accessible &nbsp; <span class="k">2</span> partly &nbsp; <span class="k">3</span> not<br><span class="k">C</span> confirm AI &nbsp; <span class="k">X</span> entrance not visible<br><span class="k">U</span> undo last</div></div>
+      <div class="stack"><div class="card b2"></div><div class="card b1"></div><div class="card"><div style="height:300px">${photo(400, 300, { tag: false })}</div><div class="body"><h4>Galli Theater</h4><div style="color:#48615a">theatre · photo from Oct 2022, 7 m away</div>
+        <div class="chip">${pin('no', 0, 16)} AI thinks: not accessible · 41% sure</div><p class="why">${WHY}</p></div></div>
+        <div class="btns"><div class="round">${pin('no', 1, 30)}Not</div><div class="round">${pin('limited', 1, 30)}Partly</div><div class="round big" style="background:#17302a;color:#fff"><b style="font-size:15px">Confirm</b>AI is right</div><div class="round">${pin('yes', 1, 30)}Accessible</div><div class="round">${pin('unclear', 1, 30)}Can't see</div></div></div>
+      <div class="side"><div class="mini" style="height:250px">${map(320, 250, { size: 20 })}</div><p style="margin-top:14px"><b>Where:</b> Amalienstraße, Maxvorstadt</p><p><b>Existing OSM tag:</b> none</p><p style="margin-top:14px;font-size:12px">Photo: mock_mapper_4, Mapillary, CC BY-SA 4.0. Mock data.</p></div></div>` },
+
+  { id: 'terminal', name: 'Terminal', idea: 'A keyboard-only power tool. Table on the left, one place on the right, every action a single key. No mouse needed, no chrome.',
+    good: 'Extremely fast for one trained reviewer. Dense: twenty places and their confidence visible at once. Cheap to build and memorable in a demo.',
+    risk: 'Intimidating for volunteers. Green on black and ASCII bars are hard for screen readers and low vision unless there is a plain mode too.',
+    html: () => `<div class="m3"><div class="hd"><span>wheelmap-review 0.1 · maxvorstadt · mock data</span><span>30 places · 22 ai-rated · 7 verified · agree 4/6 (67%)</span></div>
+      <div class="cols"><pre>  ST  PLACE                 TYPE          AI       CONF
+<span class="dim">  ──  ────────────────────  ────────────  ───────  ──────────────</span>
+${P.map((p, i) => { const g = { yes: '✓', limited: '!', no: '✕', unclear: '?', none: '·' }[p[2]]; const row = `  ${p[3] ? '■' : '□'}${g}  ${p[0].padEnd(20)}  ${p[1].padEnd(12)}  ${(p[2] === 'none' ? '-' : p[2]).padEnd(7)}  ${p[4] === null ? ' n/a' : bar(p[4]) + ' ' + String(p[4]).padStart(2) + '%'}`; return i === 0 ? `<span class="hot">${row.padEnd(64)}</span>` : row; }).join('\n')}
+<span class="dim">
+  □ ai suggestion   ■ human-verified   ✓ yes  ! limited  ✕ no  ? unclear</span></pre>
+      <div><pre><span class="dim">┌─ node/3252640795 ──────────────────────────────────┐</span>
+  <b style="color:#fff">GALLI THEATER</b>   theatre
+
+  ai.rating        <span class="bad">✕ NOT ACCESSIBLE</span>
+  ai.step_count    2+
+  ai.ramp_visible  no
+  ai.confidence    <span class="warn">${bar(41, 20)} 41%</span>
+  osm.wheelchair   <span class="dim">(not tagged)</span>
+</pre><div class="row" style="gap:16px;align-items:flex-start;margin:10px 0"><div class="shot">${photo(280, 180, { sky: '#0d2a18', ground: '#0a1f12', wall: '#123a22', edge: '#7dffa1', door: '#1f6b3c', step: '#17512e', tag: false })}</div><pre class="dim">photo 1/1
+2022-10-14
+7 m away
+mock_mapper_4
+Mapillary
+CC BY-SA 4.0</pre></div>
+<pre>  &gt; Three steps lead up to the entrance.
+    No ramp or lift visible in the photo.
+
+<span class="dim">  queue 1/19 · 7 reviewed in 3 min · least certain first</span></pre></div></div>
+      <div class="ft">[c] confirm   [1] accessible   [2] partly   [3] not accessible   [x] entrance not visible   [u] undo   [j/k] move   [/] filter   [e] export json</div></div>` },
+
+  { id: 'gazette', name: 'Gazette', idea: 'Each place is a short news story: headline, photo, the AI\'s reasoning as copy, and a ballot. Treats a rating as a claim that needs an editor.',
+    good: 'Makes the reasoning the centre, so reviewers read before they click. Prints well and reads well: a good fit for a public report page.',
+    risk: 'Slow for bulk review. The map shrinks to an illustration. Lots of text per place.',
+    html: () => `<div class="m4"><div class="mast"><b>The Maxvorstadt Access Review</b></div><div class="dateline"><span>Saturday 28 November 2026</span><span>Place 8 of 19 awaiting an editor</span><span>Mock edition</span></div>
+      <div class="grid"><div class="col"><div class="kicker">Theatre · Amalienstraße</div><h4>Three steps stand between a wheelchair and the Galli Theater, says the machine</h4><p class="deck">It is 41 percent sure. A human has the last word.</p>
+        <div style="height:250px">${photo(520, 250, { tag: false })}</div><p class="cap">The entrance as photographed on 14 October 2022 from 7 metres. Photo: mock_mapper_4 / Mapillary, CC BY-SA 4.0. Mock image.</p></div>
+      <div class="col"><div class="kicker">The reasoning</div><p class="drop">${WHY} The sign above the door matches the name of the place, so the model believes it is looking at the right entrance.</p>
+        <p style="margin-top:10px">Steps counted: <b>two or more</b>. Ramp: <b>none seen</b>. OpenStreetMap carries no wheelchair tag for this address yet.</p>
+        <div class="kicker" style="margin-top:18px">Your verdict</div><div class="ballot on">${pin('no', 1, 20, undefined, '#fff')} Confirm: not accessible</div><div class="ballot">${pin('limited', 0, 20)} Correct to partly accessible</div><div class="ballot">${pin('yes', 0, 20)} Correct to accessible</div><div class="ballot">${pin('unclear', 0, 20)} The entrance is not visible</div></div>
+      <div class="col"><div class="kicker">Where</div><div style="height:190px;border:1px solid #111">${map(260, 190, { land: '#fbfbf8', road: '#d9d9d2', major: '#9a9a92', park: '#e9e9e2', label: '#555', size: 18, ring: '#111' })}</div>
+        <div class="kicker" style="margin-top:18px">By the numbers</div><div class="num"><span>Places in this district</span><b>30</b></div><div class="num"><span>Rated by the AI</span><b>22</b></div><div class="num"><span>Checked by a human</span><b>7</b></div><div class="num"><span>Human agreed with AI</span><b>67%</b></div><p class="cap" style="margin-top:10px">Nothing on this page is sent to OpenStreetMap or Wheelmap.</p></div></div></div>` },
+
+  { id: 'brutal', name: 'Brutalist', idea: 'Loud, flat, impossible to misread. Thick outlines, hard shadows, one giant verdict. Looks like a protest poster about stairs.',
+    good: 'Very high contrast and huge targets, so it is strong for low vision and for a projector at the pitch. Simple CSS, fast to build.',
+    risk: 'Polarising, and tiring over a long session. The yellow limits how the rating colours can be used.',
+    html: () => `<div class="m5"><div class="box bar"><b>Is there a step?</b><div class="tagx"><i>30</i>places</div><div class="tagx" style="background:#fff"><i>22</i>AI-rated</div><div class="tagx" style="background:#b6ffb0"><i>7</i>verified</div><div class="tagx" style="background:#ffc2e2"><i>67%</i>agree</div></div>
+      <div class="box mapb">${map(730, 590, { land: '#fff', road: '#000', major: '#000', park: '#b6ffb0', label: '#000', size: 32, ring: '#ff5d5d' })}</div>
+      <div class="box det"><h4>Galli Theater</h4><div>THEATRE · PLACE 8 OF 19 · PHOTO OCT 2022 · MAPILLARY CC BY-SA</div><div style="height:170px;border:4px solid #000">${photo(380, 170, { sky: '#b8f2ff', ground: '#bbb', wall: '#fff', edge: '#000', door: '#ff5d5d', step: '#ffe14d', tag: false })}</div>
+        <div class="verdict">${pin('no', 1, 28, { no: '#000' }, '#ff5d5d')} AI says: not accessible · 41%</div><div>${WHY.toUpperCase()}</div>
+        <div class="big" style="background:#000;color:#ffe14d">Yes, the AI is right <span class="k">C</span></div><div class="g3"><div class="big" style="background:#b6ffb0">Accessible</div><div class="big" style="background:#ffb45c">Partly</div><div class="big" style="background:#fff">Can't see door</div></div></div></div>` },
+
+  { id: 'ubahn', name: 'U-Bahn line', idea: 'The review queue drawn as a Munich transit line. Every place is a station, ordered by how unsure the AI is. You ride the line; the current stop opens below.',
+    good: 'Progress and what is left are visible at a glance, and it is rooted in the subject: getting around the city. Nobody else at the hackathon will have it.',
+    risk: 'A line has no geography, so "where is this place" needs the small map. Does not scale past a few dozen stations without paging.',
+    html: () => { const st = P.slice(0, 12), xs = i => 70 + i * 96, y = 150; return `<div class="m6"><div class="sign"><div class="line">R</div><b>Review line · Maxvorstadt</b><span>7 of 19 stops done · 3 min · agreement 67%</span></div>
+      <div class="net"><svg viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-label="Review queue drawn as a transit line with twelve stations">
+        <path d="M${xs(0)} ${y}H${xs(11)}" stroke="#c9d3e3" stroke-width="12" stroke-linecap="round"/><path d="M${xs(0)} ${y}H${xs(4)}" stroke="#e2231a" stroke-width="12" stroke-linecap="round"/>
+        <path d="M${xs(4)} ${y + 62}V330" stroke="#10233f" stroke-width="3" stroke-dasharray="5 5"/>
+        ${st.map((p, i) => { const done = i < 4, cur = i === 4, pp = cur ? P[0] : (i === 0 ? P[4] : p); return `<circle cx="${xs(i)}" cy="${y}" r="${cur ? 26 : 17}" fill="#fff" stroke="${cur ? '#10233f' : done ? '#e2231a' : '#8b99b3'}" stroke-width="${cur ? 5 : 4}"/><svg x="${xs(i) - (cur ? 15 : 10)}" y="${y - (cur ? 15 : 10)}" width="${cur ? 30 : 20}" height="${cur ? 30 : 20}" viewBox="0 0 24 24">${pinBody(pp[2], done, PAL)}</svg><text x="${xs(i)}" y="${y - 40}" transform="rotate(-38 ${xs(i)} ${y - 40})" font-family="Inter, sans-serif" font-size="${cur ? 15 : 12}" font-weight="${cur ? 700 : 500}" fill="#10233f">${pp[0]}</text><text x="${xs(i)}" y="${y + 48}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#566a8c">${pp[4] === null ? 'n/a' : pp[4] + '%'}</text>`; }).join('')}
+        <text x="${xs(0)}" y="300" font-family="Inter, sans-serif" font-size="12" fill="#566a8c">Least certain</text><text x="${xs(11)}" y="300" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#566a8c">Most certain · number = AI confidence · red track = reviewed</text></svg></div>
+      <div class="call"><div>${photo(360, 300, { tag: false })}</div><div class="info"><div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#566a8c">Now arriving · stop 5</div><h4>Galli Theater</h4>
+        <div class="row" style="font-weight:700">${pin('no', 0)} AI suggests: not accessible (41%)</div><p>${WHY}</p><p style="font-size:12px;color:#566a8c">Steps 2+ · no ramp · photo Oct 2022, 7 m · Mapillary CC BY-SA 4.0 · mock</p>
+        <div class="plat"><div class="go">Confirm <span class="k">C</span></div><div>${pin('yes', 1, 18)}Accessible</div><div>${pin('limited', 1, 18)}Partly</div><div>${pin('unclear', 1, 18)}Can't see</div></div></div></div></div>`; } },
+
+  { id: 'arcade', name: 'Arcade', idea: 'Reviewing as a game. Places are encounters, agreement earns points, a streak keeps you going. For mapping parties and school classes.',
+    good: 'Motivation for volunteers is the real bottleneck of crowd mapping, and this addresses it head on. Great energy in a two-minute pitch.',
+    risk: 'Points reward speed, and speed produces wrong ratings: the worst outcome for a wheelchair user. Pixel type is hard to read. Feels unserious to a charity.',
+    html: () => `<div class="m7"><div class="hud"><b>LVL 3 MAXVORSTADT</b><span>XP</span><div class="xp"><i></i></div><span>620 / 1000</span><span style="color:#ff5d73">STREAK x7</span></div>
+      <div class="px"><div style="color:#ffd23f;margin-bottom:8px">QUEST LOG</div><ul>${P.slice(0, 9).map((p, i) => `<li><span>${i === 0 ? '&gt; ' : '  '}${p[0].slice(0, 14)}</span><span>${pin(p[2], p[3], 14, NEON, '#241650')}</span></li>`).join('')}</ul><div class="sm" style="margin-top:10px">12 MORE IN THIS DISTRICT</div></div>
+      <div class="px boss"><h4>GALLI THEATER</h4><div class="sm">THEATRE · ENCOUNTER 8 OF 19</div><div style="width:440px;height:230px;border:4px solid #fff;image-rendering:pixelated">${photo(440, 230, { sky: '#3b2a7a', ground: '#151033', wall: '#5b47b0', edge: '#000', door: '#ff3d81', step: '#ffd23f', tag: false })}</div>
+        <div class="row">${pin('no', 0, 22, NEON, '#241650')} AI SAYS: NOT ACCESSIBLE · 41% SURE</div><div class="sm" style="text-align:center;max-width:440px">${WHY.toUpperCase()}</div>
+        <div class="abxy"><div><i style="background:#3ef2a0">1</i>ACCESSIBLE</div><div><i style="background:#ffd23f">2</i>PARTLY</div><div><i style="background:#ff5d73">3</i>NOT</div><div><i style="background:#b9a8ff">X</i>CAN'T SEE</div></div></div>
+      <div class="px"><div style="color:#ffd23f;margin-bottom:8px">MINIMAP</div><div style="height:190px;border:3px solid #fff">${map(210, 190, { land: '#151033', road: '#3b2a7a', major: '#5b47b0', park: '#1f4d3a', label: 'transparent', pal: NEON, paper: '#151033', size: 16, ring: '#fff' })}</div>
+        <ul style="margin-top:12px"><li><span>VERIFIED</span><span>7</span></li><li><span>AGREED</span><span>4 / 6</span></li><li><span>TIME</span><span>03:12</span></li></ul><div class="sm" style="margin-top:10px">+50 XP WHEN A SECOND HUMAN AGREES WITH YOU</div></div></div>` },
+
+  { id: 'darkroom', name: 'Photo first', idea: 'The photo fills the screen because the photo is the evidence. The AI draws what it saw directly on it: the steps it counted, the door it matched.',
+    good: 'You can check the AI\'s claim at a glance: is that box really on three steps? Best view of the entrance of all ten. Shows off the vision model.',
+    risk: 'Needs box coordinates from the VLM, which the data contract does not have yet. White text on a photo can lose contrast on bright images.',
+    html: () => `<div class="m8"><div class="full">${photo(1200, 720, { sky: '#8fa3ad', ground: '#4a555b', wall: '#c9cfd2', edge: '#2b3438', door: '#4a2f26', step: '#98a4aa', tag: false })}</div><div class="shade"></div>
+      <div class="title"><h4>Galli Theater</h4><p>theatre · Oct 2022 · 7 m away · mock_mapper_4, Mapillary, CC BY-SA 4.0 · mock</p></div><div class="count">8 of 19 · 7 reviewed in 3 min</div>
+      <div class="strip"><div class="on">${photo(84, 56, { tag: false })}</div><div>${photo(84, 56, { sky: '#b9c6cc', tag: false })}</div></div>
+      <div class="mini">${map(170, 170, { size: 16 })}</div>
+      <div class="tagb below" style="left:400px;top:468px;width:400px;height:112px"><span>3 steps counted</span></div><div class="tagb" style="left:494px;top:164px;width:212px;height:308px;border-style:dashed"><span>Entrance · sign matches name</span></div>
+      <div class="verd"><div class="say"><b>${pin('no', 0, 26, { no: '#ff8a8a' }, '#1a1a1a')} AI suggests: not accessible · 41% sure</b><p>${WHY}</p></div>
+        <div class="pill go">Confirm <span class="k">C</span></div><div class="pill">Accessible <span class="k">1</span></div><div class="pill">Partly <span class="k">2</span></div><div class="pill">Can't see entrance <span class="k">X</span></div></div></div>` },
+
+  { id: 'mission', name: 'Mission control', idea: 'A dense operations dashboard for the charity\'s coordinator: how good is the model, where does it fail, what should humans look at next.',
+    good: 'Answers the jury\'s question "can we trust the AI" with numbers on screen: agreement, false greens against existing OSM tags, confidence spread.',
+    risk: 'Not a tool for a volunteer. Small type and many panels. Needs the evaluation data to be real to mean anything.',
+    html: () => `<div class="m9"><div class="t"><b>WHEELMAP MISSION CONTROL</b><span>Maxvorstadt</span><span class="live">● mock data</span><span>Queue 19 · 7 reviewed in 3 min</span></div>
+      <div class="card"><h4>Coverage</h4><div class="kpis"><div><b>30</b>places</div><div><b>22</b>AI-rated</div><div><b>7</b>human-verified</div><div><b style="color:#5ee6a8">67%</b>human agrees</div></div>
+        <h4 style="margin-top:14px">AI confidence, 22 answers</h4><svg viewBox="0 0 270 80" width="270" height="80" role="img" aria-label="Histogram of AI confidence">${[2, 3, 2, 3, 4, 3, 4, 1].map((n, i) => `<rect x="${6 + i * 33}" y="${62 - n * 13}" width="26" height="${n * 13}" rx="2" fill="${i < 3 ? '#ffb454' : '#5d8bff'}"/>`).join('')}<path d="M0 62.5H270" stroke="#3b5596"/><text x="6" y="76" font-size="9" fill="#8aa0d0" font-family="Inter">20%</text><text x="264" y="76" font-size="9" fill="#8aa0d0" font-family="Inter" text-anchor="end">100%</text></svg></div>
+      <div class="card mapc">${map(540, 640, { land: '#0f1a30', road: '#1c2b4d', major: '#2c4276', park: '#12303a', label: '#5670a8', pal: NEON, paper: '#0f1a30', size: 22, ring: '#fff' })}
+        <div class="ins"><div style="width:96px;height:60px;border-radius:4px;overflow:hidden;flex:none">${photo(96, 60, { tag: false })}</div><div style="flex:1"><b style="font-size:14px;color:#fff">Galli Theater</b><br>AI: not accessible · 41% · 2+ steps</div><div class="b go">Confirm</div><div class="b">Correct</div><div class="b">Not visible</div></div></div>
+      <div class="card" style="grid-row:2 / 4"><h4>Review queue, least certain first</h4><table><tr><th>Place</th><th>AI</th><th>Conf</th></tr>${P.slice(0, 13).map((p, i) => `<tr class="${i === 0 ? 'sel' : ''}"><td>${p[0]}</td><td><span class="row" style="gap:5px">${pin(p[2], p[3], 14, NEON, '#131e36')}${p[2] === 'none' ? '-' : p[2]}</span></td><td>${p[4] === null ? 'n/a' : p[4] + '%'}</td></tr>`).join('')}</table></div>
+      <div class="card"><h4>AI vs existing OSM tag, 7 rated places</h4><div class="cm"><div class="h"></div><div class="h">AI yes</div><div class="h">AI limited</div><div class="h">AI no</div><div class="h">OSM yes</div><div style="background:#1f5a44">2</div><div style="background:#1a2947">1</div><div style="background:#1a2947">0</div><div class="h">limited</div><div style="background:#1a2947">0</div><div style="background:#1f5a44">1</div><div style="background:#1a2947">0</div><div class="h">OSM no</div><div style="background:#8c2b3a;color:#fff;font-weight:700">1</div><div style="background:#1a2947">0</div><div style="background:#1f5a44">1</div></div><p style="margin-top:8px;color:#ff9aa8">1 false green: AI says accessible, OSM says no.</p></div></div>` },
+
+  { id: 'chat', name: 'Conversation', idea: 'The AI states its case in plain words and asks. The human answers with one tap. Review as a dialogue between a junior colleague and a senior one.',
+    good: 'The friendliest version, and it explains itself: no fields to decode. Works naturally with screen readers and voice. Makes "human in the loop" literal.',
+    risk: 'Slower than buttons on a card. Chat framing can make the AI seem more capable than it is. No overview of the district.',
+    html: () => `<div class="m10"><div class="list"><h4>19 open questions</h4><ul>${P.slice(0, 9).map((p, i) => `<li class="${i === 0 ? 'on' : ''}">${pin(p[2], p[3], 22)}<div><b>${p[0]}</b><small>${p[1]} · ${p[4] === null ? 'no confidence' : p[4] + '% sure'}</small></div></li>`).join('')}</ul></div>
+      <div class="chat"><div class="who">Earlier · Bang! Onigiri San</div><div class="ai">I see a level entrance, so I'd say <b>accessible</b>.</div><div class="me">Actually: partly accessible</div><div class="ai">Thanks. Saved as partly accessible, corrected by you.</div>
+        <div class="who" style="margin-top:6px">Now · Galli Theater</div><div class="ai"><div class="round" style="height:150px;margin-bottom:8px">${photo(400, 150, { tag: false })}</div>I looked at this photo of the <b>Galli Theater</b> from October 2022. I count <b>three steps</b> up to the door and see no ramp, so I'd rate it <b>not accessible</b>. I'm only 41% sure. Am I right?</div>
+        <div class="chips"><div class="go">Yes, not accessible <span class="k">C</span></div><div>${pin('limited', 0, 18)} No, partly</div><div>${pin('yes', 0, 18)} No, accessible</div><div>${pin('unclear', 0, 18)} I can't see the entrance</div></div></div>
+      <div class="ctx"><h4>Where</h4><div class="round" style="height:200px">${map(268, 200, { size: 18, ring: '#4b2fc9' })}</div><h4>How sure the AI is</h4><div class="meter"><i></i></div><div>41% · asked early because it is unsure</div>
+        <h4>Session</h4><div>7 answered in 3 minutes<br>You agreed 4 of 6 times</div><div style="margin-top:auto;font-size:12px;color:#6a6285">Photo: mock_mapper_4, Mapillary, CC BY-SA 4.0. Mock data. Nothing is sent to OpenStreetMap or Wheelmap.</div></div></div>` },
+];
+
+const $ = (id) => document.getElementById(id);
+let current = 0;
+function show(i, focus) {
+  current = (i + V.length) % V.length;
+  const v = V[current];
+  $('board').innerHTML = v.html();
+  $('board').setAttribute('aria-label', `Mockup ${current + 1}: ${v.name}`);
+  $('note').innerHTML = `<div><h2>${current + 1}. ${v.name}</h2><p>${v.idea}</p></div><div><h3 class="good">Strong at</h3><p>${v.good}</p></div><div><h3 class="risk">Watch out</h3><p>${v.risk}</p></div>`;
+  $('pos').textContent = `${current + 1} of ${V.length} · arrow keys also work`;
+  [...$('tabs').children].forEach((b, n) => { b.setAttribute('aria-selected', n === current); b.tabIndex = n === current ? 0 : -1; if (focus && n === current) b.focus(); });
+  if (location.hash.slice(1) !== v.id) history.replaceState(null, '', '#' + v.id);
+}
+$('tabs').innerHTML = V.map((v, i) => `<button type="button" role="tab" id="tab-${v.id}"><span>${i + 1}</span>${v.name}</button>`).join('');
+[...$('tabs').children].forEach((b, i) => b.addEventListener('click', () => show(i)));
+$('prev').addEventListener('click', () => show(current - 1));
+$('next').addEventListener('click', () => show(current + 1));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') show(current + 1, document.activeElement?.role === 'tab');
+  if (e.key === 'ArrowLeft') show(current - 1, document.activeElement?.role === 'tab');
+});
+const fit = () => { $('board').style.transform = `scale(${$('frame').clientWidth / 1200})`; };
+new ResizeObserver(fit).observe($('frame'));
+const fromHash = () => { const i = V.findIndex((v) => v.id === location.hash.slice(1)); show(i < 0 ? 0 : i); };
+window.addEventListener('hashchange', fromHash);
+fit(); fromHash();
+</script>
