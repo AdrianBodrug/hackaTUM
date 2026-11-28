@@ -1,6 +1,11 @@
 # Mapillary tile cache (re-downloadable, large)
 mly_tile_cache/
 
+# pipeline outputs: API cache and downloaded CC-BY-SA thumbnails (re-creatable, large)
+data/cache/
+data/vlm_ready/
+data/vlm_eval/
+
 # secrets
 .env
 *.token

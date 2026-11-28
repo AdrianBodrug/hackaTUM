@@ -201,8 +201,8 @@ The tech stack is not decided yet. Pick something all four of us can work in qui
 | **IMC: is building on top of Wheelmap in scope?** | ⏳ **asking at the booth / on Discord** |
 | **IMC: is Sozialhelden e.V. an eligible charity?** | ⏳ asking IMC; we verify non-profit status ourselves |
 | Devpost registration | ⏳ **due Sat 10:00** |
-| Stricter image filter | ☐ to do |
-| Evaluation on rated places | ☐ to do |
+| Stricter image filter | 🟡 pipeline built: `pipeline/` (entrance targeting, heading/FOV filter, ranking, VLM manifest); thresholds still to tune |
+| Evaluation on rated places | 🟡 data side ready: `--rated` mode + `pipeline/evaluate_predictions.py`; needs the VLM |
 | App / dashboard / planner | ☐ not started |
 | Contact Sozialhelden | ☐ not done; do not imply a partnership |
 
@@ -215,6 +215,9 @@ README.md                         ← you are here
 analysis/
   coverage_analysis.py            ← OSM coverage stats + figure
   mapillary_coverage.py           ← Mapillary imagery near unrated places
+pipeline/                         ← POI → Mapillary → VLM dataset (see pipeline/README.md)
+  fetch_and_filter_pois.py        ← builds data/vlm_ready/ (unrated) or data/vlm_eval/ (--rated)
+  evaluate_predictions.py         ← scores VLM answers against existing OSM ratings
 data/
   overpass/rated.overpassql       ← Overpass query: places WITH wheelchair tag
   overpass/unrated.overpassql     ← Overpass query: places WITHOUT wheelchair tag
