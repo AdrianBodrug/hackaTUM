@@ -1,0 +1,78 @@
+[
+  {
+    "poi_id": "node/417091000",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/1567305594",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/642040534",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/1041551282",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/13208439633",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "way/23684068",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/13893844814",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/5421394793",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/6598639457",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/315969648",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/299100585",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/315953398",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/1813640480",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/1360839164",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/3752304094",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/1134107417",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/700957661",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/2820738394",
+    "reason": "no_google_street_imagery_in_range"
+  },
+  {
+    "poi_id": "node/6651538426",
+    "reason": "no_google_street_imagery_in_range"
+  }
+]

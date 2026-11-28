@@ -25,6 +25,11 @@ log = logging.getLogger(__name__)
 API = "https://commons.wikimedia.org/w/api.php"
 ALLOWED_LICENSE = re.compile(r"^(cc0|public domain|pd|cc by(-sa)? [\d.]+( [a-z]+)?)$", re.I)
 # Words too generic to identify a place on their own.
+INTERIOR = re.compile(
+    r"\b(innen\w*|interior|inside|indoor|saal|sitzungssaal|festsaal|prunksaal|foyer|lobby|treppenhaus|"
+    r"stairwell|staircase|decke|ceiling|gewölbe|lesesaal|reading room|flur|corridor|aula)\b",
+    re.IGNORECASE,
+)
 STOPWORDS = {
     "der", "die", "das", "und", "the", "of", "bei", "für", "fur", "von", "am", "im", "an", "zum", "zur",
     "münchen", "munchen", "munich", "münchner", "munchner", "garching", "stadt", "städtische", "stadtische", "gemeinde", "markt",
@@ -60,6 +65,8 @@ class WikimediaClient:
         need = min(2, len(tokens))
         for f in files:
             text = f"{f.get('title', '')} {f.get('description', '')}".lower()
+            if INTERIOR.search(text):
+                continue  # we need the entrance from the street, not the inside of the building
             if sum(t in text for t in tokens) >= need:
                 img = parse_file(f)
                 if img is not None:

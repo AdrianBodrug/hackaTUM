@@ -8,7 +8,7 @@ For the vision lane (`vision/`) and the UI (`ui/`), and for any agent working on
 |---|---|---|---|---|
 | `data/vlm_ready/` | Unrated Munich places (no `wheelchair=*` in OSM): a seeded random sample of 300, of which 157 have a usable photo | 157 | 416 | no, these are the places to rate |
 | `data/vlm_eval/` | Already-rated Munich places: 50 yes, 50 limited and 50 no sampled, of which 106 have a usable photo | 106 (33 yes / 36 limited / 37 no) | 290 | yes, `ground_truth_wheelchair` |
-| `data/vlm_eval_google/` | Google Street View views of 25 places from `vlm_eval`, for a quality comparison | 25 (9 / 8 / 8) | 25 | yes |
+| `data/vlm_eval_google/` | Google Street View views of the `vlm_eval` places, for a quality comparison. **Street-side only**: Google's own car imagery 6–25 m from the entrance, mostly 2 views per place. | 87 (26 / 31 / 30) | 154 | yes |
 
 Each folder contains:
 
@@ -59,7 +59,14 @@ One **candidate** (picture):
 | **Flat street photo** | `provider` mapillary/panoramax, `source_is_pano: false` | 2048 px wide | Mostly dashcams or bike cams looking along the street. The place is to one side of the frame; dashboards and parked cars often block it. | The target sits `target_bearing − camera_heading` degrees off-centre (negative = left), so cropping towards it helps. This is what `vision/common.py: crop_toward` does. |
 | **360° crop** | `source_is_pano: true`, `camera_heading_degrees: null` | 1024 × 1024 | A 70°-wide view cut out of a panorama, **aimed at the target**, tilted 5° down. Often straight-on to the shopfront. | Already centred: **send as is, do not crop again**. |
 | **Wikimedia Commons** | `provider: wikimedia` | 2048 px | A deliberate photo of a civic building, matched by name. It can be taken from further away (up to 80 m). | No heading: send the whole picture. |
-| **Google Street View** (`vlm_eval_google` only) | `provider: google` | 640 × 640 | Level, daylight, aimed at the target with a 70° field of view and 5° downward tilt. Visibly the best quality of the four. | Already centred: send as is. |
+| **Google Street View** (`vlm_eval_google` only) | `provider: google` | 640 × 640 | Level, daylight, taken from the street and aimed at the entrance with a 70° field of view and 5° downward tilt. Visibly the best quality of the four. | Already centred: send as is. A place can have 2 views from different panoramas. |
+
+**Only outside views of the entrance.** The question is whether the entrance can be used from the street, so interior pictures are excluded:
+- **Google:** only Google's own street imagery ("© Google", 22-character panorama ids). User- and business-uploaded photospheres, which are mostly shop interiors, are skipped; 211 were skipped in this run. The camera must be 3–25 m from the entrance.
+- **Wikimedia Commons:** files whose title or description indicates an interior (innen, interior, Saal, Foyer, Treppenhaus, Lesesaal, …) are skipped.
+- **Mapillary and Panoramax** are street-level capture by design.
+
+If you still find an interior picture, drop it and report its `image_id`.
 
 Rule of thumb for any consumer: **crop towards the target only when `camera_heading_degrees` is not null and `is_pano` is false.** `vision/triage.py` already behaves this way: `angle_off` is computed only when both bearings exist.
 
@@ -68,7 +75,7 @@ Rule of thumb for any consumer: **crop towards the target only when `camera_head
 1. **Tilted 360° crops.** Some Mapillary panoramas were not recorded level, and the pipeline does not correct camera roll yet. A crop can then be rotated by tens of degrees. Example: `vlm_eval`, *M43*, `images/14031421780_1462603260915069.jpg`. A fix using Mapillary's `computed_rotation` is planned.
 2. **Night and old photos.** Check `captured_at`. Photos are at most 6 years old in the open datasets; Google captures range from 2015 to 2026.
 3. **Aim point is not the door.** With `target_source: "poi"`, the OSM point can sit in the middle of a building, so the photo shows the right building but maybe not the right door.
-4. **Google panoramas very close to the target.** 4 of the 25 Google images were taken less than 3 m from the target point. Their viewing direction is unreliable: check `distance_meters`.
+4. **Google coverage gaps.** 19 of the 106 `vlm_eval` places have no Google street imagery 3–25 m from the entrance; they are listed in `data/vlm_eval_google/pois_without_imagery.json`. Google images are from 2022–23, so a shop may have changed since.
 5. **Street photos rarely show a 7 cm step.** Earlier results in `vision/README.md`: the model judged 4 of 87 entrances on 1024 px street photos, and 12 of 12 on photos taken in front of the door. Answering "unclear" is expected, and correct.
 6. **OSM ratings include the inside** (toilets, rooms). A place rated `limited` can look step-free from the street. Treat agreement with `ground_truth_wheelchair` as a sanity check, not as truth about the entrance alone.
 
@@ -92,7 +99,7 @@ python pipeline/evaluate_predictions.py data/vlm_eval/vlm_input_manifest.json   
 python pipeline/evaluate_predictions.py data/vlm_eval_google/vlm_input_manifest.json data/vision/google_predictions.jsonl
 ```
 
-For a fair Google vs. open comparison, score the open run on the same 25 places: filter the `vlm_eval` predictions to the `poi_id`s in `vlm_eval_google`.
+For a fair Google vs. open comparison, score the open run on the same 87 places: filter the `vlm_eval` predictions to the `poi_id`s in `vlm_eval_google`. To use both Google views per place, drop `--first-only`.
 
 ## Regenerating
 
@@ -101,7 +108,7 @@ You need a Mapillary token in `pipeline/.env`. Panoramax and Commons need none. 
 ```bash
 python pipeline/fetch_and_filter_pois.py --from-geojson data/osm/unrated.geojson --limit 300            # → data/vlm_ready
 python pipeline/fetch_and_filter_pois.py --rated --from-geojson data/osm/rated.geojson --limit 150     # → data/vlm_eval
-python pipeline/google_streetview_test.py --per-label 10        # needs GOOGLE_MAPS_API_KEY in pipeline/.env
+python pipeline/google_streetview_test.py                     # all vlm_eval places, 2 views each; needs GOOGLE_MAPS_API_KEY in pipeline/.env
 ```
 
 Imagery © Mapillary, Panoramax and Wikimedia Commons contributors (per image in the manifest); Google Street View © Google. Map data © OpenStreetMap contributors (ODbL).

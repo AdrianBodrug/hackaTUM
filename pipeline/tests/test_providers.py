@@ -95,3 +95,24 @@ def test_wikimedia_name_matching_needs_two_words():
     got = wm.images_for(poi)
     assert [g.image_id for g in got] == ["wmStadtbibliothek_Gasteig_Eingang.jpg"]  # church, SVG, non-free dropped
     assert got[0].provider == "wikimedia" and got[0].compass_angle is None
+
+
+def test_wikimedia_skips_interior_shots():
+    from poi_pipeline.wikimedia import INTERIOR
+
+    assert INTERIOR.search("file:neues rathaus münchen, prunksaal.jpg")
+    assert INTERIOR.search("stadtbibliothek innenansicht")
+    assert not INTERIOR.search("file:neues rathaus münchen eingang marienplatz.jpg")
+
+
+def test_google_street_imagery_filter_and_pano_choice():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import google_streetview_test as g
+
+    assert g.is_google_street_imagery("8rJX7ch4barwCabcdefghi", {"copyright": "© 2026 Google"})
+    assert not g.is_google_street_imagery("CAoSFkNJSE0wb0tFSUNBZ0lEVjR3S", {"copyright": "© Lyn Schäfer"})
+    lat, lon = 48.1374, 11.5755
+    m = lambda dy: {"location": {"lat": lat + dy / 111_195, "lng": lon}}  # noqa: E731
+    panos = {"a": m(0.5), "b": m(10), "c": m(11), "d": m(-9), "e": m(40)}
+    picked = g.pick_panos(panos, lat, lon, 2, 3, 25)
+    assert [round(d) for _, d in picked] == [10, 9]  # 0.5 m and 40 m excluded; 11 m too close to 10 m
