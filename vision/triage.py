@@ -335,9 +335,12 @@ def main():
             if i % 10 == 0 or i == len(places):
                 print(f"  {i}/{len(places)} places, {time.time() - t0:.0f}s")
 
+    # A raw file can hold answers for photos that are not in this manifest (the manifest was rebuilt,
+    # or several manifests share one raw file). Only photos of this manifest count.
+    known = {(p["osm_id"], im["image_id"]) for p in places for im in p["images"]}
     rows = {}
     for r in read_jsonl(raw_path):
-        if mine(r):
+        if mine(r) and (r["osm_id"], r["image_id"]) in known:
             rows.setdefault(r["osm_id"], {})[r["image_id"]] = r
     out = [place_record(p, list(rows[p["osm_id"]].values()), a.model) for p in places if p["osm_id"] in rows]
     json.dump({"generated": time.strftime("%Y-%m-%dT%H:%M:%S"), "model": a.model, "attribution": ATTRIBUTION,
