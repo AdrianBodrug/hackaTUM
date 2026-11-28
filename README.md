@@ -259,6 +259,36 @@ Open `data/eval/entrance_check_sample.csv`. For each row, open the Mapillary lin
 
 Do not round up. These rows become the first entries of our evaluation set.
 
+### Run the UI
+
+The review UI lives in `ui/` (Vite, React, TypeScript, Leaflet). It needs Node 20 or newer and no API keys.
+
+```bash
+cd ui
+npm install
+npm run dev        # opens on http://localhost:5173 with mock data (30 places in Maxvorstadt)
+npm run smoke      # builds the app and checks that the mock loads
+```
+
+What it does: a map with one pin per place, a detail panel with the photo and the AI's answer, a review mode (keyboard: `C` confirm, `1` `2` `3` rate, `X` entrance not visible, `N` skip, `P` back, `U` undo, `Esc` exit), a stats bar and filters. An outlined pin is an AI suggestion, a filled pin is human-verified.
+
+Reviews are stored in the browser only (localStorage). "Export reviews as JSON" downloads them. The UI never writes to OpenStreetMap or Wheelmap.
+
+**Use real pipeline output instead of the mock:**
+
+```bash
+# from the repo root: join the manifest and the VLM answers, copy the images
+python3 ui/scripts/build_results.py data/vlm_ready predictions.jsonl --out ui/public/data --area "Garching"
+echo "VITE_RESULTS_URL=data/results.json" > ui/.env.local
+cd ui && npm run dev
+```
+
+The file format, and what the VLM step has to write, is in [docs/data-contract.md](docs/data-contract.md). `ui/public/data/` is gitignored.
+
+The basemap is an [OpenFreeMap](https://openfreemap.org) vector style (OpenStreetMap data, no API key). Without WebGL or network access to it, the map falls back to standard OSM image tiles. `VITE_MAP_STYLE` and `VITE_TILE_URL` change it; see `ui/.env.example`.
+
+All data access goes through `ui/src/data/source.ts`. `VITE_DATA_SOURCE=rest` switches to a REST stub (`GET /pois`, `POST /pois/:id/review`) for a later backend; see `ui/.env.example`.
+
 ## 10. Rules we must not break (licences)
 
 - **OSM data** is © OpenStreetMap contributors, **ODbL**. Attribute it everywhere we show it.

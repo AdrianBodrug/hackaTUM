@@ -18,3 +18,9 @@ __pycache__/
 
 # vision lane: downloaded images and raw model runs (re-creatable)
 data/vision/
+
+# UI
+node_modules/
+ui/dist/
+ui/public/data/
+ui/.env.local
