@@ -1,5 +1,7 @@
 # Vision lane: AI entrance triage
 
+> **Team handoff, results and examples: [docs/vision/HANDOFF.md](../docs/vision/HANDOFF.md)**
+
 Reads Kacper's `vlm_input_manifest.json` (from `pipeline/`), asks a local vision model what it sees at the door, and writes one answer per place in the format of `docs/data-contract.md` (Max's UI) and `pipeline/evaluate_predictions.py` (Kacper's scorer).
 
 **Rule: the AI never publishes a rating.** The model only answers perception questions (is the entrance visible? how many steps? how high? ramp?). Fixed rules in `triage.py` turn that into one bucket:
