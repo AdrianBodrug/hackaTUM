@@ -293,7 +293,27 @@ The basemap is an [OpenFreeMap](https://openfreemap.org) vector style (OpenStree
 |---|---|---|
 | Measures | Places with steps, ranked by benefit per euro under a budget slider | Ranking logic is tested. **All cost ranges and category weights are placeholders** (`ui/src/features/measures/config.ts`). |
 | Playgrounds | The same review flow on a second checklist type | **Sample data and placeholder checklist fields**, labelled "Preview, sample data". |
-| Needs a photo | The five nearest places that need a new entrance photo or tags | Derived from the loaded data. "Add photo" is a mock; nothing is uploaded and the location never leaves the browser. |
+| Needs a photo | The five nearest places that need a new entrance photo or tags | Derived from the loaded data. Places that already have a wheelchair tag in OpenStreetMap or a human rating are never asked for a photo. "Add photo" is a mock; nothing is uploaded and the location never leaves the browser. |
+| Door photos | The same model on 12 entrance photos taken in front of the door (`data/eval/control/`) | **Real AI answers** on Wikimedia Commons photos. Shows what the AI can do once the photo is good. |
+
+**"Unclear" means "needs a photo at the door".** When the AI cannot judge a street photo, the UI says so and counts the place under "Need a photo at the door" instead of presenting it as a rating. In review mode, places with an AI rating come first (least certain first); places the AI could not judge come after them.
+
+**Extra datasets and fresh OSM tags** (from the repo root):
+
+```bash
+# door photos next to results.json (the mock folder already ships a copy)
+python3 ui/scripts/build_results.py data/eval/control data/predictions/control_v2.jsonl --out ui/public/data --name control
+# ask Overpass (read-only) which places got a wheelchair tag since the pipeline ran
+python3 ui/scripts/build_results.py data/vlm_ready data/predictions/vlm_ready_v2.jsonl --out ui/public/data --check-osm
+```
+
+**Measure every model or photo change** on the 87 rated places before trusting it:
+
+```bash
+python3 vision/compare_runs.py data/vlm_eval/vlm_input_manifest.json data/predictions/vlm_eval_v2.jsonl <new_predictions.jsonl>
+```
+
+False greens (AI says accessible, OSM says no) must stay at 0. More answers only count if they are also right.
 
 `npm test` runs the unit tests (vitest).
 

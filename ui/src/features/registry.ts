@@ -4,6 +4,7 @@
 
 import type { ComponentType } from 'react';
 import type { LoadedPoi } from '../data/source';
+import { doorPhotosExtension } from './doorphotos';
 import { measuresExtension } from './measures';
 import { nearbyExtension } from './nearby';
 import { playgroundsExtension } from './playgrounds';
@@ -36,6 +37,11 @@ export interface Extension {
   Panel?: ComponentType<ExtensionPanelProps>;
 }
 
-export const EXTENSIONS: Extension[] = [measuresExtension, playgroundsExtension, nearbyExtension].filter(
+export const EXTENSIONS: Extension[] = [
+  measuresExtension,
+  nearbyExtension,
+  doorPhotosExtension,
+  playgroundsExtension,
+].filter(
   (extension) => extension.enabled,
 );

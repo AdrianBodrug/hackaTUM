@@ -54,6 +54,14 @@ describe('reasonsFor', () => {
     expect(reasonsFor(poi('a', { missing_tags: ['toilets:wheelchair'] }))).toEqual([{ kind: 'missing_tags', tags: ['toilets:wheelchair'] }]);
   });
 
+  it('asks for no photo where OpenStreetMap already has a wheelchair tag, whatever the AI says', () => {
+    for (const tag of ['yes', 'limited', 'no'] as const) {
+      expect(kinds(poi('a', { ground_truth_wheelchair: tag, candidates: [], ai: null }))).toEqual([]);
+      expect(kinds(poi('b', { ground_truth_wheelchair: tag, ai: { ...AI, rating: 'unclear', confidence: 0.1 } }))).toEqual([]);
+    }
+    expect(kinds(poi('c', { ground_truth_wheelchair: 'no', missing_tags: ['opening_hours'] }))).toEqual(['missing_tags']);
+  });
+
   it('needs no photo for a human-verified place, only its missing tags', () => {
     const review: Review = { status: 'confirmed', rating: 'yes', reviewed_at: 'x' };
     expect(kinds(poi('a', { review, candidates: [], ai: { ...AI, confidence: 0.1 } }))).toEqual([]);

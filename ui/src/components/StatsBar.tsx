@@ -1,4 +1,5 @@
 import type { LoadedPoi } from '../data/source';
+import { needsDoorPhoto } from '../review';
 
 export function StatsBar({ pois }: { pois: LoadedPoi[] }) {
   const aiRated = pois.filter((p) => p.ai && p.ai.rating !== 'unclear').length;
@@ -27,6 +28,10 @@ export function StatsBar({ pois }: { pois: LoadedPoi[] }) {
       <div>
         <dt>Humans agreed with AI</dt>
         <dd>{agreement}</dd>
+      </div>
+      <div>
+        <dt>Need a photo at the door</dt>
+        <dd>{pois.filter(needsDoorPhoto).length}</dd>
       </div>
     </dl>
   );

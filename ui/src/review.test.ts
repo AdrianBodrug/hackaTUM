@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { LoadedPoi } from './data/source';
-import { rate, reviewQueue, UNREVIEWED } from './review';
+import { needsDoorPhoto, rate, reviewQueue, UNREVIEWED } from './review';
 
 const poi = (id: string, confidence: number | null, rating: 'yes' | 'unclear' = 'yes'): LoadedPoi => ({
   poi_id: id,
@@ -16,9 +16,19 @@ const poi = (id: string, confidence: number | null, rating: 'yes' | 'unclear' = 
 });
 
 describe('review', () => {
-  it('queues the least certain place first, and abstentions first when there is no confidence', () => {
+  it('queues AI ratings first, least certain first, and places the AI could not judge after them', () => {
     const order = reviewQueue([poi('a', 0.9), poi('b', 0.2), poi('c', null, 'unclear'), poi('d', null)]).map((p) => p.poi_id);
-    expect(order).toEqual(['c', 'b', 'd', 'a']);
+    expect(order).toEqual(['b', 'd', 'a', 'c']);
+  });
+
+  it('asks for a door photo only where nobody has rated the place yet', () => {
+    const unclear = poi('u', null, 'unclear');
+    expect(needsDoorPhoto(unclear)).toBe(true);
+    expect(needsDoorPhoto(poi('y', 0.9))).toBe(false);
+    expect(needsDoorPhoto({ ...unclear, ground_truth_wheelchair: 'no' })).toBe(false);
+    expect(needsDoorPhoto({ ...unclear, review: { status: 'corrected', rating: 'no', reviewed_at: null } })).toBe(false);
+    expect(needsDoorPhoto({ ...unclear, review: { status: 'entrance_not_visible', rating: null, reviewed_at: null } })).toBe(true);
+    expect(needsDoorPhoto({ ...poi('n', 0.9), candidates: [] })).toBe(true);
   });
 
   it('calls a matching rating confirmed and any other corrected', () => {

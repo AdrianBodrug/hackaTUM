@@ -9,4 +9,6 @@ export const FEATURES = {
   playgrounds: !allOff && true,
   /** Nearby places that still need a photo or tags. */
   nearby: !allOff && true,
+  /** Control set: the same model on photos taken in front of the door. Real AI answers. */
+  doorPhotos: !allOff && true,
 };

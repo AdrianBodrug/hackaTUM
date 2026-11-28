@@ -1,0 +1,396 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-11-28T14:02:33Z",
+ "mock": false,
+ "area": "Entrance photos taken at the door (control set)",
+ "attribution": {
+  "osm": "© OpenStreetMap contributors, ODbL 1.0",
+  "images": "Mapillary, CC-BY-SA 4.0"
+ },
+ "pois": [
+  {
+   "poi_id": "control/01",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:Raths-Apotheke_Hameln_Eingang.jpg",
+   "name": "Entrance photo 1",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "no",
+   "candidates": [
+    {
+     "image_id": "control_01",
+     "local_image_path": "control/control_01.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:Raths-Apotheke_Hameln_Eingang.jpg",
+     "creator_username": "Axel Hindemith",
+     "license": "CC BY-SA 3.0",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_01",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "2+",
+    "ramp_visible": false,
+    "rating": "no",
+    "confidence": 0.98,
+    "reasoning": "Dark wooden double doors with glass panels, three stone steps leading up to them."
+   }
+  },
+  {
+   "poi_id": "control/02",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:Eingang_Adler-Apotheke_Untertor.jpg",
+   "name": "Entrance photo 2",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "yes",
+   "candidates": [
+    {
+     "image_id": "control_02",
+     "local_image_path": "control/control_02.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:Eingang_Adler-Apotheke_Untertor.jpg",
+     "creator_username": "MF",
+     "license": "CC BY-SA 3.0",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_02",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "1",
+    "ramp_visible": false,
+    "rating": "limited",
+    "confidence": 0.95,
+    "reasoning": "Doorway visible with one step up from pavement, illuminated interior, no ramp or lift."
+   }
+  },
+  {
+   "poi_id": "control/03",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:Horchheim_Jeschek_Eingang.jpg",
+   "name": "Entrance photo 3",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "limited",
+   "candidates": [
+    {
+     "image_id": "control_03",
+     "local_image_path": "control/control_03.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:Horchheim_Jeschek_Eingang.jpg",
+     "creator_username": "Emilius123",
+     "license": "CC BY-SA 4.0",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_03",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "1",
+    "ramp_visible": false,
+    "rating": "limited",
+    "confidence": 0.95,
+    "reasoning": "Red door with visible step up to threshold, no ramp or lift."
+   }
+  },
+  {
+   "poi_id": "control/04",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:K%C3%A1lvinplatz,_Kindergarten,_Eingang,_2023_Mak%C3%B3.jpg",
+   "name": "Entrance photo 4",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "no",
+   "candidates": [
+    {
+     "image_id": "control_04",
+     "local_image_path": "control/control_04.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:K%C3%A1lvinplatz,_Kindergarten,_Eingang,_2023_Mak%C3%B3.jpg",
+     "creator_username": "Globetrotter19",
+     "license": "CC BY-SA 3.0",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_04",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "2+",
+    "ramp_visible": false,
+    "rating": "no",
+    "confidence": 0.95,
+    "reasoning": "Three concrete steps lead to double doors with painted glass panels."
+   }
+  },
+  {
+   "poi_id": "control/05",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:Behindertengerechter-zugang.jpg",
+   "name": "Entrance photo 5",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "yes",
+   "candidates": [
+    {
+     "image_id": "control_05",
+     "local_image_path": "control/control_05.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:Behindertengerechter-zugang.jpg",
+     "creator_username": "Ralf Roletschek (talk)",
+     "license": "GFDL 1.2",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_05",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "0",
+    "ramp_visible": true,
+    "rating": "yes",
+    "confidence": 0.98,
+    "reasoning": "Concrete ramp with metal handrails leads to glass door with house number 16. No step seen; a human must confirm before it counts as accessible."
+   }
+  },
+  {
+   "poi_id": "control/06",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Weingartner_-_Eingang.jpg",
+   "name": "Entrance photo 6",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "no",
+   "candidates": [
+    {
+     "image_id": "control_06",
+     "local_image_path": "control/control_06.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Weingartner_-_Eingang.jpg",
+     "creator_username": "Haeferl",
+     "license": "CC BY-SA 3.0",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_06",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "2+",
+    "ramp_visible": false,
+    "rating": "no",
+    "confidence": 0.95,
+    "reasoning": "Dark wooden door with decorative glass panels, brick steps leading up, no ramp visible."
+   }
+  },
+  {
+   "poi_id": "control/07",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:Kindergarten_Aigen_im_M%C3%BChlkreis_-_Eingang.jpg",
+   "name": "Entrance photo 7",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "yes",
+   "candidates": [
+    {
+     "image_id": "control_07",
+     "local_image_path": "control/control_07.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:Kindergarten_Aigen_im_M%C3%BChlkreis_-_Eingang.jpg",
+     "creator_username": "Dieringer63",
+     "license": "CC BY-SA 4.0",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_07",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "1",
+    "ramp_visible": false,
+    "rating": "limited",
+    "confidence": 0.95,
+    "reasoning": "Glass door with brown frame, one visible step, no ramp, door threshold visible."
+   }
+  },
+  {
+   "poi_id": "control/08",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:Eingang_zum_Friseur_Joachim-M%C3%A4hl-Stra%C3%9Fe_1,_Kiel-Pries.jpg",
+   "name": "Entrance photo 8",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "no",
+   "candidates": [
+    {
+     "image_id": "control_08",
+     "local_image_path": "control/control_08.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:Eingang_zum_Friseur_Joachim-M%C3%A4hl-Stra%C3%9Fe_1,_Kiel-Pries.jpg",
+     "creator_username": "Christian Alexander Otto",
+     "license": "CC BY 4.0",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_08",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "1",
+    "ramp_visible": false,
+    "rating": "limited",
+    "confidence": 0.95,
+    "reasoning": "Red door with glass panels, one low step, doormat, weathered frame."
+   }
+  },
+  {
+   "poi_id": "control/09",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:DTZ_Eingang_2019.jpg",
+   "name": "Entrance photo 9",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "no",
+   "candidates": [
+    {
+     "image_id": "control_09",
+     "local_image_path": "control/control_09.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:DTZ_Eingang_2019.jpg",
+     "creator_username": "Sciureto",
+     "license": "CC BY-SA 4.0",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_09",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "2+",
+    "ramp_visible": false,
+    "rating": "no",
+    "confidence": 0.95,
+    "reasoning": "Staircase with multiple steps leading to revolving door entrance, no ramp visible."
+   }
+  },
+  {
+   "poi_id": "control/10",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:H%C3%B3vir%C3%A1g_Stra%C3%9Fe,_Kindergarten,_Eingang,_2021_H%C3%B3dmez%C5%91v%C3%A1s%C3%A1rhely.jpg",
+   "name": "Entrance photo 10",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "yes",
+   "candidates": [
+    {
+     "image_id": "control_10",
+     "local_image_path": "control/control_10.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:H%C3%B3vir%C3%A1g_Stra%C3%9Fe,_Kindergarten,_Eingang,_2021_H%C3%B3dmez%C5%91v%C3%A1s%C3%A1rhely.jpg",
+     "creator_username": "Globetrotter19",
+     "license": "CC BY-SA 3.0",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_10",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "0",
+    "ramp_visible": true,
+    "rating": "yes",
+    "confidence": 0.95,
+    "reasoning": "Curved ramp with handrails leads to entrance. No visible steps. Red pillars support covered porch. No step seen; a human must confirm before it counts as accessible."
+   }
+  },
+  {
+   "poi_id": "control/11",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:Kindergarten,_Eingang,_2021_Farmos.jpg",
+   "name": "Entrance photo 11",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "no",
+   "candidates": [
+    {
+     "image_id": "control_11",
+     "local_image_path": "control/control_11.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:Kindergarten,_Eingang,_2021_Farmos.jpg",
+     "creator_username": "Globetrotter19",
+     "license": "CC BY-SA 3.0",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_11",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "2+",
+    "ramp_visible": false,
+    "rating": "no",
+    "confidence": 0.95,
+    "reasoning": "Doorway with multiple tiled steps, each over 7cm high, leading to entrance under tree."
+   }
+  },
+  {
+   "poi_id": "control/12",
+   "osm_url": "https://commons.wikimedia.org/wiki/File:Bad_Rappenau_-_Bonfeld_-_Evangelische_Kirche_-_stufenloser_Zugang.jpg",
+   "name": "Entrance photo 12",
+   "category": "entrance photo",
+   "lat": null,
+   "lon": null,
+   "ground_truth_wheelchair": "yes",
+   "candidates": [
+    {
+     "image_id": "control_12",
+     "local_image_path": "control/control_12.jpg",
+     "distance_meters": 4,
+     "is_pano": false,
+     "mapillary_url": "https://commons.wikimedia.org/wiki/File:Bad_Rappenau_-_Bonfeld_-_Evangelische_Kirche_-_stufenloser_Zugang.jpg",
+     "creator_username": "Roman Eisele",
+     "license": "CC BY-SA 4.0",
+     "captured_at": ""
+    }
+   ],
+   "ai": {
+    "model": "qwen3-vl:8b-instruct",
+    "image_id": "control_12",
+    "entrance_visible": true,
+    "name_match": null,
+    "step_count": "0",
+    "ramp_visible": true,
+    "rating": "yes",
+    "confidence": 0.98,
+    "reasoning": "A paved ramp with handrails leads up to the entrance door. No step seen; a human must confirm before it counts as accessible."
+   }
+  }
+ ]
+}
