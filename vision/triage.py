@@ -147,11 +147,18 @@ CLAUDE_PRICES = {"claude-fable-5-2": (8.0, 40.0), "claude-opus-5-5": (4.0, 20.0)
 SPENT = {"input_tokens": 0, "output_tokens": 0, "calls": 0}
 
 
+# OpenAI list prices of 28 Nov 2026 (developers.openai.com/api/docs/pricing, standard tier, short context).
+OPENAI_PRICES = {"gpt-6.2-sol": (2.0, 10.0), "gpt-6.1-sol": (2.0, 10.0), "gpt-6-sol": (2.0, 10.0), "gpt-5.4": (2.5, 15.0)}
+DEFAULT_OPENAI = "gpt-6.2-sol"
+PRICES = {**CLAUDE_PRICES, **OPENAI_PRICES}
+_openai = None
+
+
 def spent_usd(model):
     """Estimated cost of the API calls made by this process so far. None if the model's price is unknown."""
-    if model not in CLAUDE_PRICES:
+    if model not in PRICES:
         return None
-    price_in, price_out = CLAUDE_PRICES[model]
+    price_in, price_out = PRICES[model]
     return (SPENT["input_tokens"] * price_in + SPENT["output_tokens"] * price_out) / 1e6
 
 
@@ -202,6 +209,54 @@ def ask_claude(place, im, model, max_side, crop=True, effort="medium"):
     try:
         answer = json.loads(json_part(next(b.text for b in response.content if b.type == "text")))
     except (StopIteration, ValueError):
+        return None, "invalid_output"
+    answer["usage"] = usage
+    if not valid(answer):
+        return answer, "invalid_output"
+    answer["seconds"] = round(time.time() - t, 1)
+    return answer, None
+
+
+def ask_openai(place, im, model, max_side, crop=True, effort=None):
+    """Same question and same picture, answered by an OpenAI model. Needs `pip install openai` and
+    OPENAI_API_KEY. The photo leaves this machine. `effort` (low | medium | high) switches reasoning on;
+    None leaves the model's default."""
+    import openai
+    global _openai
+    if _openai is None:
+        _openai = openai.OpenAI()
+    prompt = PROMPT.format(name=place["name"] or "unnamed", type=place["type"], where=where(im, crop), dist=round(im["dist_m"] or 10))
+    request = dict(
+        model=model,
+        messages=[{"role": "user", "content": [
+            {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + encode(im, max_side, crop)}},
+            {"type": "text", "text": prompt}]}],
+        response_format={"type": "json_schema", "json_schema": {"name": "entrance_check", "strict": True, "schema": CLAUDE_SCHEMA}})
+    if effort:
+        request["reasoning_effort"] = effort
+    t = time.time()
+    try:
+        response = _openai.chat.completions.create(**request)
+    except openai.AuthenticationError:
+        sys.exit("OpenAI API: no valid credentials. Set OPENAI_API_KEY and start again.")
+    except openai.RateLimitError as e:
+        sys.exit(f"OpenAI API: rate limit or quota reached ({str(e)[:120]}). Start again later; finished photos are kept.")
+    except openai.APIConnectionError:
+        sys.exit("OpenAI API: no connection. Check the network and start again; finished photos are kept.")
+    except openai.APIStatusError as e:
+        if e.status_code >= 500:
+            sys.exit(f"OpenAI API: server error {e.status_code}. Start again later; finished photos are kept.")
+        return None, f"api_error_{e.status_code}"
+    SPENT["calls"] += 1
+    SPENT["input_tokens"] += response.usage.prompt_tokens
+    SPENT["output_tokens"] += response.usage.completion_tokens
+    usage = {"input_tokens": response.usage.prompt_tokens, "output_tokens": response.usage.completion_tokens}
+    choice = response.choices[0]
+    if getattr(choice.message, "refusal", None):
+        return {"usage": usage}, "refusal"
+    try:
+        answer = json.loads(json_part(choice.message.content or ""))
+    except ValueError:
         return None, "invalid_output"
     answer["usage"] = usage
     if not valid(answer):
@@ -280,11 +335,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("candidates", help="vlm_input_manifest.json")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--backend", choices=["ollama", "anthropic"], default="ollama",
-                    help="ollama = local model (default); anthropic = Claude through the API (photos leave this machine)")
-    ap.add_argument("--model", default=None, help=f"default: {DEFAULT_MODEL} (ollama) or {DEFAULT_CLAUDE} (anthropic)")
-    ap.add_argument("--effort", default="medium", help="anthropic only: low | medium | high | xhigh | max")
-    ap.add_argument("--budget-usd", type=float, help="anthropic only: stop cleanly before the estimated cost of "
+    ap.add_argument("--backend", choices=["ollama", "anthropic", "openai"], default="ollama",
+                    help="ollama = local model (default); anthropic / openai = a model through that API (photos leave this machine)")
+    ap.add_argument("--model", default=None, help=f"default: {DEFAULT_MODEL} (ollama), {DEFAULT_CLAUDE} (anthropic) or {DEFAULT_OPENAI} (openai)")
+    ap.add_argument("--effort", default=None, help="anthropic: low | medium | high | xhigh | max (default medium). "
+                    "openai: low | medium | high switches reasoning on (default: the model's own default)")
+    ap.add_argument("--budget-usd", type=float, help="API backends only: stop cleanly before the estimated cost of "
                     "this run passes this amount (finished photos are kept; start again to continue)")
     ap.add_argument("--limit", type=int, help="only the first N places (quick test)")
     ap.add_argument("--max-side", type=int, default=1024, help="resize longest side before sending")
@@ -293,7 +349,7 @@ def main():
     ap.add_argument("--first-only", action="store_true", help="judge only the best-ranked image per place")
     ap.add_argument("--no-crop", action="store_true", help="send the full photo (prompt v1 behaviour)")
     a = ap.parse_args()
-    a.model = a.model or (DEFAULT_CLAUDE if a.backend == "anthropic" else DEFAULT_MODEL)
+    a.model = a.model or {"anthropic": DEFAULT_CLAUDE, "openai": DEFAULT_OPENAI}.get(a.backend, DEFAULT_MODEL)
 
     places = load_candidates(a.candidates)[: a.limit]
     raw_path = a.out + ".raw.jsonl"
@@ -301,8 +357,8 @@ def main():
     done = {(r["osm_id"], r["image_id"]) for r in read_jsonl(raw_path) if mine(r)}
     os.chdir(ROOT)                                   # image paths in candidates are repo-relative
     t0 = time.time()
-    if a.budget_usd and a.backend == "anthropic" and a.model not in CLAUDE_PRICES:
-        sys.exit(f"--budget-usd needs a known price for {a.model}; add it to CLAUDE_PRICES.")
+    if a.budget_usd and a.backend != "ollama" and a.model not in PRICES:
+        sys.exit(f"--budget-usd needs a known price for {a.model}; add it to CLAUDE_PRICES or OPENAI_PRICES.")
     over_budget = False
     with open(raw_path, "a") as fh:
         for i, p in enumerate(places, 1):
@@ -312,7 +368,7 @@ def main():
                 if (p["osm_id"], im["image_id"]) in done:
                     continue
                 # Leave room for one more call at twice the average cost so far.
-                cost = spent_usd(a.model) if a.backend == "anthropic" else None
+                cost = spent_usd(a.model) if a.backend != "ollama" else None
                 if a.budget_usd and cost is not None and cost + 2 * cost / max(1, SPENT["calls"]) > a.budget_usd:
                     print(f"  budget reached: about ${cost:.2f} of ${a.budget_usd:.2f} spent after {SPENT['calls']} calls; stopping")
                     over_budget = True
@@ -326,7 +382,9 @@ def main():
                 else:
                     try:
                         if a.backend == "anthropic":
-                            r, err = ask_claude(p, im, a.model, a.max_side, crop=not a.no_crop, effort=a.effort)
+                            r, err = ask_claude(p, im, a.model, a.max_side, crop=not a.no_crop, effort=a.effort or "medium")
+                        elif a.backend == "openai":
+                            r, err = ask_openai(p, im, a.model, a.max_side, crop=not a.no_crop, effort=a.effort)
                         else:
                             r, err = ask_model(p, im, a.model, a.max_side, crop=not a.no_crop)
                     except requests.RequestException as e:
@@ -362,7 +420,7 @@ def main():
     for o in out:
         counts[o["bucket"]] = counts.get(o["bucket"], 0) + 1
     print(f"wrote {len(out)} places to {a.out}: {counts}")
-    if a.backend == "anthropic" and SPENT["calls"]:
+    if a.backend != "ollama" and SPENT["calls"]:
         cost = spent_usd(a.model)
         print(f"API use in this run: {SPENT['calls']} calls, {SPENT['input_tokens']} input and {SPENT['output_tokens']} output "
               f"tokens" + (f", about ${cost:.2f}" if cost is not None else ""))
