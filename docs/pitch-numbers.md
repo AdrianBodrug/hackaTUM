@@ -22,10 +22,13 @@ Of the 49 drafts: 29 "no step seen", 8 "one step", 12 "not accessible".
 | Claude Opus 5.5, Google photos | 27 of 87 | 16 (59%) | 1 |
 | Claude Opus 5.5, open photos | 15 of 87 | 8 (53%) | 1 |
 | **Claude Opus 5.5, both together** | **35 of 87 (40%)** | **23 (66%)** | **1** |
+| OpenAI gpt-6.2-sol, both together | 38 of 87 (44%) | 22 (58%) | 0 |
 | Local model qwen3-vl 8b, Google photos | 32 of 87 | 11 (34%) | 0 |
 | Local model qwen3.8 27b, Google photos | 23 of 87 | 4 (17%) | 2 |
 | A person guessing from the old street photos | 84 of 87 | 30 (36%) | 19 |
 
+- On 100 further rated places with one Google photo each, Opus and gpt-6.2-sol both answered 19; Opus agreed with OSM in 14, gpt-6.2-sol in 12; neither called a place with steps accessible.
+- Opus and gpt-6.2-sol are equally good within what this test can show; gpt-6.2-sol costs about a third per photo.
 - When Opus reports steps (20 places), OSM agrees in 15 (75%). When it sees a level door (15 places), OSM says `yes` in 11 (73%).
 - The small local models are no better than guessing on street photos. Opus tells level from steps.
 - OSM rates the whole place, a photo shows one door (Eataly has three steps at the main entrance and is rated `yes`). Agreement with OSM is a lower bound.
@@ -47,6 +50,7 @@ correctly in 2 to 5 seconds, but we did not run it on all 12.
 | | Per photo |
 |---|---|
 | Claude Opus 5.5 through the API | about 3 s, about 1.3 US cents |
+| OpenAI gpt-6.2-sol through the API | 2 to 11 s, about 0.4 US cents |
 | Local, qwen3-vl 8b on a MacBook | 8 to 11 s, free |
 | Local, qwen3.8 27b on a MacBook | 22 to 30 s, free |
 

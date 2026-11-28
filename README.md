@@ -338,7 +338,7 @@ python vision/triage.py data/vlm_ready/vlm_input_manifest.json --out data/vision
     --backend anthropic --all-images --max-side 2048        # default model: claude-opus-5-5
 ```
 
-The photos leave the machine and every call costs money (roughly half a cent per photo on Claude Opus 5.5, an estimate). The run is resumable like the local one. This path has been exercised with a stand-in for the SDK only, not yet against the real API.
+The photos leave the machine and every call costs money: measured about 1.3 US cents per photo on Claude Opus 5.5. `--backend openai` (needs `pip install openai` and `OPENAI_API_KEY`) and `--backend gemini` work the same way; on our rated places gpt-6.2-sol was as good as Opus at about a third of the cost. `--budget-usd` stops a Claude or OpenAI run before it passes a given amount. The run is resumable like the local one.
 
 `npm test` runs the unit tests (vitest).
 

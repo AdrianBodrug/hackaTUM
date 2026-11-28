@@ -42,6 +42,37 @@ The local qwen3.8 27b, good on door photos, is the weakest on street photos.
 Prediction files: `data/predictions/eval_google_claude_opus_5_5_api.jsonl`, `eval_open_claude_opus_5_5_api.jsonl`,
 `eval_google_qwen38_27b.jsonl`, `eval_google_claude_opus_4_7_subset22.jsonl` (manifest: `data/eval/compare22_opus47_manifest.json`).
 
+## Claude Opus 5.5 against OpenAI gpt-6.2-sol (28 Nov, 18:50)
+
+Same photos, same questions, same rules (`vision/triage.py --backend openai`). gpt-6.2-sol is the newest
+model the available OpenAI key could use; it costs half of Opus per token ($2 / $10 against $4 / $20 per
+million) and is not OpenAI's top tier. It ran with its default settings (no reasoning tokens); Opus ran
+with thinking at medium effort.
+
+| Set | Model | Answered | Agrees with OSM | False greens | Cost |
+|---|---|---|---|---|---|
+| 87 places, Google (154 views) | Claude Opus 5.5 | 27 | 16 | 1 | $1.80 |
+| | gpt-6.2-sol | 27 | 16 | 0 | $0.52 |
+| 87 places, open photos (239) | Claude Opus 5.5 | 15 | 8 | 1 | $3.91 |
+| | gpt-6.2-sol | 21 | 11 | 1 | $1.37 |
+| 87 places, Google or open | Claude Opus 5.5 | 35 | 23 (66%) | 1 | |
+| | gpt-6.2-sol | 38 | 22 (58%) | 0 | |
+| 100 new places, one Google view each (`data/vlm_eval_google2/`) | Claude Opus 5.5 (agent session, not the API) | 19 | 14 (74%) | 0 | none (usage limits) |
+| | gpt-6.2-sol | 19 | 12 (63%) | 0 | $0.33 |
+
+- **No measurable difference in quality.** The two models answer about the same number of places and agree
+  with OSM about equally often; the gaps are two or three places in either direction.
+- **They mostly see the same thing.** Where both answer, they give the same rating in 16 of 19 places
+  (first set) and 12 of 13 (new set).
+- **gpt-6.2-sol is about 3 times cheaper per photo** and slightly faster on small pictures (2.3 s against
+  about 3 s); on the large open photos it was slower (about 11 s).
+- **One view per place answers fewer places**: 19 of 100 on the new set, against 27 of 87 with up to two views.
+- On the new set Opus ran in agent sessions because the API account had no credit left. On the first set
+  session and API had agreed closely (18 of 21 answers the same), so the comparison is fair but not identical in method.
+
+Prediction files: `data/predictions/eval_google_gpt_6_2_sol.jsonl`, `eval_open_gpt_6_2_sol.jsonl`,
+`eval_google2_gpt_6_2_sol.jsonl`, `eval_google2_claude_opus_5_5_session.jsonl`.
+
 ## What it shows
 
 - **The small local model guesses on street photos.** It only ever reports steps, and it reports them
