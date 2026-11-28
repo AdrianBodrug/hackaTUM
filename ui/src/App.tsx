@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DetailPanel } from './components/DetailPanel';
+import { Filters, matches, NO_FILTER } from './components/Filters';
 import { MapView } from './components/MapView';
 import { PlaceList } from './components/PlaceList';
 import { ReviewBar } from './components/ReviewBar';
 import { StatsBar } from './components/StatsBar';
+import { exportReviews } from './data/exportReviews';
 import { dataSource, type Dataset, type LoadedPoi } from './data/source';
 import type { Rating, Review } from './data/types';
 import { confirmableRating, entranceNotVisible, isReviewable, rate, reviewQueue, UNREVIEWED } from './review';
@@ -15,6 +17,7 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
+  const [filter, setFilter] = useState(NO_FILTER);
   // Review mode is on while `queue` is set. The order is fixed when the mode starts.
   const [queue, setQueue] = useState<string[] | null>(null);
   const [session, setSession] = useState<{ startedAt: number | null; done: number }>({ startedAt: null, done: 0 });
@@ -24,7 +27,11 @@ export function App() {
   }, []);
 
   const pois = useMemo(() => dataset?.pois ?? [], [dataset]);
-  const visible = useMemo(() => [...pois].sort((a, b) => a.name.localeCompare(b.name)), [pois]);
+  // Filters decide what the map and the list show. Review mode always covers every unreviewed place.
+  const visible = useMemo(
+    () => pois.filter((p) => matches(p, filter)).sort((a, b) => a.name.localeCompare(b.name)),
+    [pois, filter],
+  );
   const selected = pois.find((p) => p.poi_id === selectedId) ?? null;
 
   const saveReview = useCallback(async (poi: LoadedPoi, review: Review, spoken: string) => {
@@ -138,8 +145,18 @@ export function App() {
             Start review ({todo.length} to do)
           </button>
         )}
+        {dataset && (
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setAnnouncement(`Exported ${exportReviews(pois)} reviews as a JSON file.`)}
+          >
+            Export reviews as JSON
+          </button>
+        )}
       </header>
       {dataset && <StatsBar pois={pois} />}
+      {dataset && <Filters filter={filter} shown={visible.length} total={pois.length} onChange={setFilter} />}
       {error && (
         <p className="banner" role="alert">
           {error}
@@ -149,7 +166,6 @@ export function App() {
         {announcement}
       </p>
       <main className="main">
-        <MapView pois={visible} selectedId={selectedId} onSelect={setSelectedId} />
         <aside className="side" aria-label="Places and details">
           {!dataset && !error && <p role="status">Loading places…</p>}
           {selected ? (
@@ -171,6 +187,8 @@ export function App() {
             </>
           )}
         </aside>
+        {/* After the panel in the page, so keyboard users reach the list before 30+ map pins. */}
+        <MapView pois={visible} selectedId={selectedId} onSelect={setSelectedId} />
       </main>
     </div>
   );

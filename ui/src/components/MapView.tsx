@@ -69,8 +69,16 @@ export function MapView({ pois, selectedId, onSelect }: Props) {
       const look = `${state.kind}|${state.verified}|${selected}|${poi.name}`;
       let entry = known.get(poi.poi_id);
       if (!entry) {
-        const marker = L.marker([poi.lat, poi.lon], { keyboard: true }).addTo(m);
+        // Created with its final kind of icon: Leaflet then keeps the same element on later icon changes.
+        const marker = L.marker([poi.lat, poi.lon], { keyboard: true, icon: icon(state, selected) }).addTo(m);
         marker.on('click', () => select.current(poi.poi_id));
+        // Enter or Space on a focused pin opens the place. The element is reused when the icon changes.
+        marker.getElement()?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            select.current(poi.poi_id);
+          }
+        });
         entry = { marker, look: '' };
         known.set(poi.poi_id, entry);
       }

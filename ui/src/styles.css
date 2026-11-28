@@ -37,7 +37,7 @@ a { color: var(--accent); }
 .main { flex: 1; display: flex; min-height: 0; }
 .map-area { position: relative; flex: 1; min-width: 0; }
 .map { position: absolute; inset: 0; }
-.side { width: 420px; max-width: 100%; overflow-y: auto; border-left: 1px solid var(--line); background: #fff; padding: 1rem; }
+.side { width: 420px; max-width: 100%; overflow-y: auto; border-right: 1px solid var(--line); background: #fff; padding: 1rem; }
 
 .pin { background: none; border: 0; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.55)); }
 .pin svg { display: block; }
@@ -57,8 +57,8 @@ a { color: var(--accent); }
 
 @media (max-width: 800px) {
   .main { flex-direction: column; }
-  .map-area { flex: none; height: 45vh; }
-  .side { width: 100%; border-left: 0; border-top: 1px solid var(--line); flex: 1; }
+  .map-area { flex: none; height: 40vh; order: -1; }
+  .side { width: 100%; border-right: 0; border-top: 1px solid var(--line); flex: 1; }
   .legend { display: none; }
 }
 
@@ -125,3 +125,9 @@ kbd {
 .stats div { display: flex; align-items: baseline; gap: 0.4rem; }
 .stats dt { color: var(--muted); font-size: 0.9rem; }
 .stats dd { font-weight: 700; font-size: 1.05rem; }
+
+/* ---- filters ---- */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding: 0.5rem 1rem; border-bottom: 1px solid var(--line); background: #fff; }
+.filters label { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+.filters select { min-height: 2.2rem; padding: 0.2rem 0.4rem; border: 2px solid #57606a; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; }
+.filters p { margin-left: auto; color: var(--muted); }
