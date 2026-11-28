@@ -329,3 +329,24 @@ kbd {
 .legend-sub { margin-top: 0.5rem; }
 .legend-osm li { gap: 0.45rem; }
 .osm-fade { align-self: flex-start; }
+
+/* ---- OSM cluster bubbles (src/osm/cluster.ts) ----
+   Filled with the majority rating colour, number in white, ring = split of ratings. */
+.osm-cluster { background: none; border: 0; }
+.osm-cluster__ring {
+  width: 100%; height: 100%; border-radius: 50%; padding: 3px; box-sizing: border-box;
+  box-shadow: 0 0 0 2px #fff, 0 1px 4px rgb(0 0 0 / 0.45);
+  transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out); cursor: pointer;
+  opacity: 0.9;
+}
+/* Further out = more see-through, so the map underneath stays visible. Hover brings a bubble back. */
+.map--mid .osm-cluster__ring { opacity: 0.8; }
+.map--far .osm-cluster__ring { opacity: 0.7; }
+.osm-cluster:hover .osm-cluster__ring { transform: scale(1.08); opacity: 1; }
+.osm-cluster__core {
+  width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box;
+  display: grid; place-items: center;
+  color: #fff; font-weight: 700; font-size: 0.75rem; font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+}
+@media (prefers-reduced-motion: reduce) { .osm-cluster__ring { transition: none; } }
