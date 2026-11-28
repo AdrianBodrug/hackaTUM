@@ -30,14 +30,12 @@ const RASTER_URL = import.meta.env.VITE_TILE_URL ?? 'https://tile.openstreetmap.
 const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 const VECTOR_CREDIT = `<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> ${OSM_CREDIT}`;
 
-/** The style without its own shop and amenity icons and without 3D buildings: a flat, quiet map
- *  on which our pins are the only markers. */
+/** The style without 3D buildings: a flat, quiet map. Its shop and amenity icons stay. */
 async function loadStyle(): Promise<StyleSpecification> {
   const response = await fetch(STYLE_URL);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const style = (await response.json()) as StyleSpecification;
-  const hidden = (id: string) => id.startsWith('poi') || id === 'building-3d';
-  return { ...style, layers: style.layers.filter((layer) => !hidden(layer.id)) };
+  return { ...style, layers: style.layers.filter((layer) => layer.id !== 'building-3d') };
 }
 
 const PIN_SIZE = 30;
