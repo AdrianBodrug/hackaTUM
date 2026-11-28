@@ -94,6 +94,13 @@ kbd {
 .main { position: relative; flex: 1; min-height: 0; }
 .map-area { position: absolute; inset: 0; }
 .map { position: absolute; inset: 0; background: #e8eaed; }
+/* The standard OSM style is busy and colourful. Muting it turns the map into a quiet backdrop:
+   streets and labels stay readable, parks and water keep a hint of colour, the pins stand out. */
+.leaflet-tile-pane { filter: saturate(0.3) brightness(1.06) contrast(0.9); }
+.leaflet-container { font: inherit; }
+.leaflet-bar { border: 0 !important; border-radius: 0.625rem; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 0.25rem 0.75rem rgb(0 0 0 / 0.16); }
+.leaflet-bar a { width: 2.25rem; height: 2.25rem; line-height: 2.25rem; color: var(--ink); }
+.leaflet-control-attribution { border-radius: 0.5rem 0 0 0; font-size: 0.6875rem; }
 
 .side, .legend {
   background: var(--material);
@@ -216,6 +223,7 @@ kbd {
   .side, .legend, .actions { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {
+  .leaflet-tile-pane { filter: saturate(0.3) contrast(1.1); }
   :root { --muted: #2b3138; --hairline: rgb(0 0 0 / 0.45); --control-border: #1d1d1f; }
   .side, .legend { border: 2px solid #1d1d1f; }
 }

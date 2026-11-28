@@ -17,6 +17,11 @@ const LEGEND: PinState[] = [
   { kind: 'unclear', verified: false },
 ];
 
+// Standard OpenStreetMap tiles: no API key needed. They are toned down in CSS (.leaflet-tile-pane)
+// so the pins are the loudest thing on the map. Set VITE_TILE_URL to use other tiles.
+const TILE_URL = import.meta.env.VITE_TILE_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
 const PIN_SIZE = 30;
 /** The side panel floats over the left of the map on wide screens. Keep pins out from under it. */
 const panelInset = () => (window.matchMedia('(min-width: 801px)').matches ? 444 : 0);
@@ -44,10 +49,7 @@ export function MapView({ pois, selectedId, onSelect }: Props) {
   useEffect(() => {
     const m = L.map(container.current!, { center: [48.15, 11.572], zoom: 15, zoomControl: false });
     L.control.zoom({ position: 'topright' }).addTo(m);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    }).addTo(m);
+    L.tileLayer(TILE_URL, { maxZoom: 19, attribution: OSM_CREDIT }).addTo(m);
     map.current = m;
     const known = markers.current;
     return () => {
