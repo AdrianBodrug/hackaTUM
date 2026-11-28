@@ -8,7 +8,7 @@ For the vision lane (`vision/`) and the UI (`ui/`), and for any agent working on
 |---|---|---|---|---|
 | `data/vlm_ready/` | Unrated Munich places (no `wheelchair=*` in OSM): a seeded random sample of 300, of which 214 have a usable photo. For 167 of them the first photo is from Google. | 214 | 306 Google + 416 open | no, these are the places to rate |
 | `data/vlm_eval/` | Already-rated Munich places: 50 yes, 50 limited and 50 no sampled, of which 129 have a usable photo. For 109 of them the first photo is from Google. | 129 (38 yes / 45 limited / 46 no) | 197 Google + 290 open | yes, `ground_truth_wheelchair` |
-| `data/vlm_eval_google/` | Google Street View views of the `vlm_eval` places, for a quality comparison. **Street-side only**: Google's own car imagery 6–25 m from the entrance, mostly 2 views per place. | 87 (26 / 31 / 30) | 154 | yes |
+| `data/vlm_eval_google/` | The **Google-only** view of `vlm_eval`, for a quality comparison: the same Google pictures, without the open ones. **Street-side only**: Google's own car imagery 3–25 m from the entrance, mostly 2 views per place. | 109 (29 / 40 / 40) | 197 | yes |
 
 Each folder contains:
 
@@ -87,7 +87,7 @@ Rule of thumb for any consumer: **crop towards the target only when `camera_head
 1. **Tilted 360° crops.** Some Mapillary panoramas were not recorded level, and the pipeline does not correct camera roll yet. A crop can then be rotated by tens of degrees. Example: `vlm_eval`, *M43*, `images/14031421780_1462603260915069.jpg`. A fix using Mapillary's `computed_rotation` is planned.
 2. **Night and old photos.** Check `captured_at`. Photos are at most 6 years old in the open datasets; Google captures range from 2015 to 2026.
 3. **Aim point is not the door.** With `target_source: "poi"`, the OSM point can sit in the middle of a building, so the photo shows the right building but maybe not the right door.
-4. **Google coverage gaps.** 19 of the 106 `vlm_eval` places have no Google street imagery 3–25 m from the entrance; they are listed in `data/vlm_eval_google/pois_without_imagery.json`. Google images are from 2022–23, so a shop may have changed since.
+4. **Google coverage gaps.** 41 of the 150 sampled rated places have no Google street imagery 3–25 m from the entrance; they are listed in `data/vlm_eval_google/pois_without_imagery.json`. Google images are from 2022–23, so a shop may have changed since.
 5. **Street photos rarely show a 7 cm step.** Earlier results in `vision/README.md`: the model judged 4 of 87 entrances on 1024 px street photos, and 12 of 12 on photos taken in front of the door. Answering "unclear" is expected, and correct.
 6. **OSM ratings include the inside** (toilets, rooms). A place rated `limited` can look step-free from the street. Treat agreement with `ground_truth_wheelchair` as a sanity check, not as truth about the entrance alone.
 
@@ -111,7 +111,7 @@ python pipeline/evaluate_predictions.py data/vlm_eval/vlm_input_manifest.json   
 python pipeline/evaluate_predictions.py data/vlm_eval_google/vlm_input_manifest.json data/vision/google_predictions.jsonl
 ```
 
-For a fair Google vs. open comparison, score the open run on the same 87 places: filter the `vlm_eval` predictions to the `poi_id`s in `vlm_eval_google`. To use both Google views per place, drop `--first-only`.
+For a fair Google vs. open comparison, score the open run on the same 109 places: filter the `vlm_eval` predictions to the `poi_id`s in `vlm_eval_google`. To use both Google views per place, drop `--first-only`.
 
 ## Regenerating
 
