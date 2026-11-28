@@ -10,6 +10,7 @@ For the vision lane (`vision/`) and the UI (`ui/`), and for any agent working on
 | `data/vlm_eval/` | Already-rated Munich places: 50 yes, 50 limited and 50 no sampled, of which 129 have a usable photo. For 109 of them the first photo is from Google. | 129 (38 yes / 45 limited / 46 no) | 197 Google + 290 open | yes, `ground_truth_wheelchair` |
 | `data/vlm_eval_google/` | The **Google-only** view of `vlm_eval`, for a quality comparison: the same Google pictures, without the open ones. **Street-side only**: Google's own car imagery 3–25 m from the entrance, mostly 2 views per place. | 109 (29 / 40 / 40) | 197 | yes |
 | `data/vlm_eval_google2/` | **Fresh ground truth, one photo per place**: 100 already-rated Munich places, none of them in any earlier eval set, at most 2 per z16 tile (spread over the city), labels balanced. Google-only, the single best view per place (3–25 m, about 10 m preferred, aimed at the OSM entrance where known: 21 of 100). Built from the scanner database by `pipeline/make_google_eval_set.py --places 100 --per-place 1 --append`. | 100 (34 / 33 / 33) | 100 | yes |
+| `data/munich_scan/` | **Background scan of Munich**: unrated places in the first 135 scanned map tiles (priority order), all providers, up to 3 open photos + up to 2 Google views per place. Exported from the scanner database; see its README. | 1,358 with photos (762 without) | 4,048 (2,150 Google) | no, these are the places to rate |
 
 Each folder contains:
 
