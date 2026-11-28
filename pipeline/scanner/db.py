@@ -218,7 +218,16 @@ def queue_stats(engine: Engine) -> dict[str, Any]:
                    count(*) FILTER (WHERE removed_from_osm_at IS NOT NULL) AS removed
               FROM pois
         """)).mappings().one()
-    return {"tiles": tiles, "vlm_jobs": jobs, "pois": dict(pois)}
+        providers = dict(conn.execute(text("SELECT provider, count(*) FROM vlm_queue GROUP BY 1")).all())
+        with_photo = conn.execute(text(
+            "SELECT count(DISTINCT (osm_type, osm_id)) FROM vlm_queue WHERE status <> 'skipped'")).scalar_one()
+    return {"tiles": tiles, "vlm_jobs": jobs, "images_by_provider": providers,
+            "pois": {**dict(pois), "with_photo": with_photo}}
+
+
+def count_provider_images(engine: Engine, provider: str) -> int:
+    with engine.connect() as conn:
+        return conn.execute(text("SELECT count(*) FROM vlm_queue WHERE provider = :p"), {"p": provider}).scalar_one()
 
 
 # ---------------------------------------------------------------------------------------
@@ -339,3 +348,9 @@ def claim_vlm_jobs(engine: Engine, limit: int = 1) -> list[dict[str, Any]]:
             RETURNING q.*
         """), {"limit": limit}).mappings().all()
     return [dict(r) for r in rows]
+
+
+def count_images(engine: Engine) -> int:
+    """Images in the VLM queue that are still wanted (not skipped)."""
+    with engine.connect() as conn:
+        return conn.execute(text("SELECT count(*) FROM vlm_queue WHERE status <> 'skipped'")).scalar_one()

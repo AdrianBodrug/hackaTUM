@@ -8,6 +8,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -15,6 +16,7 @@ import requests
 from sqlalchemy import Engine
 
 from poi_pipeline.download import DownloadStatus, download_image
+from poi_pipeline.google_streetview import GoogleError, StreetViewClient
 from poi_pipeline.filtering import filter_images, select_top
 from poi_pipeline.geo import haversine_m
 from poi_pipeline.sources import ImageSources
@@ -173,6 +175,54 @@ def relative_bearing(target_bearing: float, heading: float | None) -> float | No
     return round((target_bearing - heading + 180.0) % 360.0 - 180.0, 2)
 
 
+class GoogleViews:
+    """Optional Google Street View views for unrated places, on top of the open providers.
+
+    Off unless GOOGLE_VIEWS_PER_POI > 0 and GOOGLE_MAPS_API_KEY is set. Metadata lookups are free;
+    each downloaded view is a billed request, so the total is capped by GOOGLE_MAX_IMAGES (counted in
+    the DB, across all runs and workers; parallel requests may overshoot it by a few).
+    A fatal answer from Google (bad key, quota) switches Google off for this worker; open photos go on.
+    Google imagery is not open data: never derive OSM tags from provider='google' jobs.
+    """
+
+    def __init__(self, settings: ScannerSettings, session: requests.Session, engine: Engine) -> None:
+        self.per_poi = settings.google_views_per_poi
+        self.cap = settings.google_max_images
+        self.enabled = self.per_poi > 0 and bool(settings.google_maps_api_key)
+        self.client = (StreetViewClient(session, settings.google_maps_api_key, per_place=self.per_poi)
+                       if self.enabled else None)
+        self.used = db.count_provider_images(engine, "google") if self.enabled else 0
+        self._lock = threading.Lock()
+
+    @property
+    def active(self) -> bool:
+        return self.enabled and self.used < self.cap
+
+    def describe(self) -> str:
+        if not self.enabled:
+            return "google off"
+        return f"google {self.per_poi}/place, {self.used}/{self.cap} images used"
+
+    def fetch(self, poi: Poi, data_dir: Path) -> list[dict[str, Any]]:
+        if not self.active or self.client is None:
+            return []
+        try:
+            views = self.client.views_for(poi.poi_id, poi.target_lat, poi.target_lon, data_dir,
+                                          f"{poi.osm_type}{poi.osm_id}")
+        except GoogleError as exc:
+            log.error("Google Street View switched off for this worker: %s", exc)
+            self.enabled = False
+            return []
+        except requests.RequestException as exc:
+            log.warning("Google Street View request failed for %s: %s", poi.poi_id, exc)
+            return []
+        with self._lock:
+            self.used += len(views)
+            if self.used >= self.cap:
+                log.warning("Google image cap reached (%d); only open providers from now on", self.cap)
+        return views
+
+
 # ---------------------------------------------------------------------------------------
 # Job planning (pure, unit-tested)
 # ---------------------------------------------------------------------------------------
@@ -219,6 +269,7 @@ class TileScanStats:
     jobs: int = 0
     replaced: int = 0
     download_failures: int = 0
+    google: int = 0
 
     def as_db(self) -> dict[str, int]:
         return {"pois": self.pois, "images": self.images, "jobs": self.jobs}
@@ -232,6 +283,7 @@ def scan_tile(
     session: requests.Session,
     client: ImageSources,
     throttle: OverpassThrottle,
+    google: GoogleViews | None = None,
 ) -> TileScanStats | None:
     """Scan one claimed tile end to end. Returns None if the lease was lost (nothing written)."""
     tile = claim.tile
@@ -288,6 +340,18 @@ def scan_tile(
                 job_rows.append(_job_row(poi, s, rel, idx + 1, claim.priority, settings))
                 if idx >= n_free:
                     skip_ids.append(plan.skip_ids[idx - n_free])
+    # Google views: once per unrated place (a place that already has one is not asked again on rescans).
+    if google is not None and google.active and to_queue:
+        wanted = [p for p in to_queue
+                  if not any(j.image_id.startswith("google:") for j in existing.get((p.osm_type, p.osm_id), []))]
+        if wanted:
+            with ThreadPoolExecutor(max_workers=min(4, settings.workers)) as pool:
+                fetched = list(pool.map(lambda p: (p, google.fetch(p, settings.data_dir)), wanted))
+            for poi, views in fetched:
+                for rank, view in enumerate(views, start=1):
+                    job_rows.append(_google_job_row(poi, view, rank, claim.priority))
+                    stats.google += 1
+
     stats.jobs = len(job_rows)
     stats.replaced = len(skip_ids)
 
@@ -311,6 +375,21 @@ def _poi_row(p: Poi, context: dict[str, Any], tile: Tile) -> dict[str, Any]:
         "category_key": p.category_key, "lat": p.lat, "lon": p.lon, "tlat": p.target_lat, "tlon": p.target_lon,
         "target_source": p.target_source, "entrance_node_id": p.entrance_node_id,
         "wheelchair_status": p.wheelchair, "context": context, "z": tile.z, "x": tile.x, "y": tile.y,
+    }
+
+
+def _google_job_row(poi: Poi, view: dict[str, Any], rank: int, priority: int) -> dict[str, Any]:
+    """A candidate from StreetViewClient.views_for as a vlm_queue row. The view already faces the target."""
+    captured = view.get("captured_at")
+    return {
+        "osm_type": poi.osm_type, "osm_id": poi.osm_id, "image_id": view["image_id"],
+        "image_url": None, "local_path": view["local_image_path"],
+        "distance_m": view["distance_meters"], "angle_diff_deg": 0.0, "relative_bearing_deg": 0.0,
+        "target_bearing_deg": view["target_bearing_degrees"], "camera_heading_deg": None,
+        "captured_at": datetime.fromisoformat(captured.replace("Z", "+00:00")) if captured else None,
+        "creator_username": view.get("creator_username"), "score": view.get("score", 1.0),
+        "provider": "google", "image_license": view["license"], "page_url": view["mapillary_url"],
+        "source_is_pano": True, "pano_crop": json.dumps(view.get("pano_crop")), "rank": rank, "priority": priority,
     }
 
 
