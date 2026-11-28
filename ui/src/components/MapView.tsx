@@ -323,6 +323,8 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
   // Fade or restore the rated dots. Markers made later pick up the current setting from `fade`.
   const fade = useRef(osmFadeRated);
   useEffect(() => {
+    // The bubbles follow through CSS: a bubble of rated places fades like its dots do.
+    map.current?.getContainer().classList.toggle('map--fade-rated', osmFadeRated);
     if (fade.current === osmFadeRated) return;
     fade.current = osmFadeRated;
     const zoom = map.current?.getZoom() ?? 15;

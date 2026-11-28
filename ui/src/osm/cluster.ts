@@ -52,7 +52,8 @@ export function clusterIcon(cluster: MarkerCluster<RatedMarker>): L.DivIcon {
     .map((r) => `${counts[r]} ${OSM_RATING_LABEL[r].toLowerCase()}`)
     .join(', ');
   return L.divIcon({
-    className: 'osm-cluster',
+    // How much of the bubble is already rated: "Fade rated places" fades the bubble accordingly (see styles.css).
+    className: `osm-cluster ${counts.none === 0 ? 'osm-cluster--rated' : main === 'none' ? 'osm-cluster--open' : 'osm-cluster--mostly-rated'}`,
     iconSize: [size, size],
     html:
       `<div class="osm-cluster__ring" style="background:${ringGradient(counts)}" role="img" aria-label="${count} places: ${label}" title="${count} places: ${label}">` +

@@ -360,7 +360,11 @@ kbd {
 /* Further out = more see-through, so the map underneath stays visible. Hover brings a bubble back. */
 .map--mid .osm-cluster__ring { opacity: 0.8; }
 .map--far .osm-cluster__ring { opacity: 0.7; }
-.osm-cluster:hover .osm-cluster__ring { transform: scale(1.08); opacity: 1; }
+/* "Fade rated places": bubbles fade with their dots. All rated = as faint as a rated dot; mostly rated =
+   half way; a bubble where most places still lack a rating keeps its strength. */
+.map--fade-rated .osm-cluster--rated .osm-cluster__ring { opacity: 0.25; }
+.map--fade-rated .osm-cluster--mostly-rated .osm-cluster__ring { opacity: 0.4; }
+.osm-cluster:hover .osm-cluster__ring, .map--fade-rated .osm-cluster:hover .osm-cluster__ring { transform: scale(1.08); opacity: 1; }
 .osm-cluster__core {
   width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box;
   display: grid; place-items: center;
