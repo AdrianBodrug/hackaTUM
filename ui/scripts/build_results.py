@@ -45,7 +45,8 @@ def to_ai(row: dict) -> dict:
     }
 
 
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+# Public Overpass servers, tried in this order. They are often busy, so there is a second one.
+OVERPASS_URLS = ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
 
 
 def check_osm(pois: list[dict]) -> None:
@@ -67,15 +68,21 @@ def check_osm(pois: list[dict]) -> None:
         print("check-osm: no OSM ids in this dataset, skipped", file=sys.stderr)
         return
     query = f"[out:json][timeout:60];({parts});out tags;"
-    request = urllib.request.Request(
-        OVERPASS_URL, data=urllib.parse.urlencode({"data": query}).encode(),
-        headers={"User-Agent": "wheelmap-prelabel-ui/0.1 (hackathon project)"},
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=90) as response:
-            elements = json.load(response)["elements"]
-    except Exception as error:  # noqa: BLE001 - offline or rate-limited: keep the snapshot, say so
-        print(f"check-osm: Overpass could not be reached ({error}); kept the pipeline's snapshot", file=sys.stderr)
+    elements, problems = None, []
+    for url in OVERPASS_URLS:
+        request = urllib.request.Request(
+            url, data=urllib.parse.urlencode({"data": query}).encode(),
+            headers={"User-Agent": "wheelmap-prelabel-ui/0.1 (hackathon project)"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=90) as response:
+                elements = json.load(response)["elements"]
+            break
+        except Exception as error:  # noqa: BLE001 - offline or busy server: try the next one
+            problems.append(f"{urllib.parse.urlparse(url).netloc}: {error}")
+    if elements is None:
+        print(f"check-osm: Overpass could not be reached ({'; '.join(problems)}); kept the pipeline's snapshot",
+              file=sys.stderr)
         return
     tags = {f"{e['type']}/{e['id']}": e.get("tags", {}).get("wheelchair") for e in elements}
     newly = 0
