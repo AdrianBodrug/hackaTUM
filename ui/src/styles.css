@@ -77,6 +77,13 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .btn--small { min-height: 2rem; padding: 0.15rem 0.6rem; font-size: 0.8125rem; }
 .btn[aria-pressed='true'] { background: #dbe7ff; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+/* The three rating buttons carry the colour of their label, in a light tone. Shape and text still say which is which. */
+.btn--rate-yes { --rate: var(--yes); --rate-ink: #0e5424; --rate-bg: #e2f4e6; --rate-bg-strong: #c5e8cd; }
+.btn--rate-limited { --rate: var(--limited); --rate-ink: #713800; --rate-bg: #fdecd8; --rate-bg-strong: #f9d7ae; }
+.btn--rate-no { --rate: var(--no); --rate-ink: #8a1717; --rate-bg: #fde5e5; --rate-bg-strong: #f8c9c9; }
+.btn--rate { background: var(--rate-bg); border-color: color-mix(in srgb, var(--rate) 55%, #fff); color: var(--rate-ink); }
+.btn--rate:hover, .btn--rate:active { background: var(--rate-bg-strong); }
+.btn--rate[aria-pressed='true'] { background: var(--rate-bg-strong); border-color: var(--rate); box-shadow: inset 0 0 0 2px var(--rate); }
 kbd {
   min-width: 1.35rem; padding: 0 0.3rem; border: 1px solid currentColor; border-radius: 0.3rem;
   font: 600 0.6875rem/1.5 ui-monospace, 'SF Mono', Menlo, monospace; text-align: center; opacity: 0.8;

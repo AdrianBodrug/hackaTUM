@@ -102,11 +102,17 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
             {poi.name}
           </h2>
           <p className="muted">
-            {poi.category.replaceAll('_', ' ')} ·{' '}
-            <a href={poi.osm_url} target="_blank" rel="noreferrer">
-              {source(poi.osm_url)}
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
+            {poi.category.replaceAll('_', ' ')}
+            {/* Uploaded places have no page to link to. */}
+            {poi.osm_url && (
+              <>
+                {' · '}
+                <a href={poi.osm_url} target="_blank" rel="noreferrer">
+                  {source(poi.osm_url)}
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </>
+            )}
           </p>
         </div>
         <button type="button" className="btn" onClick={onClose}>
@@ -167,21 +173,30 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
                 </button>
               </span>
             )}
-            <span>
-              {taken ? `Taken ${taken}` : 'Date unknown'} · {photo.distance_meters.toFixed(0)} m from the {type.subject}
-            </span>
-            <span>
-              Photo: {photo.creator_username ?? 'unknown contributor'},{' '}
-              {mock ? (
-                source(photo.mapillary_url, photo.provider)
-              ) : (
-                <a href={photo.mapillary_url} target="_blank" rel="noreferrer">
-                  {source(photo.mapillary_url, photo.provider)}
-                  <span className="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              )}
-              , {licence(photo.license)}
-            </span>
+            {photo.provider === 'upload' ? (
+              <span>
+                {taken ? `Taken ${taken}` : 'Date unknown'} · uploaded by
+                {photo.creator_username ? ` ${photo.creator_username}` : ' your organisation'}
+              </span>
+            ) : (
+              <>
+                <span>
+                  {taken ? `Taken ${taken}` : 'Date unknown'} · {photo.distance_meters.toFixed(0)} m from the {type.subject}
+                </span>
+                <span>
+                  Photo: {photo.creator_username ?? 'unknown contributor'},{' '}
+                  {mock || !photo.mapillary_url ? (
+                    source(photo.mapillary_url, photo.provider)
+                  ) : (
+                    <a href={photo.mapillary_url} target="_blank" rel="noreferrer">
+                      {source(photo.mapillary_url, photo.provider)}
+                      <span className="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                  , {licence(photo.license)}
+                </span>
+              </>
+            )}
           </figcaption>
         </figure>
       ) : (
@@ -222,11 +237,19 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
             )}
           </>
         ) : (
-          <p className="muted">The AI has not looked at this place.</p>
+          <p className="muted">
+            {poi.candidates.length > 0
+              ? 'The AI has not looked at this photo yet.'
+              : `No street photo of this place was found, so there is nothing for the AI to look at. It needs a photo of the ${type.subject}.`}
+          </p>
         )}
         {poi.ground_truth_wheelchair && (
           <p className="truth">
-            {source(poi.osm_url) === 'OpenStreetMap' ? (
+            {poi.candidates.some((c) => c.provider === 'upload') ? (
+              <>
+                Rating given with the upload: <strong>{KIND_LABEL[poi.ground_truth_wheelchair]}</strong>
+              </>
+            ) : source(poi.osm_url) === 'OpenStreetMap' ? (
               <>
                 Existing OSM tag: <strong>wheelchair={poi.ground_truth_wheelchair}</strong> (evaluation place)
               </>
@@ -257,7 +280,7 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
               <button
                 key={rating}
                 type="button"
-                className="btn"
+                className={`btn btn--rate btn--rate-${rating}`}
                 aria-pressed={review.rating === rating}
                 onClick={() => onRate(rating)}
               >

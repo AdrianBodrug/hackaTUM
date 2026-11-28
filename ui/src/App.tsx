@@ -19,7 +19,13 @@ import { confirmableRating, entranceNotVisible, isReviewable, rate, reviewQueue,
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
-export function App() {
+interface AppProps {
+  /** Who is signed in on the demo sign-in screen, if that screen is used. */
+  account?: string | null;
+  onSignOut?: () => void;
+}
+
+export function App({ account, onSignOut }: AppProps = {}) {
   // 'review' is the core tool. Any other value is the id of an extension (src/features/registry.ts).
   const [view, setView] = useState('review');
   const extension = EXTENSIONS.find((e) => e.id === view) ?? null;
@@ -30,6 +36,8 @@ export function App() {
   const [datasets, setDatasets] = useState<Record<string, Dataset>>({});
   const dataset = datasets[collection] ?? null;
   const [highlight, setHighlight] = useState<string[] | null>(null);
+  // An extension can ask for the next click on the map (to place an uploaded photo).
+  const [mapPick, setMapPick] = useState<{ receive: (lat: number, lon: number) => void } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
@@ -62,6 +70,7 @@ export function App() {
     setQueue(null);
     setFilter(NO_FILTER);
     setHighlight(null);
+    setMapPick(null);
     setError(null);
     setSelectedOsmId(null);
   };
@@ -226,6 +235,14 @@ export function App() {
             Export reviews as JSON
           </button>
         )}
+        {account && onSignOut && (
+          <span className="account">
+            {account}
+            <button type="button" className="btn btn--small" onClick={onSignOut}>
+              Sign out
+            </button>
+          </span>
+        )}
       </header>
       {EXTENSIONS.length > 0 && (
         <nav className="views" aria-label="Views">
@@ -283,7 +300,20 @@ export function App() {
           {dataset && extension && ExtensionPanel && (
             <div hidden={selected !== null}>
               <ErrorBoundary key={extension.id} name={extension.label}>
-                <ExtensionPanel pois={pois} mock={dataset.mock} onSelect={setSelectedId} onHighlight={setHighlight} />
+                <ExtensionPanel
+                  pois={pois}
+                  mock={dataset.mock}
+                  onSelect={setSelectedId}
+                  onHighlight={setHighlight}
+                  onReload={() => {
+                    // Replace the data in place: the panel stays mounted and keeps its state.
+                    dataSource.load(collection).then(
+                      (loaded) => setDatasets((all) => ({ ...all, [collection]: loaded })),
+                      (e: unknown) => setError(message(e)),
+                    );
+                  }}
+                  onPickLocation={(receive) => setMapPick(receive ? { receive } : null)}
+                />
               </ErrorBoundary>
             </div>
           )}
@@ -308,6 +338,7 @@ export function App() {
           selectedId={selectedId}
           onSelect={selectPoi}
           highlightIds={highlightSet}
+          onPick={mapPick?.receive}
           osmPlaces={osmEnabled ? osmShown : undefined}
           selectedOsmId={osmEnabled ? selectedOsmId : null}
           onSelectOsm={selectOsm}

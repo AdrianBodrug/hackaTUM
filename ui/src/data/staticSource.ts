@@ -1,3 +1,4 @@
+import { collectionLocation } from './collections';
 import { normalise } from './normalise';
 import type { DataSource } from './source';
 import type { Review } from './types';
@@ -6,7 +7,9 @@ import type { Review } from './types';
 export function createStaticSource(resultsUrl: string): DataSource {
   const placesUrl = new URL(resultsUrl, document.baseURI).href;
   const urlOf = (collection = 'places') =>
-    collection === 'places' ? placesUrl : new URL(`${collection}.json`, placesUrl).href;
+    collection === 'places'
+      ? placesUrl
+      : (collectionLocation(collection)?.url ?? new URL(`${collection}.json`, placesUrl).href);
   const keyOf = (collection?: string) => `wheelmap-reviews:v1:${urlOf(collection)}`;
 
   const readStored = (collection?: string): Record<string, Review> => {
@@ -21,9 +24,16 @@ export function createStaticSource(resultsUrl: string): DataSource {
     kind: 'static',
     async load(collection) {
       const url = urlOf(collection);
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`Could not load ${url} (HTTP ${response.status}).`);
-      return normalise(await response.json(), url, readStored(collection));
+      const optional = collection ? collectionLocation(collection)?.optional : false;
+      try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Could not load ${url} (HTTP ${response.status}).`);
+        return normalise(await response.json(), url, readStored(collection));
+      } catch (e) {
+        // An optional collection (served by a local service that may not be running) opens empty.
+        if (optional) return { pois: [], mock: false, area: null };
+        throw e instanceof Error ? e : new Error(`Could not load ${url}.`);
+      }
     },
     async saveReview(poiId, review, collection) {
       localStorage.setItem(keyOf(collection), JSON.stringify({ ...readStored(collection), [poiId]: review }));

@@ -32,3 +32,6 @@ skills-lock.json
 
 # git worktrees for parallel feature work
 .worktrees/
+
+# photos uploaded through the UI (kept on this machine only)
+data/uploads/

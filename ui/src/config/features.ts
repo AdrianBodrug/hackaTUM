@@ -13,4 +13,8 @@ export const FEATURES = {
   doorPhotos: !allOff && true,
   /** Upload a door photo and get an AI draft. Needs vision/judge_server.py; without it the UI shows plain instructions. */
   photoCheck: !allOff && true,
+  /** An organisation uploads its own photos as new places. Needs vision/judge_server.py. */
+  uploads: !allOff && true,
+  /** Demo sign-in screen before the app (accepts anything, sends nothing). VITE_LOGIN=off skips it. */
+  login: !allOff && import.meta.env.VITE_LOGIN !== 'off',
 };

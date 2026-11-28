@@ -1,0 +1,23 @@
+.uploads { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; padding: 0.8rem 0.9rem; border-radius: var(--radius); background: var(--fill); }
+.uploads h2 { font-size: 1.0625rem; }
+.uploads code { font-size: 0.8125rem; }
+.uploads__choose { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.uploads__pick { cursor: pointer; }
+.uploads__pick[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+/* The file inputs are visually hidden; show their keyboard focus on the label that stands in for them. */
+.uploads__pick:has(+ input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.uploads__status { font-weight: 600; min-height: 1.2em; }
+.uploads__note { padding: 0.45rem 0.6rem; border-radius: var(--radius); background: #fff1cc; color: #4a3000; }
+.uploads__items { display: flex; flex-direction: column; gap: 0.6rem; }
+.uploads__item { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.6rem; padding: 0.6rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--hairline); }
+.uploads__item img { width: 5.5rem; height: 5.5rem; object-fit: cover; border-radius: 0.5rem; background: #e8eaed; }
+.uploads__fields { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.uploads__file { display: flex; justify-content: space-between; gap: 0.5rem; overflow-wrap: anywhere; }
+.uploads__remove { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.uploads__row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.uploads__fields label { display: flex; flex-direction: column; gap: 0.15rem; font-weight: 600; }
+.uploads__fields input[type='text'], .uploads__fields select { min-height: 2.1rem; padding: 0.2rem 0.5rem; border: 1px solid var(--control-border); border-radius: 0.5rem; background: #fff; color: var(--ink); font: inherit; font-weight: 400; }
+.uploads__error { padding: 0.4rem 0.6rem; border-radius: 0.5rem; background: #fde7e9; color: #8a1c1c; }
+.uploads__save { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+.uploads__check { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+.map--picking, .map--picking .leaflet-interactive { cursor: crosshair !important; }

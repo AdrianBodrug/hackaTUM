@@ -8,6 +8,7 @@ import { doorPhotosExtension } from './doorphotos';
 import { measuresExtension } from './measures';
 import { nearbyExtension } from './nearby';
 import { playgroundsExtension } from './playgrounds';
+import { uploadsExtension } from './uploads';
 
 export interface ExtensionPanelProps {
   /** Every place of the current dataset, with the latest reviews. Not filtered. */
@@ -18,6 +19,13 @@ export interface ExtensionPanelProps {
   onSelect: (poiId: string | null) => void;
   /** Pins to emphasise on the map; all others are dimmed. null = no emphasis. */
   onHighlight: (poiIds: string[] | null) => void;
+  /** Loads the current dataset again, after the extension changed it (for example an upload). */
+  onReload: () => void;
+  /**
+   * Ask for a position on the map: the next click on the map is passed to `receive`.
+   * Pass null to stop waiting.
+   */
+  onPickLocation: (receive: ((lat: number, lon: number) => void) | null) => void;
 }
 
 export interface Extension {
@@ -41,6 +49,7 @@ export const EXTENSIONS: Extension[] = [
   measuresExtension,
   nearbyExtension,
   doorPhotosExtension,
+  uploadsExtension,
   playgroundsExtension,
 ].filter(
   (extension) => extension.enabled,

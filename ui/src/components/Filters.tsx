@@ -1,6 +1,6 @@
 import type { LoadedPoi } from '../data/source';
 import type { ReviewStatus } from '../data/types';
-import { KIND_LABEL, pinState, type PinKind } from '../rating';
+import { FILTER_LABEL, pinState, type PinKind } from '../rating';
 
 export interface FilterState {
   status: ReviewStatus | 'all';
@@ -52,7 +52,7 @@ export function Filters({ filter, shown, total, onChange, notVisibleLabel }: Pro
         Rating
         <select value={filter.rating} onChange={(e) => onChange({ ...filter, rating: e.target.value as FilterState['rating'] })}>
           <option value="all">All</option>
-          {Object.entries(KIND_LABEL).map(([value, label]) => (
+          {Object.entries(FILTER_LABEL).map(([value, label]) => (
             <option key={value} value={value}>
               {label}
             </option>

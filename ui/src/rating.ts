@@ -11,6 +11,8 @@ export type PinKind = AiRating | 'none';
 export interface PinState {
   kind: PinKind;
   verified: boolean;
+  /** Only for kind 'none': there is a street photo, but the AI has not looked at it yet. */
+  unchecked?: boolean;
 }
 
 export const KIND_LABEL: Record<PinKind, string> = {
@@ -18,7 +20,14 @@ export const KIND_LABEL: Record<PinKind, string> = {
   limited: 'Partly accessible',
   no: 'Not accessible',
   unclear: 'Unclear',
-  none: 'No AI rating',
+  none: 'No photo yet',
+};
+
+/** The same kinds as the rating filter names them: both grey kinds are a request for a photo. */
+export const FILTER_LABEL: Record<PinKind, string> = {
+  ...KIND_LABEL,
+  unclear: 'Needs a photo: street photo not enough',
+  none: 'Needs a photo: none found yet',
 };
 
 const COLOR: Record<PinKind, string> = {
@@ -34,12 +43,15 @@ export function pinState(poi: LoadedPoi): PinState {
   if ((status === 'confirmed' || status === 'corrected') && rating) return { kind: rating, verified: true };
   if (status === 'entrance_not_visible') return { kind: 'unclear', verified: true };
   if (poi.ai) return { kind: poi.ai.rating, verified: false };
-  return { kind: 'none', verified: false };
+  return { kind: 'none', verified: false, unchecked: poi.candidates.length > 0 };
 }
 
 /** `subject` is what the photo should show: "entrance" for places, "playground" for playgrounds. */
 export function pinLabel(state: PinState, subject = 'entrance'): string {
-  if (state.kind === 'none') return 'No AI rating yet';
+  // No AI answer: almost always because there is no street photo of the place at all.
+  if (state.kind === 'none') {
+    return state.unchecked ? 'Photo not checked by the AI yet' : `No photo yet: needs a photo of the ${subject}`;
+  }
   if (state.verified && state.kind === 'unclear') return `${subject[0].toUpperCase()}${subject.slice(1)} not visible, checked by a human`;
   // The AI abstaining is not a rating: it means the photo does not show enough.
   if (state.kind === 'unclear') return `AI could not judge this photo: needs a photo of the ${subject}`;

@@ -9,4 +9,5 @@ interface ImportMetaEnv {
   readonly VITE_EXTENSIONS?: 'off';
   readonly VITE_OSM_URL?: string;
   readonly VITE_JUDGE_URL?: string;
+  readonly VITE_LOGIN?: 'off';
 }

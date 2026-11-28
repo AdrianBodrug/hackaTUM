@@ -25,6 +25,8 @@ interface Props {
   onSelectOsm?: (id: string) => void;
   /** Draw OSM places that already have a wheelchair tag faintly. */
   osmFadeRated?: boolean;
+  /** While set, a click on the map reports its position (used to place an uploaded photo). */
+  onPick?: (lat: number, lon: number) => void;
 }
 
 const OSM_LEGEND: OsmRatingKey[] = ['yes', 'limited', 'no', 'none'];
@@ -87,14 +89,13 @@ function icon(state: PinState, selected: boolean, emphasis: '' | 'hl' | 'dim' = 
   });
 }
 
-export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osmPlaces, selectedOsmId, onSelectOsm, osmFadeRated = false }: Props) {
+export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osmPlaces, selectedOsmId, onSelectOsm, osmFadeRated = false, onPick }: Props) {
   // A dataset may hold places without a position (the door-photo control set). They get no pin.
   const pois = useMemo(() => allPois.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon)), [allPois]);
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const markers = useRef(new Map<string, { marker: L.Marker; look: string }>());
   const fitted = useRef(false);
-  const subject = pois[0] ? profileTypeOf(pois[0]).subject : 'entrance';
   const select = useRef(onSelect);
   select.current = onSelect;
   const selectOsm = useRef(onSelectOsm);
@@ -298,6 +299,19 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
     }
   }, [selectedOsmId, osmPlaces]);
 
+  // While a position is being picked, the next click on the map (not on a pin) reports where it was.
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !onPick) return;
+    const report = (e: L.LeafletMouseEvent) => onPick(e.latlng.lat, e.latlng.lng);
+    m.on('click', report);
+    m.getContainer().classList.add('map--picking');
+    return () => {
+      m.off('click', report);
+      m.getContainer().classList.remove('map--picking');
+    };
+  }, [onPick]);
+
   // Bring the selected place into view.
   useEffect(() => {
     const m = map.current;
@@ -323,12 +337,12 @@ export function MapView({ pois: allPois, selectedId, onSelect, highlightIds, osm
             <li key={state.kind}>
               <Pin state={state} />
               <Pin state={{ ...state, verified: true }} />
-              <span>{state.kind === 'unclear' ? `Needs a photo of the ${subject}` : pinLabel(state).split(',')[0]}</span>
+              <span>{state.kind === 'unclear' ? 'Needs a photo: street photo not enough' : pinLabel(state).split(',')[0]}</span>
             </li>
           ))}
           <li>
             <Pin state={{ kind: 'none', verified: false }} />
-            <span>No AI rating yet</span>
+            <span>Needs a photo: none found yet</span>
           </li>
         </ul>
         <p>

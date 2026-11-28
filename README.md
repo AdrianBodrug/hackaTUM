@@ -329,6 +329,15 @@ python vision/judge_server.py                # http://127.0.0.1:8787
 
 With a key the photo goes to Claude (about 3 to 5 s per photo); without one the service uses the local Ollama model and nothing leaves the computer. If the service is not running, the UI shows the photo instructions only. Nothing is stored: the answer is a draft on screen.
 
+**Uploads: an organisation adds its own photos as new places.** The "Uploads" view takes several photos at once. Each photo becomes a place on its own map and in its own review list; the places from the pipeline are not touched.
+
+- The position comes from the photo if the camera stored one (phones usually do). Otherwise click "Pick on map" and then the spot on the map, or use "Use my location".
+- Name, kind of place and a rating you already know are optional. With "Let the AI draft a rating for each photo now" the service asks the model right away (a few seconds per photo with an API key, up to a minute with the local model); places uploaded without a draft can get one later with one button.
+- **Table import:** choose the photos first, then a CSV file with one row per photo. Columns: `filename`, `lat`, `lon`, `name`, `category`, `rating` (`yes`, `limited` or `no`); only `filename` is required. German exports work too (semicolons, decimal commas, headers such as `Datei`, `Breite`, `Länge`, `Bewertung`). Rows and photos that find no partner are listed, nothing is guessed.
+- The same service stores the uploads, in `data/uploads/` (gitignored; set `UPLOAD_DIR` to move it). They are served as `GET /uploads.json` in the results format, see `docs/data-contract.md`. Without the service the view explains how to start it.
+
+**Demo sign-in.** The app opens with a sign-in screen. It is a demo: any email and password are accepted, nothing is sent anywhere, the password is not kept, and the email is remembered only for the browser tab (it is shown as the credit on uploaded photos). `VITE_LOGIN=off` in `ui/.env.local` skips the screen; so does `VITE_EXTENSIONS=off`.
+
 **A frontier model instead of the local one.** `vision/triage.py` can send the same question and the same picture to Claude through the Anthropic API. On the 87 rated places this was clearly better than the small local model (see `data/eval/eval_report_sources_models.md`):
 
 ```bash

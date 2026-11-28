@@ -207,6 +207,34 @@ All of these are **optional and additive**. A `results.json` without them stays 
 
 **Second dataset.** A second file in the same format can sit next to `results.json`, named `<collection>.json` (the mock ships `playgrounds.json`). Reviews for it are stored separately. The REST stub uses `GET /<collection>`.
 
+## Uploads (`GET /uploads.json` from `vision/judge_server.py`)
+
+Photos an organisation uploads become places in the collection `uploads`. It is the same format as `results.json`, served by the local photo service instead of a file, with `"area": "Uploaded by the organisation"`. The UI loads it from `${VITE_JUDGE_URL}/uploads.json` and shows an empty view if the service is not running.
+
+What differs from a pipeline place:
+
+| Field | Value for an upload |
+|---|---|
+| `poi_id` | `upload/<8 hex>` |
+| `osm_url` | `""` (there is no OSM object) |
+| `ground_truth_wheelchair` | the rating given with the upload, or `null`. The UI shows it as "Rating given with the upload". |
+| `candidates[].provider` | `"upload"` |
+| `candidates[].local_image_path` | `uploads/images/<image_id>.jpg`, relative to `uploads.json` |
+| `candidates[].creator_username` | who uploaded it (the `uploader` query parameter), or `null` |
+| `candidates[].distance_meters` | `0` (the photo's position is the place's position) |
+| `ai` | `null` until the model was asked; then the usual object, with `image_id` of the photo it looked at |
+
+Endpoints (all on `127.0.0.1`, browser origins on localhost only):
+
+| Call | Does |
+|---|---|
+| `POST /uploads/inspect` (body: the image) | Returns `{lat, lon, captured_at}` read from the photo's EXIF data, `null` where missing. Stores nothing. |
+| `POST /uploads?lat=&lon=&name=&category=&rating=&judge=1&uploader=` (body: the image) | Stores the photo as a place. `lat`/`lon` may be left out if the photo carries a position; otherwise HTTP 422 with `"code": "no_location"`. Two photos with the same name at the same spot become one place with two candidates. `judge=1` asks the model right away. |
+| `POST /uploads/judge?poi_id=` | Asks the model about the newest photo of an uploaded place and stores the answer as `ai`. |
+| `GET /uploads/images/<image_id>.jpg` | The stored photo. |
+
+Reviews of uploaded places are stored like all others: in the browser, keyed by the dataset URL.
+
 ## About the mock
 
 `ui/public/mock/results.json` is built by `python3 ui/scripts/make_mock.py`. The places are real (from `data/osm/*.geojson`). The photos, AI answers and reviews are **invented**, and the file carries `"mock": true`. The images are local SVG drawings, no Mapillary photos.
