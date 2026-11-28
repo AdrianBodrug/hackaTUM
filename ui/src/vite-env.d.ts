@@ -5,4 +5,5 @@ interface ImportMetaEnv {
   readonly VITE_RESULTS_URL?: string;
   readonly VITE_API_URL?: string;
   readonly VITE_TILE_URL?: string;
+  readonly VITE_MAP_STYLE?: string;
 }

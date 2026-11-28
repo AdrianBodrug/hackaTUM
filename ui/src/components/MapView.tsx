@@ -1,4 +1,7 @@
 import L from 'leaflet';
+import type { StyleSpecification } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import '@maplibre/maplibre-gl-leaflet';
 import { useEffect, useRef } from 'react';
 import type { LoadedPoi } from '../data/source';
 import { pinLabel, pinState, pinSvg, type PinState } from '../rating';
@@ -17,10 +20,25 @@ const LEGEND: PinState[] = [
   { kind: 'unclear', verified: false },
 ];
 
-// Standard OpenStreetMap tiles: no API key needed. They are toned down in CSS (.leaflet-tile-pane)
-// so the pins are the loudest thing on the map. Set VITE_TILE_URL to use other tiles.
-const TILE_URL = import.meta.env.VITE_TILE_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+// Basemap: OpenFreeMap vector tiles drawn with MapLibre. Sharp on every screen and at every zoom,
+// built from OpenStreetMap data, no API key and no account. If the style cannot be loaded (offline,
+// no WebGL) the map falls back to standard OSM image tiles. VITE_MAP_STYLE picks another style
+// (liberty, bright, positron or a full style URL); VITE_TILE_URL forces image tiles.
+const STYLE = import.meta.env.VITE_MAP_STYLE ?? 'liberty';
+const STYLE_URL = STYLE.startsWith('http') ? STYLE : `https://tiles.openfreemap.org/styles/${STYLE}`;
+const RASTER_URL = import.meta.env.VITE_TILE_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const VECTOR_CREDIT = `<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> ${OSM_CREDIT}`;
+
+/** The style without its own shop and amenity icons and without 3D buildings: a flat, quiet map
+ *  on which our pins are the only markers. */
+async function loadStyle(): Promise<StyleSpecification> {
+  const response = await fetch(STYLE_URL);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const style = (await response.json()) as StyleSpecification;
+  const hidden = (id: string) => id.startsWith('poi') || id === 'building-3d';
+  return { ...style, layers: style.layers.filter((layer) => !hidden(layer.id)) };
+}
 
 const PIN_SIZE = 30;
 /** The side panel floats over the left of the map on wide screens. Keep pins out from under it. */
@@ -49,7 +67,18 @@ export function MapView({ pois, selectedId, onSelect }: Props) {
   useEffect(() => {
     const m = L.map(container.current!, { center: [48.15, 11.572], zoom: 15, zoomControl: false });
     L.control.zoom({ position: 'topright' }).addTo(m);
-    L.tileLayer(TILE_URL, { maxZoom: 19, attribution: OSM_CREDIT }).addTo(m);
+    const imageTiles = () => {
+      if (map.current === m) L.tileLayer(RASTER_URL, { maxZoom: 19, attribution: OSM_CREDIT }).addTo(m);
+    };
+    map.current = m;
+    if (import.meta.env.VITE_TILE_URL) imageTiles();
+    else {
+      loadStyle().then((style) => {
+        if (map.current !== m) return;
+        L.maplibreGL({ style, attributionControl: false }).addTo(m);
+        m.attributionControl.addAttribution(VECTOR_CREDIT);
+      }, imageTiles);
+    }
     map.current = m;
     const known = markers.current;
     return () => {

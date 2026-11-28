@@ -285,6 +285,8 @@ cd ui && npm run dev
 
 The file format, and what the VLM step has to write, is in [docs/data-contract.md](docs/data-contract.md). `ui/public/data/` is gitignored.
 
+The basemap is an [OpenFreeMap](https://openfreemap.org) vector style (OpenStreetMap data, no API key). Without WebGL or network access to it, the map falls back to standard OSM image tiles. `VITE_MAP_STYLE` and `VITE_TILE_URL` change it; see `ui/.env.example`.
+
 All data access goes through `ui/src/data/source.ts`. `VITE_DATA_SOURCE=rest` switches to a REST stub (`GET /pois`, `POST /pois/:id/review`) for a later backend; see `ui/.env.example`.
 
 ## 10. Rules we must not break (licences)
