@@ -1,0 +1,25 @@
+Mapillary coverage for 7702 unrated places (radius 25 m, imagery <= 6 years old)
+any image nearby:       5138 (67%)
+image facing place:     4558 (59%)
+
+type                  places   nearby   facing
+shop                    3608      72%      66%
+kindergarten             858      43%      33%
+doctors                  636      77%      65%
+restaurant               613      73%      67%
+school                   360      21%      15%
+fast_food                307      78%      71%
+cafe                     299      79%      75%
+dentist                  219      80%      68%
+bar                      150      85%      77%
+community_centre         139      55%      44%
+toilets                  129      40%      35%
+pub                       85      73%      69%
+post_office               51      71%      45%
+clinic                    50      52%      48%
+university                43      60%      53%
+library                   39      38%      33%
+bank                      28      82%      75%
+theatre                   28      57%      54%
+pharmacy                  26      69%      54%
+hospital                  16      25%      19%

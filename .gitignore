@@ -1,0 +1,12 @@
+# Mapillary tile cache (re-downloadable, large)
+mly_tile_cache/
+
+# secrets
+.env
+*.token
+
+# python / OS
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
