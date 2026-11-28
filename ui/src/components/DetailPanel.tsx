@@ -25,7 +25,6 @@ const RATINGS: Rating[] = ['yes', 'limited', 'no'];
 const STATUS_TEXT = {
   confirmed: 'A human confirmed the AI rating',
   corrected: 'A human set this rating',
-  entrance_not_visible: 'A human marked the entrance as not visible',
 } as const;
 
 const date = (iso: string | null) =>
@@ -74,11 +73,13 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
       </div>
 
       <p className="status-line">
-        <Pin state={state} size={24} label />
+        <Pin state={state} size={24} label subject={type.subject} />
       </p>
       {reviewed && (
         <p className="reviewed-note">
-          {STATUS_TEXT[review.status as keyof typeof STATUS_TEXT]}
+          {review.status === 'entrance_not_visible'
+            ? `A human marked the ${type.subject} as not visible`
+            : STATUS_TEXT[review.status as keyof typeof STATUS_TEXT]}
           {review.reviewed_at ? ` on ${date(review.reviewed_at)}` : ''}.{' '}
           <button type="button" className="btn btn--small" onClick={onUndo}>
             Undo review <Key k="U" show={showKeys} />

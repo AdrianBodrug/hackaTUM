@@ -4,6 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import '@maplibre/maplibre-gl-leaflet';
 import { useEffect, useRef } from 'react';
 import type { LoadedPoi } from '../data/source';
+import { profileTypeOf } from '../config/profileTypes';
 import { pinLabel, pinState, pinSvg, type PinState } from '../rating';
 import { Pin } from './Pin';
 
@@ -61,6 +62,7 @@ export function MapView({ pois, selectedId, onSelect, highlightIds }: Props) {
   const map = useRef<L.Map | null>(null);
   const markers = useRef(new Map<string, { marker: L.Marker; look: string }>());
   const fitted = useRef(false);
+  const subject = pois[0] ? profileTypeOf(pois[0]).subject : 'entrance';
   const select = useRef(onSelect);
   select.current = onSelect;
 
@@ -124,7 +126,7 @@ export function MapView({ pois, selectedId, onSelect, highlightIds }: Props) {
       if (entry.look !== look) {
         entry.marker.setIcon(icon(state, selected, emphasis));
         entry.marker.setZIndexOffset(selected ? 1000 : emphasis === 'hl' ? 500 : state.verified ? 100 : 0);
-        entry.marker.getElement()?.setAttribute('aria-label', `${poi.name}, ${poi.category}: ${pinLabel(state)}`);
+        entry.marker.getElement()?.setAttribute('aria-label', `${poi.name}, ${poi.category}: ${pinLabel(state, profileTypeOf(poi).subject)}`);
         entry.look = look;
       }
     }
@@ -163,7 +165,7 @@ export function MapView({ pois, selectedId, onSelect, highlightIds }: Props) {
             <li key={state.kind}>
               <Pin state={state} />
               <Pin state={{ ...state, verified: true }} />
-              <span>{state.kind === 'unclear' ? 'Unclear / entrance not visible' : pinLabel(state).split(',')[0]}</span>
+              <span>{state.kind === 'unclear' ? `Unclear / ${subject} not visible` : pinLabel(state).split(',')[0]}</span>
             </li>
           ))}
           <li>

@@ -37,9 +37,10 @@ export function pinState(poi: LoadedPoi): PinState {
   return { kind: 'none', verified: false };
 }
 
-export function pinLabel(state: PinState): string {
+/** `subject` is what the photo should show: "entrance" for places, "playground" for playgrounds. */
+export function pinLabel(state: PinState, subject = 'entrance'): string {
   if (state.kind === 'none') return 'No AI rating yet';
-  if (state.verified && state.kind === 'unclear') return 'Entrance not visible, checked by a human';
+  if (state.verified && state.kind === 'unclear') return `${subject[0].toUpperCase()}${subject.slice(1)} not visible, checked by a human`;
   return `${KIND_LABEL[state.kind]}, ${state.verified ? 'human-verified' : 'AI suggestion'}`;
 }
 

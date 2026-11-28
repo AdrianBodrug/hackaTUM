@@ -29,9 +29,11 @@ interface Props {
   shown: number;
   total: number;
   onChange: (filter: FilterState) => void;
+  /** Label of the "not visible" status for this dataset. Default: entrances. */
+  notVisibleLabel?: string;
 }
 
-export function Filters({ filter, shown, total, onChange }: Props) {
+export function Filters({ filter, shown, total, onChange, notVisibleLabel }: Props) {
   const active = filter.status !== 'all' || filter.rating !== 'all';
   return (
     <form className="filters" aria-label="Filter places" onSubmit={(e) => e.preventDefault()}>
@@ -41,7 +43,7 @@ export function Filters({ filter, shown, total, onChange }: Props) {
           <option value="all">All</option>
           {Object.entries(STATUS_LABEL).map(([value, label]) => (
             <option key={value} value={value}>
-              {label}
+              {value === 'entrance_not_visible' && notVisibleLabel ? notVisibleLabel : label}
             </option>
           ))}
         </select>

@@ -9,6 +9,7 @@ import { StatsBar } from './components/StatsBar';
 import { exportReviews } from './data/exportReviews';
 import { dataSource, type Dataset, type LoadedPoi } from './data/source';
 import type { Rating, Review } from './data/types';
+import { profileTypeOf } from './config/profileTypes';
 import { EXTENSIONS } from './features/registry';
 import { confirmableRating, entranceNotVisible, isReviewable, rate, reviewQueue, UNREVIEWED } from './review';
 
@@ -118,7 +119,7 @@ export function App() {
     const next = rate(poi, rating);
     return review(poi, next, `${next.status} as ${rating}.`);
   };
-  const onNotVisible = (poi: LoadedPoi) => review(poi, entranceNotVisible(), 'marked as entrance not visible.');
+  const onNotVisible = (poi: LoadedPoi) => review(poi, entranceNotVisible(), `marked as ${profileTypeOf(poi).notVisibleLabel.toLowerCase()}.`);
   const onUndo = async (poi: LoadedPoi) => {
     if (poi.review.status === 'unreviewed') return;
     if ((await saveReview(poi, UNREVIEWED, 'review removed.')) && queue) {
@@ -200,7 +201,15 @@ export function App() {
       {dataset && (
         <div className="subbar">
           <StatsBar pois={pois} />
-          {!panelView && <Filters filter={filter} shown={visible.length} total={pois.length} onChange={setFilter} />}
+          {!panelView && (
+            <Filters
+              filter={filter}
+              shown={visible.length}
+              total={pois.length}
+              onChange={setFilter}
+              notVisibleLabel={pois[0] ? profileTypeOf(pois[0]).notVisibleLabel : undefined}
+            />
+          )}
         </div>
       )}
       {error && (
