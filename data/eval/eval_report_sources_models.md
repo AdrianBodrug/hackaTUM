@@ -17,6 +17,31 @@ set as it was at 16:00 (commit `fa78801`, 154 Google views). Its manifest is kep
 False green = the model saw no step where OSM says `no`. In the product this is never shown as
 accessible: "no step seen" always needs a human.
 
+## The same comparison through the real API (one call per photo)
+
+The table above came from agent sessions with about 40 photos each. Afterwards the same photos went
+through the Anthropic API one by one (`vision/triage.py --backend anthropic`), which is how a real run works:
+
+| Photos | Model | Answered | Agrees with OSM | False greens |
+|---|---|---|---|---|
+| Google Street View | Claude Opus 5.5, API | 27 | 16 (59%) | 1 |
+| Open photos | Claude Opus 5.5, API | 15 | 8 (53%) | 1 |
+| Google or open, cautious on conflict | Claude Opus 5.5, API | 35 | 23 (66%) | 1 |
+| Google Street View | qwen3.8 27b (local) | 23 | 4 (17%) | 2 |
+
+Session and API agree: on the Google photos both answered 21 of the same places and gave the same
+answer for 18. Through the API, Google is clearly ahead of the open photos (27 against 15 places),
+and the open photos still add 8 places Google could not answer.
+
+On 22 of the Google photos (14 of them chosen because Opus 5.5 had answered), Claude Opus 4.7 answered
+only 3, against 14 for Opus 5.5, and called one place with steps level. Too few photos for a firm
+ranking, but no sign that the older model is the better choice.
+
+The local qwen3.8 27b, good on door photos, is the weakest on street photos.
+
+Prediction files: `data/predictions/eval_google_claude_opus_5_5_api.jsonl`, `eval_open_claude_opus_5_5_api.jsonl`,
+`eval_google_qwen38_27b.jsonl`, `eval_google_claude_opus_4_7_subset22.jsonl` (manifest: `data/eval/compare22_opus47_manifest.json`).
+
 ## What it shows
 
 - **The small local model guesses on street photos.** It only ever reports steps, and it reports them
