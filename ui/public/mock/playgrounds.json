@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-28T13:00:00Z",
+  "mock": true,
+  "area": "München Maxvorstadt (sample playgrounds)",
+  "attribution": {
+    "osm": "© OpenStreetMap contributors, ODbL 1.0",
+    "images": "Mapillary, CC-BY-SA 4.0"
+  },
+  "pois": [
+    {
+      "poi_id": "sample/playground-1",
+      "osm_url": "https://www.openstreetmap.org/",
+      "name": "Sample playground Alter Nördlicher Friedhof",
+      "category": "playground",
+      "lat": 48.1535,
+      "lon": 11.5708,
+      "ground_truth_wheelchair": null,
+      "profile_type": "playground",
+      "candidates": [
+        {
+          "image_id": "sample-pg-1",
+          "local_image_path": "images/playground.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=sample-pg-1",
+          "captured_at": "2023-02-11T09:30:00Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 7.0,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "sample-pg-1",
+        "entrance_visible": true,
+        "name_match": null,
+        "step_count": "unclear",
+        "ramp_visible": false,
+        "rating": "limited",
+        "confidence": 0.64,
+        "reasoning": "Sample text: the access path and the ground surface were judged from one photo.",
+        "profile": {
+          "surface": "paved",
+          "path_step_free": true,
+          "equipment_wheelchair_usable": false,
+          "gate_width_class": "wide",
+          "seating": true
+        }
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "sample/playground-2",
+      "osm_url": "https://www.openstreetmap.org/",
+      "name": "Sample playground Georgenstraße",
+      "category": "playground",
+      "lat": 48.1548,
+      "lon": 11.576,
+      "ground_truth_wheelchair": null,
+      "profile_type": "playground",
+      "candidates": [
+        {
+          "image_id": "sample-pg-2",
+          "local_image_path": "images/playground.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=sample-pg-2",
+          "captured_at": "2024-03-11T09:30:00Z",
+          "creator_username": "mock_mapper_3",
+          "distance_meters": 8.0,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "sample-pg-2",
+        "entrance_visible": true,
+        "name_match": null,
+        "step_count": "unclear",
+        "ramp_visible": false,
+        "rating": "yes",
+        "confidence": 0.81,
+        "reasoning": "Sample text: the access path and the ground surface were judged from one photo.",
+        "profile": {
+          "surface": "rubber",
+          "path_step_free": true,
+          "equipment_wheelchair_usable": true,
+          "gate_width_class": "wide",
+          "seating": true
+        }
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "sample/playground-3",
+      "osm_url": "https://www.openstreetmap.org/",
+      "name": "Sample playground Schellingstraße",
+      "category": "playground",
+      "lat": 48.1508,
+      "lon": 11.5712,
+      "ground_truth_wheelchair": null,
+      "profile_type": "playground",
+      "candidates": [
+        {
+          "image_id": "sample-pg-3",
+          "local_image_path": "images/playground.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=sample-pg-3",
+          "captured_at": "2025-04-11T09:30:00Z",
+          "creator_username": "mock_mapper_4",
+          "distance_meters": 9.0,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "sample-pg-3",
+        "entrance_visible": true,
+        "name_match": null,
+        "step_count": "unclear",
+        "ramp_visible": false,
+        "rating": "no",
+        "confidence": 0.72,
+        "reasoning": "Sample text: the access path and the ground surface were judged from one photo.",
+        "profile": {
+          "surface": "sand",
+          "path_step_free": false,
+          "equipment_wheelchair_usable": false,
+          "gate_width_class": "narrow",
+          "seating": false
+        }
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "sample/playground-4",
+      "osm_url": "https://www.openstreetmap.org/",
+      "name": "Sample playground Arcisstraße",
+      "category": "playground",
+      "lat": 48.1489,
+      "lon": 11.5683,
+      "ground_truth_wheelchair": null,
+      "profile_type": "playground",
+      "candidates": [
+        {
+          "image_id": "sample-pg-4",
+          "local_image_path": "images/playground.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=sample-pg-4",
+          "captured_at": "2022-05-11T09:30:00Z",
+          "creator_username": "mock_mapper_1",
+          "distance_meters": 10.0,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "sample-pg-4",
+        "entrance_visible": true,
+        "name_match": null,
+        "step_count": "unclear",
+        "ramp_visible": false,
+        "rating": "limited",
+        "confidence": 0.47,
+        "reasoning": "Sample text: the access path and the ground surface were judged from one photo.",
+        "profile": {
+          "surface": "gravel",
+          "path_step_free": true,
+          "equipment_wheelchair_usable": false,
+          "gate_width_class": "standard",
+          "seating": true
+        }
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "sample/playground-5",
+      "osm_url": "https://www.openstreetmap.org/",
+      "name": "Sample playground Türkenstraße",
+      "category": "playground",
+      "lat": 48.1499,
+      "lon": 11.5762,
+      "ground_truth_wheelchair": null,
+      "profile_type": "playground",
+      "candidates": [
+        {
+          "image_id": "sample-pg-5",
+          "local_image_path": "images/playground.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=sample-pg-5",
+          "captured_at": "2023-06-11T09:30:00Z",
+          "creator_username": "mock_mapper_2",
+          "distance_meters": 11.0,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "sample-pg-5",
+        "entrance_visible": false,
+        "name_match": null,
+        "step_count": "unclear",
+        "ramp_visible": false,
+        "rating": "unclear",
+        "confidence": 0.25,
+        "reasoning": "Sample text: the access path and the ground surface were judged from one photo.",
+        "profile": {
+          "surface": null,
+          "path_step_free": null,
+          "equipment_wheelchair_usable": null,
+          "gate_width_class": "unclear",
+          "seating": null
+        }
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "sample/playground-6",
+      "osm_url": "https://www.openstreetmap.org/",
+      "name": "Sample playground Theresienstraße",
+      "category": "playground",
+      "lat": 48.1482,
+      "lon": 11.5725,
+      "ground_truth_wheelchair": null,
+      "profile_type": "playground",
+      "candidates": [
+        {
+          "image_id": "sample-pg-6",
+          "local_image_path": "images/playground.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=sample-pg-6",
+          "captured_at": "2024-07-11T09:30:00Z",
+          "creator_username": "mock_mapper_3",
+          "distance_meters": 12.0,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "sample-pg-6",
+        "entrance_visible": true,
+        "name_match": null,
+        "step_count": "unclear",
+        "ramp_visible": false,
+        "rating": "yes",
+        "confidence": 0.88,
+        "reasoning": "Sample text: the access path and the ground surface were judged from one photo.",
+        "profile": {
+          "surface": "rubber",
+          "path_step_free": true,
+          "equipment_wheelchair_usable": true,
+          "gate_width_class": "wide",
+          "seating": true
+        }
+      },
+      "review": {
+        "status": "confirmed",
+        "rating": "yes",
+        "reviewed_at": "2026-11-28T15:02:00Z"
+      }
+    },
+    {
+      "poi_id": "sample/playground-7",
+      "osm_url": "https://www.openstreetmap.org/",
+      "name": "Sample playground Barer Straße",
+      "category": "playground",
+      "lat": 48.1471,
+      "lon": 11.5741,
+      "ground_truth_wheelchair": null,
+      "profile_type": "playground",
+      "candidates": [
+        {
+          "image_id": "sample-pg-7",
+          "local_image_path": "images/playground.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=sample-pg-7",
+          "captured_at": "2025-08-11T09:30:00Z",
+          "creator_username": "mock_mapper_4",
+          "distance_meters": 13.0,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "sample-pg-7",
+        "entrance_visible": true,
+        "name_match": null,
+        "step_count": "unclear",
+        "ramp_visible": false,
+        "rating": "yes",
+        "confidence": 0.59,
+        "reasoning": "Sample text: the access path and the ground surface were judged from one photo.",
+        "profile": {
+          "surface": "paved",
+          "path_step_free": true,
+          "equipment_wheelchair_usable": false,
+          "gate_width_class": "standard",
+          "seating": true
+        }
+      },
+      "review": {
+        "status": "corrected",
+        "rating": "limited",
+        "reviewed_at": "2026-11-28T15:04:00Z"
+      }
+    },
+    {
+      "poi_id": "sample/playground-8",
+      "osm_url": "https://www.openstreetmap.org/",
+      "name": "Sample playground Amalienstraße",
+      "category": "playground",
+      "lat": 48.1516,
+      "lon": 11.5786,
+      "ground_truth_wheelchair": null,
+      "profile_type": "playground",
+      "candidates": [
+        {
+          "image_id": "sample-pg-8",
+          "local_image_path": "images/playground.svg",
+          "mapillary_url": "https://www.mapillary.com/app/?pKey=sample-pg-8",
+          "captured_at": "2022-09-11T09:30:00Z",
+          "creator_username": "mock_mapper_1",
+          "distance_meters": 14.0,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "ai": {
+        "model": "mock-vlm-v0",
+        "image_id": "sample-pg-8",
+        "entrance_visible": true,
+        "name_match": null,
+        "step_count": "unclear",
+        "ramp_visible": false,
+        "rating": "no",
+        "confidence": 0.77,
+        "reasoning": "Sample text: the access path and the ground surface were judged from one photo.",
+        "profile": {
+          "surface": "woodchips",
+          "path_step_free": false,
+          "equipment_wheelchair_usable": false,
+          "gate_width_class": "narrow",
+          "seating": true
+        }
+      },
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "poi_id": "sample/playground-9",
+      "osm_url": "https://www.openstreetmap.org/",
+      "name": "Sample playground Luisenstraße",
+      "category": "playground",
+      "lat": 48.1478,
+      "lon": 11.5661,
+      "ground_truth_wheelchair": null,
+      "profile_type": "playground",
+      "candidates": [],
+      "ai": null,
+      "review": {
+        "status": "unreviewed",
+        "rating": null,
+        "reviewed_at": null
+      }
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { LoadedPoi } from '../data/source';
-import type { Rating, StepCount } from '../data/types';
+import { profileTypeOf } from '../config/profileTypes';
+import type { Rating } from '../data/types';
 import { KIND_LABEL, pinState } from '../rating';
 import { confirmableRating, isReviewable } from '../review';
 import { Pin } from './Pin';
+import { ProfileFacts } from './ProfileFacts';
 
 interface Props {
   poi: LoadedPoi;
@@ -20,14 +22,12 @@ interface Props {
 }
 
 const RATINGS: Rating[] = ['yes', 'limited', 'no'];
-const STEPS: Record<StepCount, string> = { '0': 'No step', '1': '1 step', '2+': '2 or more steps', unclear: 'Unclear' };
 const STATUS_TEXT = {
   confirmed: 'A human confirmed the AI rating',
   corrected: 'A human set this rating',
   entrance_not_visible: 'A human marked the entrance as not visible',
 } as const;
 
-const yesNo = (value: boolean | null, unknown = 'Unclear') => (value === null ? unknown : value ? 'Yes' : 'No');
 const date = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
 const Key = ({ k, show }: { k: string; show?: boolean }) => (show ? <kbd aria-hidden="true">{k}</kbd> : null);
@@ -45,6 +45,7 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
   }, [poi.poi_id]);
 
   const { ai, review, candidates } = poi;
+  const type = profileTypeOf(poi);
   const photo = candidates[Math.min(photoIndex, candidates.length - 1)];
   const state = pinState(poi);
   const aiRating = confirmableRating(poi);
@@ -133,11 +134,12 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
           </figcaption>
         </figure>
       ) : (
-        <p className="photo-missing">No street-level photo shows this entrance. A volunteer needs to visit.</p>
+        <p className="photo-missing">{type.noPhotoText}</p>
       )}
 
       <section aria-labelledby="ai-heading">
         <h3 id="ai-heading">AI suggestion</h3>
+        {type.placeholder && <p className="muted small">Placeholder checklist: these fields will be replaced.</p>}
         {ai ? (
           <>
             <dl className="facts">
@@ -146,14 +148,7 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
                 <Pin state={{ kind: ai.rating, verified: false }} />
                 {KIND_LABEL[ai.rating]}
               </dd>
-              <dt>Steps</dt>
-              <dd>{STEPS[ai.step_count] ?? ai.step_count}</dd>
-              <dt>Ramp visible</dt>
-              <dd>{yesNo(ai.ramp_visible)}</dd>
-              <dt>Entrance visible</dt>
-              <dd>{yesNo(ai.entrance_visible)}</dd>
-              <dt>Sign matches name</dt>
-              <dd>{yesNo(ai.name_match, 'No sign readable')}</dd>
+              <ProfileFacts poi={poi} />
               <dt>Confidence</dt>
               <dd>
                 {ai.confidence === null ? (
@@ -218,7 +213,7 @@ export function DetailPanel({ poi, mock, showKeys, direction, onRate, onNotVisib
             aria-pressed={review.status === 'entrance_not_visible'}
             onClick={onNotVisible}
           >
-            Entrance not visible <Key k="X" show={showKeys} />
+            {type.notVisibleLabel} <Key k="X" show={showKeys} />
           </button>
         </section>
       )}

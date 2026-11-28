@@ -74,7 +74,7 @@ def candidates(n: int, idx: int, picture: str, *, bare: bool = False) -> list[di
     return out
 
 
-def ai(rating, steps, conf, reasoning, *, entrance=True, name=True, ramp=False):
+def ai(rating, steps, conf, reasoning, *, entrance=True, name=True, ramp=False, exact=None):
     return {
         "model": MODEL,
         "image_id": None,  # filled in below: the candidate the answer is based on
@@ -85,6 +85,23 @@ def ai(rating, steps, conf, reasoning, *, entrance=True, name=True, ramp=False):
         "rating": rating,
         "confidence": conf,
         "reasoning": reasoning,
+        "profile": entrance_profile(steps, exact, ramp),
+    }
+
+
+def entrance_profile(steps: str, exact: int | None, ramp: bool) -> dict:
+    """Optional detailed entrance profile (docs/data-contract.md). Invented, but consistent with the steps."""
+    if steps == "unclear":
+        return {"step_count_exact": None, "step_height": "unclear", "threshold": "unclear", "door": "unclear",
+                "width_class": "unclear", "obstacles": []}
+    n = exact if exact is not None else {"0": 0, "1": 1, "2+": 3}[steps]
+    return {
+        "step_count_exact": n,
+        "step_height": "not_applicable" if n == 0 else "low_up_to_7cm" if n == 1 and ramp else "high_over_7cm",
+        "threshold": ["none", "low", "none", "high"][n % 4] if n == 0 else "low",
+        "door": ["automatic", "manual_light", "manual_heavy"][n % 3],
+        "width_class": ["wide", "standard", "narrow", "standard"][n % 4],
+        "obstacles": [[], ["display_stand"], [], ["doormat", "bicycle_rack"]][n % 4],
     }
 
 
@@ -111,8 +128,8 @@ ROWS = [
     (1, "step1", ai("limited", "1", None, ONE, name=None), review()),  # model gave no confidence
     (1, "ramp", ai("limited", "1", 0.62, ONE_RAMP, ramp=True), review()),
     (2, "step2", ai("no", "2+", 0.88, MANY), review()),
-    (1, "step2", ai("no", "2+", 0.67, MANY), review()),
-    (1, "step2", ai("no", "2+", 0.41, WRONG, name=False), review()),
+    (1, "step2", ai("no", "2+", 0.67, MANY, exact=2), review()),
+    (1, "step2", ai("no", "2+", 0.41, WRONG, name=False, exact=5), review()),
     (1, "street", ai("unclear", "unclear", 0.20, HIDDEN, entrance=False, name=None), review()),
     (2, "blocked", ai("unclear", "unclear", 0.35, BLOCKED, name=None), review()),
     (1, "step0", ai("yes", "0", 0.83, YES), review("confirmed", "yes", "2026-11-28T14:02:11Z")),
@@ -139,7 +156,17 @@ RATED_TRUTH = ["yes", "yes", "yes", "limited", "limited", "no", "no", "no"]
 
 
 def main() -> None:
-    unrated = spread(load("unrated.geojson"), 22)
+    pool = load("unrated.geojson")
+    unrated = spread(pool, 22)
+    # Make sure the everyday-needs categories are in the mock, on rows where the AI saw steps.
+    for row, category in zip((4, 7, 8, 5, 9, 6), ("pharmacy", "doctors", "supermarket", "dentist", "bank", "bakery")):
+        taken = {p["poi_id"] for p in unrated}
+        match = next((p for p in pool if p["category"] == category and p["poi_id"] not in taken), None)
+        if match:
+            # Practices are often named after a person. The AI answers here are invented, so do not
+            # attach them to a named individual.
+            generic = {"doctors": "Arztpraxis (mock name)", "dentist": "Zahnarztpraxis (mock name)"}
+            unrated[row] = {**match, "name": generic.get(category, match["name"])}
     rated_all = load("rated.geojson")
     used: set[str] = set()
     rated = []
@@ -155,7 +182,10 @@ def main() -> None:
         answer = dict(answer) if answer else None
         if answer:
             answer["image_id"] = cands[0]["image_id"]
-        pois.append({**place, "candidates": cands, "ai": answer, "review": rev})
+        poi = {**place, "candidates": cands, "ai": answer, "review": rev}
+        if idx % 4 == 0:
+            poi["missing_tags"] = ["toilets:wheelchair"] if idx % 8 else ["toilets:wheelchair", "opening_hours"]
+        pois.append(poi)
     pois[21]["name"] = "Unnamed"  # the pipeline's default for places without a name tag
 
     doc = {
@@ -172,6 +202,53 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {len(pois)} POIs to {OUT / 'results.json'}")
+
+    grounds = playgrounds()
+    sample = {**doc, "area": "München Maxvorstadt (sample playgrounds)", "pois": grounds}
+    (OUT / "playgrounds.json").write_text(json.dumps(sample, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {len(grounds)} sample playgrounds to {OUT / 'playgrounds.json'}")
+
+
+# name, lat, lon, rating, confidence, review, (surface, path_step_free, equipment, gate, seating)
+PLAYGROUNDS = [
+    ("Sample playground Alter Nördlicher Friedhof", 48.1535, 11.5708, "limited", 0.64, review(), ("paved", True, False, "wide", True)),
+    ("Sample playground Georgenstraße", 48.1548, 11.5760, "yes", 0.81, review(), ("rubber", True, True, "wide", True)),
+    ("Sample playground Schellingstraße", 48.1508, 11.5712, "no", 0.72, review(), ("sand", False, False, "narrow", False)),
+    ("Sample playground Arcisstraße", 48.1489, 11.5683, "limited", 0.47, review(), ("gravel", True, False, "standard", True)),
+    ("Sample playground Türkenstraße", 48.1499, 11.5762, "unclear", 0.25, review(), None),
+    ("Sample playground Theresienstraße", 48.1482, 11.5725, "yes", 0.88, review("confirmed", "yes", "2026-11-28T15:02:00Z"), ("rubber", True, True, "wide", True)),
+    ("Sample playground Barer Straße", 48.1471, 11.5741, "yes", 0.59, review("corrected", "limited", "2026-11-28T15:04:00Z"), ("paved", True, False, "standard", True)),
+    ("Sample playground Amalienstraße", 48.1516, 11.5786, "no", 0.77, review(), ("woodchips", False, False, "narrow", True)),
+    ("Sample playground Luisenstraße", 48.1478, 11.5661, None, None, review(), None),
+]
+
+
+def playgrounds() -> list[dict]:
+    """Invented playgrounds for the second checklist type. NOT real OSM objects: ids start with sample/."""
+    out = []
+    for n, (name, lat, lon, rating, conf, rev, facts) in enumerate(PLAYGROUNDS, start=1):
+        cand = {
+            "image_id": f"sample-pg-{n}", "local_image_path": "images/playground.svg",
+            "mapillary_url": f"https://www.mapillary.com/app/?pKey=sample-pg-{n}",
+            "captured_at": f"202{2 + n % 4}-0{1 + n % 9}-11T09:30:00Z", "creator_username": f"mock_mapper_{1 + n % 4}",
+            "distance_meters": 6.0 + n, "license": "CC-BY-SA 4.0",
+        }
+        answer = None
+        if rating:
+            profile = dict(zip(("surface", "path_step_free", "equipment_wheelchair_usable", "gate_width_class", "seating"),
+                               facts or (None, None, None, "unclear", None)))
+            answer = {
+                "model": MODEL, "image_id": cand["image_id"], "entrance_visible": facts is not None, "name_match": None,
+                "step_count": "unclear", "ramp_visible": False, "rating": rating, "confidence": conf,
+                "reasoning": "Sample text: the access path and the ground surface were judged from one photo.",
+                "profile": profile,
+            }
+        out.append({
+            "poi_id": f"sample/playground-{n}", "osm_url": "https://www.openstreetmap.org/", "name": name,
+            "category": "playground", "lat": lat, "lon": lon, "ground_truth_wheelchair": None,
+            "profile_type": "playground", "candidates": [] if n == 9 else [cand], "ai": answer, "review": rev,
+        })
+    return out
 
 
 if __name__ == "__main__":

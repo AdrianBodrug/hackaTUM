@@ -23,9 +23,13 @@ export interface Dataset {
 
 export interface DataSource {
   kind: 'static' | 'rest';
-  load(): Promise<Dataset>;
+  /**
+   * Loads a dataset. 'places' is the main one. Any other name is a second dataset in the same
+   * format (static: `<name>.json` next to results.json; rest: GET /<name>).
+   */
+  load(collection?: string): Promise<Dataset>;
   /** Stores one review and returns it as stored. Never touches OSM or Wheelmap. */
-  saveReview(poiId: string, review: Review): Promise<Review>;
+  saveReview(poiId: string, review: Review, collection?: string): Promise<Review>;
 }
 
 export const dataSource: DataSource =
