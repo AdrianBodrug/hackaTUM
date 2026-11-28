@@ -1,6 +1,6 @@
 # Data contract: pipeline → UI
 
-**Status: proposal, not agreed yet.** Version 1.
+**Status: agreed on Sat 28 Nov.** Version 1.
 
 The UI reads one file, `results.json`, plus the image folder next to it. Nothing else.
 
@@ -84,7 +84,7 @@ Only `schema_version`, `generated_at` and `pois` are required.
 | `poi_id` | string | pipeline | `"node/123"`, `"way/456"`, `"relation/789"`. Unique. |
 | `osm_url`, `name`, `category`, `category_key`, `lat`, `lon` | | pipeline | Unchanged from the manifest. `name` is `"Unnamed"` if OSM has none. |
 | `ground_truth_wheelchair` | `"yes"` \| `"limited"` \| `"no"` \| `null` | pipeline | Existing OSM tag. Non-null means the place belongs to the evaluation set. |
-| `candidates` | list | pipeline | Best first. **Empty list** = no usable photo (the places from `pois_without_imagery.json`, if you include them). |
+| `candidates` | list | pipeline | Best first. **Empty list** = no usable photo (the places from `pois_without_imagery.json`). They stay in the file, so the map shows where a volunteer visit is needed. |
 | `ai` | object \| `null` | VLM step | `null` = the model has not looked at this place. |
 | `review` | object | **UI only** | The pipeline can leave it out. Missing = unreviewed. |
 
@@ -96,10 +96,10 @@ Only `schema_version`, `generated_at` and `pois` are required.
 | `image_id` | string \| `null` | The candidate the answer is based on. The UI shows this photo first. `null` if the model saw all candidates together. |
 | `entrance_visible` | boolean | |
 | `name_match` | boolean \| `null` | Does a sign match the place name? `null` = no sign readable. |
-| `step_count` | `"0"` \| `"1"` \| `"2+"` \| `"unknown"` | Strings, not numbers. Later used for the "cheapest fix" ranking. |
+| `step_count` | `"0"` \| `"1"` \| `"2+"` \| `"unclear"` | Strings, not numbers. Later used for the "cheapest fix" ranking. |
 | `ramp_visible` | boolean | |
 | `rating` | `"yes"` \| `"limited"` \| `"no"` \| `"unclear"` | `"unclear"` = the model abstains. Same value as `prediction` in `evaluate_predictions.py`. |
-| `confidence` | number, 0 to 1 | Review mode shows the lowest first. |
+| `confidence` | number, 0 to 1 \| `null` | Review mode shows the lowest first. `null` if the model gives none; then `unclear` places come first. |
 | `reasoning` | string | One to three sentences, shown to the reviewer. |
 
 ### `review`
@@ -107,7 +107,7 @@ Only `schema_version`, `generated_at` and `pois` are required.
 | Field | Type | Notes |
 |---|---|---|
 | `status` | `"unreviewed"` \| `"confirmed"` \| `"corrected"` \| `"entrance_not_visible"` | |
-| `rating` | `"yes"` \| `"limited"` \| `"no"` \| `null` | The human's rating. `confirmed`: equal to `ai.rating`. `corrected`: the human's choice. Otherwise `null`. |
+| `rating` | `"yes"` \| `"limited"` \| `"no"` \| `null` | The human's rating. `confirmed`: equal to `ai.rating`. `corrected`: the human's choice (also used when there was no AI suggestion). Otherwise `null`. |
 | `reviewed_at` | ISO 8601 string \| `null` | |
 
 Reviews live in the browser (localStorage) and leave it only through "Export reviews as JSON":
@@ -131,21 +131,41 @@ The first sketch of this contract was written before the pipeline existed. Where
 | `image.url` | `local_image_path` + `mapillary_url` | Mapillary thumbnail URLs expire, so the UI shows the downloaded file and links to mapillary.com. |
 | `image.creator` | `creator_username` | Manifest name. |
 | `image.distance_m` | `distance_meters` | Manifest name. |
-| `ai.rating: "unknown"` | `"unclear"` | `evaluate_predictions.py` documents `unclear`. |
+| `ai.rating: "unknown"`, `step_count: "unknown"` | `"unclear"` | `evaluate_predictions.py` documents `unclear`. One word for "cannot tell" everywhere. |
+| `confidence` required | `confidence` may be `null` | Not known yet whether the VLM gives one. |
 | (none) | `ai.image_id` | With several photos, the reviewer must see the one the model judged. |
 | (none) | `osm_url`, `category_key`, `license` | Already in the manifest, free to keep. |
 | top-level list | envelope with `schema_version` | Lets the UI detect an old file and mark mock data. |
 
-## Open questions for the team
+## Building `results.json`
 
-1. **Who joins manifest and VLM answers into `results.json`?** It is a small script: for each manifest entry, attach the `ai` block with the same `poi_id`.
-2. **One answer per place or per photo?** This contract assumes one `ai` block per place. If the VLM answers per photo, we need `ai` inside each candidate instead.
-3. **Does the VLM produce `confidence`?** Review mode sorts by it. If not, the UI falls back to "unclear first".
-4. **`step_count` uses `"unknown"`, `rating` uses `"unclear"`.** Two words for the same idea. Fine for me either way; say if you want one.
-5. **Places without photos:** include them (empty `candidates`, `ai: null`) so the map shows the whole picture, or leave them out?
+`ui/scripts/build_results.py` joins the pipeline output and the VLM answers:
+
+```bash
+python3 ui/scripts/build_results.py data/vlm_ready predictions.jsonl --out ui/public/data
+```
+
+It reads `vlm_input_manifest.json` and `pois_without_imagery.json` from the first folder, attaches the VLM answers by `poi_id`, writes `results.json` and copies `images/`. The folder `ui/public/data/` is gitignored.
+
+The VLM step writes **one line per place** (JSON Lines, or one JSON list):
+
+```json
+{"poi_id": "node/123", "model": "name-of-the-vlm", "image_id": "1094527632379875", "entrance_visible": true, "name_match": true, "step_count": "1", "ramp_visible": false, "rating": "limited", "confidence": 0.7, "reasoning": "One step at the door."}
+```
+
+- `prediction` is accepted instead of `rating`, so the same file works with `pipeline/evaluate_predictions.py`.
+- Only `poi_id` and `rating` (or `prediction`) are required. Missing fields get neutral defaults: `step_count: "unclear"`, `confidence: null`, `name_match: null`, `entrance_visible: true` unless the rating is `unclear`.
+
+## Decisions (Sat 28 Nov)
+
+1. The UI side provides the join script (above).
+2. One `ai` answer per place, not per photo.
+3. `confidence` may be `null`; it is not known yet whether the VLM gives one.
+4. `"unclear"` is the only word for "cannot tell", in `rating` and in `step_count`.
+5. Places without a photo stay in the file with empty `candidates` and `ai: null`.
 
 ## About the mock
 
 `ui/public/mock/results.json` is built by `python3 ui/scripts/make_mock.py`. The places are real (from `data/osm/*.geojson`). The photos, AI answers and reviews are **invented**, and the file carries `"mock": true`. The images are local SVG drawings, no Mapillary photos.
 
-It covers: every `ai.rating`, every `step_count`, ramp, entrance not visible, name mismatch, no sign readable, all four review states, places with 0 to 3 photos, a photo without date and creator, `ai: null` with and without a photo, an unnamed place, a `way/` id, and 8 rated places including one false green (model says `yes`, OSM says `no`).
+It covers: every `ai.rating`, every `step_count`, ramp, entrance not visible, name mismatch, no sign readable, all four review states, places with 0 to 3 photos, a photo without date and creator, an answer without confidence, `ai: null` with and without a photo, an unnamed place, a `way/` id, and 8 rated places including one false green (model says `yes`, OSM says `no`).

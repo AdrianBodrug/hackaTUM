@@ -15,3 +15,9 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
+
+# UI
+node_modules/
+ui/dist/
+ui/public/data/
+ui/.env.local

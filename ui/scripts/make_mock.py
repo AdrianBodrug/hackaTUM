@@ -108,13 +108,13 @@ ROWS = [
     (3, "step0", ai("yes", "0", 0.78, YES), review()),
     (1, "ramp", ai("yes", "1", 0.74, RAMP, ramp=True), review()),
     (2, "step1", ai("limited", "1", 0.71, ONE), review()),
-    (1, "step1", ai("limited", "1", 0.55, ONE, name=None), review()),
+    (1, "step1", ai("limited", "1", None, ONE, name=None), review()),  # model gave no confidence
     (1, "ramp", ai("limited", "1", 0.62, ONE_RAMP, ramp=True), review()),
     (2, "step2", ai("no", "2+", 0.88, MANY), review()),
     (1, "step2", ai("no", "2+", 0.67, MANY), review()),
     (1, "step2", ai("no", "2+", 0.41, WRONG, name=False), review()),
-    (1, "street", ai("unclear", "unknown", 0.20, HIDDEN, entrance=False, name=None), review()),
-    (2, "blocked", ai("unclear", "unknown", 0.35, BLOCKED, name=None), review()),
+    (1, "street", ai("unclear", "unclear", 0.20, HIDDEN, entrance=False, name=None), review()),
+    (2, "blocked", ai("unclear", "unclear", 0.35, BLOCKED, name=None), review()),
     (1, "step0", ai("yes", "0", 0.83, YES), review("confirmed", "yes", "2026-11-28T14:02:11Z")),
     (1, "step2", ai("no", "2+", 0.79, MANY), review("confirmed", "no", "2026-11-28T14:03:40Z")),
     (2, "step1", ai("limited", "1", 0.66, ONE), review("confirmed", "limited", "2026-11-28T14:05:02Z")),
@@ -130,7 +130,7 @@ ROWS = [
     (1, "step0", ai("yes", "0", 0.81, YES), review("confirmed", "yes", "2026-11-28T14:11:20Z")),  # truth yes
     (2, "step1", ai("limited", "1", 0.64, ONE), review()),  # truth yes: model too strict
     (1, "step1", ai("limited", "1", 0.72, ONE), review()),  # truth limited
-    (1, "blocked", ai("unclear", "unknown", 0.28, BLOCKED, name=None), review()),  # truth limited: abstains
+    (1, "blocked", ai("unclear", "unclear", 0.28, BLOCKED, name=None), review()),  # truth limited: abstains
     (1, "step2", ai("no", "2+", 0.84, MANY), review()),  # truth no
     (1, "step0", ai("yes", "0", 0.60, YES), review()),  # truth no: FALSE GREEN
     (0, "", None, review()),  # truth no, no image

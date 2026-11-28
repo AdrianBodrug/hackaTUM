@@ -5,7 +5,7 @@
 export type Rating = 'yes' | 'limited' | 'no';
 /** The model may abstain. 'unclear' is the spelling pipeline/evaluate_predictions.py uses. */
 export type AiRating = Rating | 'unclear';
-export type StepCount = '0' | '1' | '2+' | 'unknown';
+export type StepCount = '0' | '1' | '2+' | 'unclear';
 export type ReviewStatus = 'unreviewed' | 'confirmed' | 'corrected' | 'entrance_not_visible';
 
 /** One street-level photo. Same names as the pipeline's Candidate. */
@@ -32,7 +32,8 @@ export interface AiAssessment {
   step_count: StepCount;
   ramp_visible: boolean;
   rating: AiRating;
-  confidence: number; // 0 to 1
+  /** 0 to 1. null if the model gives no confidence. */
+  confidence: number | null;
   reasoning: string;
 }
 
@@ -40,6 +41,7 @@ export interface AiAssessment {
 export interface Review {
   status: ReviewStatus;
   /** The human's rating. null while unreviewed and for entrance_not_visible. */
+  // 'corrected' also covers a human rating for a place that had no AI suggestion.
   rating: Rating | null;
   reviewed_at: string | null; // ISO 8601
 }
@@ -49,12 +51,12 @@ export interface Poi {
   osm_url: string;
   name: string; // "Unnamed" if OSM has no name
   category: string; // value of amenity=* or shop=*
-  category_key: 'amenity' | 'shop';
+  category_key?: 'amenity' | 'shop';
   lat: number;
   lon: number;
   /** Existing OSM wheelchair=* tag. Non-null = evaluation set. Never shown to the VLM. */
   ground_truth_wheelchair: Rating | null;
-  /** Best first. Empty = no usable photo. */
+  /** Best first. Empty = no usable photo (entries from pois_without_imagery.json). */
   candidates: Candidate[];
   /** null = the VLM has not looked at this place (yet, or there is no photo). */
   ai: AiAssessment | null;
