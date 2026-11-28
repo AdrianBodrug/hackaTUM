@@ -140,6 +140,19 @@ CLAUDE_SCHEMA = {"type": "object", "additionalProperties": False,
                                 "confidence": {"type": "number"}, "evidence": {"type": "string"}},
                  "required": list(ENUMS) + ["confidence", "evidence"]}
 _claude = None
+# US dollars per million tokens (input, output), Anthropic list prices of 3 Nov 2026. Thinking is billed
+# as output. Used only for the running cost estimate and the --budget-usd stop.
+CLAUDE_PRICES = {"claude-fable-5-2": (8.0, 40.0), "claude-opus-5-5": (4.0, 20.0),
+                 "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
+SPENT = {"input_tokens": 0, "output_tokens": 0, "calls": 0}
+
+
+def spent_usd(model):
+    """Estimated cost of the API calls made by this process so far. None if the model's price is unknown."""
+    if model not in CLAUDE_PRICES:
+        return None
+    price_in, price_out = CLAUDE_PRICES[model]
+    return (SPENT["input_tokens"] * price_in + SPENT["output_tokens"] * price_out) / 1e6
 
 
 def ask_claude(place, im, model, max_side, crop=True, effort="medium"):
@@ -176,12 +189,17 @@ def ask_claude(place, im, model, max_side, crop=True, effort="medium"):
         return None, f"api_error_{e.status_code}"
     except anthropic.APIConnectionError:
         sys.exit("Anthropic API: no connection. Check the network and start again; finished photos are kept.")
+    SPENT["calls"] += 1
+    SPENT["input_tokens"] += response.usage.input_tokens
+    SPENT["output_tokens"] += response.usage.output_tokens
+    usage = {"input_tokens": response.usage.input_tokens, "output_tokens": response.usage.output_tokens}
     if response.stop_reason == "refusal":
-        return None, "refusal"
+        return {"usage": usage}, "refusal"
     try:
         answer = json.loads(json_part(next(b.text for b in response.content if b.type == "text")))
     except (StopIteration, ValueError):
         return None, "invalid_output"
+    answer["usage"] = usage
     if not valid(answer):
         return answer, "invalid_output"
     answer["seconds"] = round(time.time() - t, 1)
@@ -262,6 +280,8 @@ def main():
                     help="ollama = local model (default); anthropic = Claude through the API (photos leave this machine)")
     ap.add_argument("--model", default=None, help=f"default: {DEFAULT_MODEL} (ollama) or {DEFAULT_CLAUDE} (anthropic)")
     ap.add_argument("--effort", default="medium", help="anthropic only: low | medium | high | xhigh | max")
+    ap.add_argument("--budget-usd", type=float, help="anthropic only: stop cleanly before the estimated cost of "
+                    "this run passes this amount (finished photos are kept; start again to continue)")
     ap.add_argument("--limit", type=int, help="only the first N places (quick test)")
     ap.add_argument("--max-side", type=int, default=1024, help="resize longest side before sending")
     ap.add_argument("--all-images", action="store_true",
@@ -277,11 +297,22 @@ def main():
     done = {(r["osm_id"], r["image_id"]) for r in read_jsonl(raw_path) if mine(r)}
     os.chdir(ROOT)                                   # image paths in candidates are repo-relative
     t0 = time.time()
+    if a.budget_usd and a.backend == "anthropic" and a.model not in CLAUDE_PRICES:
+        sys.exit(f"--budget-usd needs a known price for {a.model}; add it to CLAUDE_PRICES.")
+    over_budget = False
     with open(raw_path, "a") as fh:
         for i, p in enumerate(places, 1):
+            if over_budget:
+                break
             for im in p["images"][:1] if a.first_only else p["images"]:
                 if (p["osm_id"], im["image_id"]) in done:
                     continue
+                # Leave room for one more call at twice the average cost so far.
+                cost = spent_usd(a.model) if a.backend == "anthropic" else None
+                if a.budget_usd and cost is not None and cost + 2 * cost / max(1, SPENT["calls"]) > a.budget_usd:
+                    print(f"  budget reached: about ${cost:.2f} of ${a.budget_usd:.2f} spent after {SPENT['calls']} calls; stopping")
+                    over_budget = True
+                    break
                 q = quality_check(im["file"])
                 row = {"osm_id": p["osm_id"], "image_id": im["image_id"], "model": a.model, "prompt": PROMPT_VERSION,
                        "cropped": cropped(im, not a.no_crop),
@@ -320,6 +351,10 @@ def main():
     for o in out:
         counts[o["bucket"]] = counts.get(o["bucket"], 0) + 1
     print(f"wrote {len(out)} places to {a.out}: {counts}")
+    if a.backend == "anthropic" and SPENT["calls"]:
+        cost = spent_usd(a.model)
+        print(f"API use in this run: {SPENT['calls']} calls, {SPENT['input_tokens']} input and {SPENT['output_tokens']} output "
+              f"tokens" + (f", about ${cost:.2f}" if cost is not None else ""))
 
 
 if __name__ == "__main__":
