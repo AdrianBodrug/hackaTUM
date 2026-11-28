@@ -105,6 +105,8 @@ function NeedItem({ entry, onSelect }: { entry: NeedEntry; onSelect: (poiId: str
   const [open, setOpen] = useState(false);
   const { poi } = entry;
   const helpId = `nearby-help-${poi.poi_id.replace(/\W/g, '-')}`;
+  // An entry that only lacks tags needs a visit, not a photo.
+  const needsPhoto = entry.reasons.some((reason) => reason.kind !== 'missing_tags');
   return (
     <li className="nearby__item">
       <div className="nearby__head">
@@ -121,6 +123,10 @@ function NeedItem({ entry, onSelect }: { entry: NeedEntry; onSelect: (poiId: str
           <li key={reason.kind}>{reasonText(reason)}</li>
         ))}
       </ul>
+      {!needsPhoto ? (
+        <p className="small muted">No new photo needed here. Only the details above are missing.</p>
+      ) : (
+        <>
       <p className="small">
         <strong>{gainText(entry.gain)}</strong>
       </p>
@@ -144,6 +150,8 @@ function NeedItem({ entry, onSelect }: { entry: NeedEntry; onSelect: (poiId: str
           <li>Wait until nobody is in the picture.</li>
         </ol>
       </div>
+        </>
+      )}
     </li>
   );
 }
