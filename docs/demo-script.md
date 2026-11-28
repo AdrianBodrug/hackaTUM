@@ -19,8 +19,9 @@ The start commands are at the end of this page.
 
 ## If something fails
 
-- **No internet or the map stays grey:** the list on the left still works; keep going with the list and the detail panel. Better: play the recorded walk-through.
-- **The upload answers with an error:** the door-photo service is not running or has no network. Show the 12 prepared door photos in **Door photos** instead.
+- **No internet or the map stays grey:** the list on the left still works; keep going with the list and the detail panel. Better: play the recorded walk-through, [`docs/demo/demo-walkthrough.mp4`](demo/demo-walkthrough.mp4) (40 seconds, with captions, recorded on the real Munich data).
+- **The upload is slow (about 30 s instead of 3 s):** the API account has no credit or there is no network, and the service is using the local model instead. Keep talking, or show the 12 prepared door photos in **Door photos**.
+- **The upload answers with an error:** the door-photo service is not running. Show the 12 prepared door photos instead.
 - **Old reviews show up:** open the tab in a private window; reviews are stored per browser.
 
 ## What not to claim
