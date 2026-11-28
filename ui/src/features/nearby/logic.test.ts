@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { LoadedPoi } from '../../data/source';
 import type { AiAssessment, Review } from '../../data/types';
-import { distanceMeters, gainAt, nearbyNeeds, reasonsFor } from './logic';
+import { distanceMeters, gainAt, gainText, nearbyNeeds, reasonsFor } from './logic';
 
 const UNREVIEWED: Review = { status: 'unreviewed', rating: null, reviewed_at: null };
 const PHOTO = { image_id: 'i', local_image_path: 'a.jpg', image_url: 'a.jpg', mapillary_url: '', captured_at: null, creator_username: null, distance_meters: 5, license: '' };
@@ -95,5 +95,10 @@ describe('gainAt', () => {
       poi('near-verified', { lat: north(5), review: { status: 'confirmed', rating: 'yes', reviewed_at: 'x' } }),
     ];
     expect(gainAt(spot, pois)).toBe(2);
+  });
+
+  it('words the gain in plain language', () => {
+    expect(gainText(1)).toBe('1 photo, up to 1 place');
+    expect(gainText(3)).toBe('1 photo, up to 3 places');
   });
 });

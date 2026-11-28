@@ -105,5 +105,7 @@ export function formatDistance(meters: number): string {
 }
 
 export function gainText(gain: number): string {
+  // 0 happens when the place and its neighbours already have a rating (by a human or in OSM).
+  if (gain === 0) return 'No unrated places within reach of this photo spot';
   return `1 photo, up to ${gain} ${gain === 1 ? 'place' : 'places'}`;
 }
