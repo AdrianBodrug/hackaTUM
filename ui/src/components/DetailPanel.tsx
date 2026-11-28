@@ -35,6 +35,8 @@ const PROVIDER_NAME: Record<string, string> = {
   panoramax: 'Panoramax',
   kartaview: 'KartaView',
   wikimedia: 'Wikimedia Commons',
+  // Not open data: internal comparison only. Nothing derived from it may go into OpenStreetMap.
+  google: 'Google Street View',
 };
 
 function source(url: string, provider?: string): string {
@@ -42,6 +44,7 @@ function source(url: string, provider?: string): string {
   if (url.includes('mapillary.com')) return 'Mapillary';
   if (url.includes('panoramax')) return 'Panoramax';
   if (url.includes('kartaview.org')) return 'KartaView';
+  if (url.includes('google.com/maps')) return 'Google Street View';
   if (url.includes('wikimedia.org')) return 'Wikimedia Commons';
   if (url.includes('openstreetmap.org')) return 'OpenStreetMap';
   return 'Source';
