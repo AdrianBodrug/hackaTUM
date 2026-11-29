@@ -52,7 +52,8 @@
 @keyframes login-draw { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
 @keyframes login-breathe { 50% { transform: scale(0.9); opacity: 0.75; } }
 
-.login h1 { font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.02em; }
+.login h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; }
+.login__tagline { display: block; margin-top: 0.2rem; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; color: #3a4250; }
 .login__lead { margin-top: 0.35rem; color: #3a4250; min-height: 1.5em; }
 .login__form { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.4rem; text-align: left; }
 .login__form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8125rem; font-weight: 600; color: #2b3340; }

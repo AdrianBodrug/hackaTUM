@@ -1,6 +1,6 @@
-# POI → Mapillary → VLM dataset pipeline
+# RampUp pipeline: POI → Mapillary → VLM dataset
 
-`fetch_and_filter_pois.py` builds the input for the remote pre-scan (main README, section 2c):
+`fetch_and_filter_pois.py` builds the input for RampUp's street-photo screening (main README: [How it works](../README.md#4-how-it-works)):
 
 1. **OSM (Overpass):** amenities and shops in `TARGET_BBOX` **without** a `wheelchair` tag (nodes, ways and relations via `out center`).
 2. **Aim at the door:** if OSM has an `entrance=*` node on the POI's building, the camera filter targets that door instead of the POI's centre point. See "What is beyond the spec" below.
@@ -149,11 +149,11 @@ Every candidate carries `provider`, `license` and `creator_username`. `mapillary
 - **SfM-corrected fields first.** `computed_geometry` and `computed_compass_angle` are used when present; raw GPS and compass are only a fallback, recorded in `angle_source`.
 - **Expired thumbnail URLs.** Mapillary thumbnail URLs are signed and expire. Downloads from cached responses refresh the URL once via the Graph API.
 - **Token handling.** The token is sent as an `Authorization: OAuth` header and checked up front, so it never appears in URLs, logs or cache files.
-- **Attribution.** Every candidate carries `creator_username` + `license` (CC-BY-SA), and `run_summary.json` carries the OSM/ODbL notice. See main README, section 10.
+- **Attribution.** Every candidate carries `creator_username` + `license` (CC-BY-SA), and `run_summary.json` carries the OSM/ODbL notice. See the main README: [Photo sources and licences](../README.md#6-photo-sources-and-licences).
 
 ## Known limits
 
-- The heading test assumes a horizontal field of view of roughly 2 × `MAX_ANGLE_DIFF_DEGREES`. Phone portrait shots are narrower, so 55° is generous. The main README's analysis suggests about 30° and 12 m for a strict set. Try `MAX_ANGLE_DIFF_DEGREES=30 SEARCH_RADIUS_METERS=12` and compare the funnels.
+- The heading test assumes a horizontal field of view of roughly 2 × `MAX_ANGLE_DIFF_DEGREES`. Phone portrait shots are narrower, so 55° is generous. Our manual sample check suggested about 30° and 12 m for a strict set. Try `MAX_ANGLE_DIFF_DEGREES=30 SEARCH_RADIUS_METERS=12` and compare the funnels.
 - There is no occlusion check (parked cars, trees). That is the VLM's job: its first question should be "is an entrance clearly visible?", and it should abstain otherwise.
 - Building multipolygons (relations) are not used for entrance matching.
 

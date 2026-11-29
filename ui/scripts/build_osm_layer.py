@@ -93,7 +93,7 @@ def overpass(query: str) -> dict:
     last: Exception | None = None
     for url in OVERPASS_URLS:
         try:
-            req = urllib.request.Request(url, data=body, headers={"User-Agent": "wheelmap-review-ui/0.1"})
+            req = urllib.request.Request(url, data=body, headers={"User-Agent": "rampup-ui/0.1"})
             with urllib.request.urlopen(req, timeout=180) as response:
                 return json.loads(response.read())
         except Exception as e:  # busy server: try the next one

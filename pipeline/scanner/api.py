@@ -26,7 +26,7 @@ async def lifespan(_: FastAPI):
     engine.dispose()
 
 
-app = FastAPI(title="Wheelmap Mission Control: scanner API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="RampUp: scanner API", version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],

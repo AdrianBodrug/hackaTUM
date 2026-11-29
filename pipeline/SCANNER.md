@@ -1,4 +1,4 @@
-# Tile-queue scanner (PostGIS)
+# RampUp tile-queue scanner (PostGIS)
 
 This is the always-on version of `fetch_and_filter_pois.py`. It keeps a queue of map tiles in PostgreSQL/PostGIS. A background worker scans the tiles one by one, and the app can push the area a user is looking at to the front of the queue. The scanner reuses the batch pipeline's code for distance, bearing, filtering, entrance targeting and downloads, and reads the same `.env` settings.
 

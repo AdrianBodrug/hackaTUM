@@ -1,4 +1,4 @@
-# Data contract: pipeline → UI
+# RampUp data contract: pipeline → UI
 
 **Status: agreed on Sat 28 Nov.** Version 1.
 

@@ -72,7 +72,7 @@ def check_osm(pois: list[dict]) -> None:
     for url in OVERPASS_URLS:
         request = urllib.request.Request(
             url, data=urllib.parse.urlencode({"data": query}).encode(),
-            headers={"User-Agent": "wheelmap-prelabel-ui/0.1 (hackathon project)"},
+            headers={"User-Agent": "rampup-ui/0.1 (hackathon project)"},
         )
         try:
             with urllib.request.urlopen(request, timeout=90) as response:

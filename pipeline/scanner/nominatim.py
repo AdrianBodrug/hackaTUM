@@ -14,7 +14,7 @@ from shapely.geometry.base import BaseGeometry
 
 from .tiles import geometry_from_geojson
 
-USER_AGENT = "wheelmap-mission-control-scanner/1.0 (hackathon research; admin region seeding)"
+USER_AGENT = "rampup-scanner/1.0 (hackathon research; admin region seeding)"
 
 
 @dataclass

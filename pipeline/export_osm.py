@@ -51,8 +51,8 @@ import requests
 SANDBOX_API = "https://master.apis.dev.openstreetmap.org/api/0.6"
 PRODUCTION_API = "https://api.openstreetmap.org/api/0.6"
 LIVE_READ_API = PRODUCTION_API  # read-only source for --mirror
-USER_AGENT = "wheelmap-mission-control/0.1 (hackaTUM 2026)"
-CREATED_BY = "Wheelmap Mission Control (hackaTUM 2026)"
+USER_AGENT = "rampup/0.1 (hackaTUM 2026)"
+CREATED_BY = "RampUp (hackaTUM 2026)"
 RATINGS = ("yes", "limited", "no")
 HUMAN = ("confirmed", "corrected")
 OPEN_PROVIDERS = {"mapillary", "panoramax", "kartaview", "wikimedia"}
@@ -328,7 +328,7 @@ def changeset_tags(decisions: list[Decision], plan: Plan, sandbox: bool) -> dict
                    "each rated by a human reviewer from street-level photos" + (" (sandbox test)" if sandbox else ""),
         "created_by": CREATED_BY,
         "source": changeset_source(decisions),
-        "hashtags": "#wheelmap;#hackaTUM",
+        "hashtags": "#RampUp;#wheelmap;#hackaTUM",
         "review_requested": "yes",
     }
 
