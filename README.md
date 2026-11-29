@@ -57,7 +57,7 @@ We pulled every everyday place in Munich from OSM (night of 27 to 28 Nov 2026):
 
 ![Munich coverage map](figures/munich_wheelchair_coverage.png)
 
-Every rating today needs a person standing in front of the door. That does not scale to thousands of places.
+Today, a volunteer has to visit every single place in person to check its entrance. There are not enough volunteers for thousands of places.
 
 ## 2. What RampUp does
 
