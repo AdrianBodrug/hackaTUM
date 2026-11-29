@@ -64,7 +64,7 @@ Full tables: [`data/eval/eval_report_v2.md`](../../data/eval/eval_report_v2.md),
 
 The output follows **your data contract** (`docs/data-contract.md`, the `ai` block) exactly. It was tested with your `build_results.py` and your latest UI (with maplibre).
 
-**You need three branches together:** `dataset/munich-sample` (Kacper's photos), `feature/ui` (yours) and `feature/vision-triage` (this one).
+**You need three branches together:** `dataset/munich-sample` (Kacper's photos), `feature/ui` (yours) and `feature/vision-triage` (this one). (All three have since been merged into `main`.)
 
 ```bash
 # from the repo root, with all three branches merged

@@ -1,4 +1,4 @@
-# Vision lane: AI entrance triage
+# RampUp vision: AI entrance triage
 
 > **Team handoff, results and examples: [docs/vision/HANDOFF.md](../docs/vision/HANDOFF.md)**
 > **Model comparison (qwen3-vl vs gemma4 vs qwen3.8 vs Claude): [docs/vision/MODEL_COMPARISON.md](../docs/vision/MODEL_COMPARISON.md)**

@@ -1,6 +1,6 @@
 # Image datasets for the VLM: what each picture is and how to use it
 
-For the vision lane (`vision/`) and the UI (`ui/`), and for any agent working on them. It describes the three image folders under `data/` on branch `feature/scanner-multisource`, as generated on 28 Nov 2026 by `pipeline/fetch_and_filter_pois.py` and `pipeline/google_streetview_test.py`. The code is documented in `pipeline/README.md` and `pipeline/SCANNER.md`.
+For the vision lane (`vision/`) and the UI (`ui/`), and for any agent working on them. It describes the image folders under `data/`, as generated on 28 Nov 2026 by `pipeline/fetch_and_filter_pois.py` and `pipeline/google_streetview_test.py`. The code is documented in `pipeline/README.md` and `pipeline/SCANNER.md`.
 
 ## The three datasets
 

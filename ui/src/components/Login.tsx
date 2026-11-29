@@ -96,7 +96,10 @@ export function Login({ onSignIn }: { onSignIn: (email: string) => void }) {
             <path className="login__tick" d="M14.5 24.8l6.4 6.4 12.6-14" />
           </svg>
         </div>
-        <h1 id="login-title">Wheelmap pre-label review</h1>
+        <h1 id="login-title" className="brand">
+          Ramp<span className="brand__up">Up</span>{' '}
+          <span className="login__tagline">Wheelchair-entrance review</span>
+        </h1>
         <p className="login__lead">
           {stage === 'welcome' || stage === 'leaving' ? 'Welcome back. Opening your map…' : "Sign in to your organisation's workspace."}
         </p>

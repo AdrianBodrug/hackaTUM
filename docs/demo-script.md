@@ -1,4 +1,4 @@
-# Demo walk-through (about 3 minutes)
+# RampUp demo walk-through (about 3 minutes)
 
 Two browser tabs, both prepared before the pitch:
 

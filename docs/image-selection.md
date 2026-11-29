@@ -1,4 +1,4 @@
-# How we choose street-level photos for a place
+# RampUp: how we choose street-level photos for a place
 
 For each place without a wheelchair rating, we collect photos from public street-level imagery sources. A vision model and then a human use them to judge the entrance. This page lists every rule a photo has to pass, per source, with the values we actually used. The code lives in `pipeline/poi_pipeline/` (batch runs) and `pipeline/scanner/` (the background tile scanner). All values can be changed in `pipeline/.env`.
 

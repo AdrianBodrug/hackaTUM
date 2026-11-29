@@ -5,7 +5,7 @@
     python pipeline/prioritize_tiles.py --dry-run             # only print the distribution
 
 Every unrated place adds a weight to its z16 tile: kindergartens and schools count most, then
-doctors and other health places, then other amenities, then shops (the main README's priorities).
+doctors and other health places, then other amenities, then shops (RampUp's priorities).
 Tiles are then given priority 2..5 by weight quartile, so workers scan the biggest gaps first.
 Priority is only ever raised, never lowered, and viewport requests (priority 10) still come first.
 """

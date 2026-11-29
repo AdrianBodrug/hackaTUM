@@ -16,7 +16,7 @@ from urllib3.util.retry import Retry
 
 log = logging.getLogger(__name__)
 
-USER_AGENT = "wheelmap-mission-control-poi-pipeline/1.0 (hackathon research; python-requests)"
+USER_AGENT = "rampup-poi-pipeline/1.0 (hackathon research; python-requests)"
 RETRY_STATUSES = (429, 500, 502, 503, 504)
 
 

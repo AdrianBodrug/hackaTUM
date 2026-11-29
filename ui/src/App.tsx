@@ -220,7 +220,7 @@ export function App({ account, onSignOut }: AppProps = {}) {
   return (
     <div className="app">
       <header className="topbar">
-        <h1>Wheelmap pre-label review</h1>
+        <h1 className="brand">Ramp<span className="brand__up">Up</span></h1>
         {dataset?.area && <span className="tag">{dataset.area}</span>}
         {dataset?.mock && <span className="tag tag--warn">Mock data: AI answers and photos are invented</span>}
         {extension?.notice && <span className="tag tag--notice">{extension.notice}</span>}

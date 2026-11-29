@@ -269,7 +269,7 @@ const V = [
   { id: 'glass', name: 'Glass', idea: 'Close to what is built now. The map is the page; one translucent panel floats over it with the photo, the facts and the review buttons.',
     good: 'Calm and familiar. Map and detail are visible together, so the reviewer keeps a sense of place. Lowest effort: it exists.',
     risk: 'The photo, which is what you actually judge, is the smallest thing on screen.',
-    html: () => `<div class="m1"><div class="top"><b>Wheelmap pre-label review</b><div class="stat"><i>30</i>Places</div><div class="stat"><i>22</i>AI-rated</div><div class="stat"><i>7</i>Human-verified</div><div class="stat"><i>4 of 6</i>Agreed with AI</div><div class="cta">Start review (19 to do)</div></div>
+    html: () => `<div class="m1"><div class="top"><b>RampUp</b><div class="stat"><i>30</i>Places</div><div class="stat"><i>22</i>AI-rated</div><div class="stat"><i>7</i>Human-verified</div><div class="stat"><i>4 of 6</i>Agreed with AI</div><div class="cta">Start review (19 to do)</div></div>
       <div class="mapwrap">${map(1200, 656, { pins: P.map(p => [...p.slice(0, 5), .34 + p[5] * .64, p[6]]) })}</div>
       <div class="panel"><div><h4>Galli Theater</h4><div class="sub">theatre · OpenStreetMap</div></div><div class="row" style="font-weight:600">${pin('no', 0)} Not accessible, AI suggestion</div>
       <div class="ph" style="height:170px">${photo(340, 170)}</div><div class="sub">Taken 14 Oct 2022 · 7 m away · mock_mapper_4, Mapillary, CC BY-SA 4.0</div>
@@ -291,7 +291,7 @@ const V = [
   { id: 'terminal', name: 'Terminal', idea: 'A keyboard-only power tool. Table on the left, one place on the right, every action a single key. No mouse needed, no chrome.',
     good: 'Extremely fast for one trained reviewer. Dense: twenty places and their confidence visible at once. Cheap to build and memorable in a demo.',
     risk: 'Intimidating for volunteers. Green on black and ASCII bars are hard for screen readers and low vision unless there is a plain mode too.',
-    html: () => `<div class="m3"><div class="hd"><span>wheelmap-review 0.1 · maxvorstadt · mock data</span><span>30 places · 22 ai-rated · 7 verified · agree 4/6 (67%)</span></div>
+    html: () => `<div class="m3"><div class="hd"><span>rampup 0.1 · maxvorstadt · mock data</span><span>30 places · 22 ai-rated · 7 verified · agree 4/6 (67%)</span></div>
       <div class="cols"><pre>  ST  PLACE                 TYPE          AI       CONF
 <span class="dim">  ──  ────────────────────  ────────────  ───────  ──────────────</span>
 ${P.map((p, i) => { const g = { yes: '✓', limited: '!', no: '✕', unclear: '?', none: '·' }[p[2]]; const row = `  ${p[3] ? '■' : '□'}${g}  ${p[0].padEnd(20)}  ${p[1].padEnd(12)}  ${(p[2] === 'none' ? '-' : p[2]).padEnd(7)}  ${p[4] === null ? ' n/a' : bar(p[4]) + ' ' + String(p[4]).padStart(2) + '%'}`; return i === 0 ? `<span class="hot">${row.padEnd(64)}</span>` : row; }).join('\n')}
@@ -376,7 +376,7 @@ CC BY-SA 4.0</pre></div>
   { id: 'mission', name: 'Mission control', idea: 'A dense operations dashboard for the charity\'s coordinator: how good is the model, where does it fail, what should humans look at next.',
     good: 'Answers the jury\'s question "can we trust the AI" with numbers on screen: agreement, false greens against existing OSM tags, confidence spread.',
     risk: 'Not a tool for a volunteer. Small type and many panels. Needs the evaluation data to be real to mean anything.',
-    html: () => `<div class="m9"><div class="t"><b>WHEELMAP MISSION CONTROL</b><span>Maxvorstadt</span><span class="live">● mock data</span><span>Queue 19 · 7 reviewed in 3 min</span></div>
+    html: () => `<div class="m9"><div class="t"><b>RAMPUP · MISSION CONTROL</b><span>Maxvorstadt</span><span class="live">● mock data</span><span>Queue 19 · 7 reviewed in 3 min</span></div>
       <div class="card"><h4>Coverage</h4><div class="kpis"><div><b>30</b>places</div><div><b>22</b>AI-rated</div><div><b>7</b>human-verified</div><div><b style="color:#5ee6a8">67%</b>human agrees</div></div>
         <h4 style="margin-top:14px">AI confidence, 22 answers</h4><svg viewBox="0 0 270 80" width="270" height="80" role="img" aria-label="Histogram of AI confidence">${[2, 3, 2, 3, 4, 3, 4, 1].map((n, i) => `<rect x="${6 + i * 33}" y="${62 - n * 13}" width="26" height="${n * 13}" rx="2" fill="${i < 3 ? '#ffb454' : '#5d8bff'}"/>`).join('')}<path d="M0 62.5H270" stroke="#3b5596"/><text x="6" y="76" font-size="9" fill="#8aa0d0" font-family="Inter">20%</text><text x="264" y="76" font-size="9" fill="#8aa0d0" font-family="Inter" text-anchor="end">100%</text></svg></div>
       <div class="card mapc">${map(540, 640, { land: '#0f1a30', road: '#1c2b4d', major: '#2c4276', park: '#12303a', label: '#5670a8', pal: NEON, paper: '#0f1a30', size: 22, ring: '#fff' })}

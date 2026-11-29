@@ -1,8 +1,8 @@
 """Step 1: fetch unrated POIs (no ``wheelchair`` tag) from the Overpass API.
 
 Optionally also fetches OSM ``entrance=*`` nodes and the buildings they sit on, so the camera
-filter can aim at the door rather than the POI's centroid (see README section 5: "the OSM point
-is often not the door").
+filter can aim at the door rather than the POI's centroid (see the main README, "What we learned": the OSM point
+is often not the door).
 """
 
 from __future__ import annotations
